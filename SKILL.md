@@ -57,6 +57,9 @@ A gamificação é o núcleo que transforma o projeto em uma experiência memor�
    * 🎁 **Jogadores (Players):** Foco em incentivos materiais e extrínsecos: moedas virtuais, recompensas físicas/digitais, sorteios e descontos.
    * 💖 **Filantropos (Philanthropists):** Foco em propósito nobre, altruísmo, mentoria e doação de tempo sem esperar retorno individual.
    * ⚡ **Disruptores (Disruptors):** Foco em quebra de paradigmas, co-criação, personalização radical e feedback aberto sobre o sistema.
+4. **Incluir efeitos sonoros de gamificação?** (Sim / Não)
+   * Se **Não**: nenhum áudio no projeto.
+   * Se **Sim**: pergunte qual kit (`assets/SFX/`): 🎮 **Retro 8-bit** (chiptune, coerente com a intro da marca) ou 🎧 **Suave** (senoidal, moderno). Aplique a seção 3.1.
 
 ---
 
@@ -138,6 +141,15 @@ A gamificação da Camis GameDev fundamenta-se nos princípios de **Game Thinkin
 * **Feedback encorajador:** O sistema luta junto com o usuário. Nota/XP reforça competência, nunca julga.
 * **Respeito ao usuário:** Sem fluff nem recompensas manipuladoras; ofereça dicas opcionais e trilhas não lineares. Vale para todas as idades.
 
+### 🔊 3.1 Efeitos Sonoros (opcional, `assets/SFX/`)
+Só se o usuário respondeu **Sim** no onboarding. Kits `retro` e `suave`, em WAV (fonte) e OGG (web/Unity/Godot), sem direitos de terceiros.
+* **Mapeamento evento → som:** XP→`xp`, moeda→`moeda`, level up→`level_up`, badge→`conquista`, missão→`missao`, streak→`streak`, dia 75%→`dia_75`, dia 100%→`dia_100`, clique de UI→`clique`, toggle→`toggle_on`/`toggle_off`.
+* **Estado inicial desligado (opt-in)**, com **toggle on/off simples e visível** (🔊/🔇, sem controle de volume), escolha **persistida** (localStorage, preferências do app ou save).
+* Copie para o projeto apenas os arquivos do kit escolhido; use OGG em web/engines e WAV como fallback.
+* Respeite autoplay: só toque após interação do usuário. Sons curtos, nunca em loop, sem punição sonora em erros (falha segura).
+* Rótulo do toggle e `aria-label` vêm do dicionário i18n (sem strings hardcoded). Tocar som nunca substitui o feedback visual.
+* Mapeie apenas os eventos das mecânicas realmente implementadas. Para regerar ou customizar: `python assets/SFX/gerar_sfx.py`.
+
 ### 🎯 Matriz de Aplicação por Segmento
 * **Educação / Ensino Digital:** Trilhas em mapa de fases, quizzes interativos, streaks diários, vidas/corações, badges de maestria pedagógica.
 * **Produtividade & Hábitos:** RPG de tarefas (HP/XP/Ouro ao cumprir to-dos), avatares evolutivos, penalidades amigáveis (árvore que morre no Forest se perder foco).
@@ -177,3 +189,4 @@ Ao gerar qualquer solução com a skill, verifique:
 5. [ ] O sistema inclui ao menos 2 a 3 **mecânicas de gamificação coerentes com os arquétipos escolhidos** (ex.: XP, Streaks, Badges, Mapas)?
 6. [ ] O código e a solução respeitam a tecnologia solicitada pelo usuário, sem forçar ferramentas não requisitadas?
 7. [ ] O idioma (PT, EN ou PT+EN) foi definido, sem strings hardcoded, com paridade de chaves, alternador (se bilíngue) e rodapé traduzido?
+8. [ ] Se efeitos sonoros foram escolhidos: kit definido, toggle on/off persistido, desligado por padrão, tocando só após interação e com rótulos i18n?
