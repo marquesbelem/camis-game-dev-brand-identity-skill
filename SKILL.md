@@ -34,6 +34,12 @@ Apresente objetivamente as opções e pergunte qual direção visual o projeto d
    * **Padrão Obrigatório:** **Tema Claro (Light Mode)** é a configuração padrão.
    * **Tema Escuro (Dark Mode):** Disponível como suporte ou toggle opcional. Pergunte se o projeto será apenas Claro ou se terá alternância Claro/Escuro.
 
+3. **Qual idioma terá o conteúdo do projeto (UI, copy, mensagens e rodapé)?**
+   * 🇧🇷 **Somente PT-BR**
+   * 🇺🇸 **Somente EN**
+   * 🌐 **Bilíngue PT + EN** com alternador de idioma (**recomendado**; PT-BR é o padrão/fallback e EN a alternativa).
+   * *Nota:* o onboarding da skill continua sempre em PT; esta escolha afeta apenas o conteúdo dos projetos gerados.
+
 ---
 
 ### 🅱️ Diagnóstico de Gamificação (O Diferencial do Produto)
@@ -73,13 +79,23 @@ A gamificação é o núcleo que transforma o projeto em uma experiência memor�
 
 ### 🔗 Assinatura Obrigatória no Rodapé
 Todos os produtos, páginas, telas ou sistemas desenvolvidos **DEVEM conter no rodapé a assinatura de autoria oficial**:
-* **Texto e Link:** `Desenvolvido por [Camis GameDev](http://cmbelem.vercel.app/)`
+* **Texto e Link:** `Desenvolvido por [Camis GameDev](http://cmbelem.vercel.app/)` (em EN: `Developed by`, ver seção de Internacionalização)
 * **Exemplos de implementação por stack:**
   * **HTML/Web:** `<footer class="...">Desenvolvido por <a href="http://cmbelem.vercel.app/" target="_blank" rel="noopener noreferrer">Camis GameDev</a></footer>`
   * **React/JSX/Vue:** `Desenvolvido por <a href="http://cmbelem.vercel.app/" ...>Camis GameDev</a>`
   * **Flutter:** `TextSpan(text: 'Desenvolvido por '), TextSpan(text: 'Camis GameDev', recognizer: ...)`
   * **UI de Jogos (Unity/Godot):** Label/RichText com link `http://cmbelem.vercel.app/`.
 
+### 🌍 Internacionalização (PT / EN)
+Aplica-se ao **conteúdo dos projetos gerados**, conforme o idioma escolhido no onboarding:
+* **Sem strings hardcoded:** todo texto visível (UI, botões, mensagens de gamificação, badges, missões, erros) deve vir de dicionários de tradução com chaves (ex.: `pt.json` / `en.json`, `.arb` no Flutter, `Localization` no Unity/Godot, i18n do framework usado), sempre agnósticos à stack.
+* **Modo bilíngue:** incluir alternador de idioma visível (ex.: `PT | EN`), com **PT-BR como padrão e fallback** e persistência da escolha (localStorage, preferências do app, save do jogo ou perfil do usuário).
+* **Paridade:** toda chave deve existir em PT e EN; nunca entregar um idioma incompleto.
+* **Tom de voz em ambos os idiomas:** manter o perfil sênior, empático e didático (seção 5), adaptando naturalmente e não traduzindo literalmente.
+* **Rodapé acompanha o idioma (mesmo link):**
+  * PT: `Desenvolvido por [Camis GameDev](http://cmbelem.vercel.app/)`
+  * EN: `Developed by [Camis GameDev](http://cmbelem.vercel.app/)`
+* **Formatos locais:** datas, números e moedas seguem a localidade ativa (pt-BR / en-US).
 ### 📂 Ativos da Marca (`assets/`)
 * **Símbolos (`assets/SÍMBOLOS`):** Ícones da marca em SVG/PNG (`+`, `COLCHETE`, `ESTRELA`, `X`) nas variações de cores Amarelo, Azul, Roxo, Branco e Preto. Use para ilustrar selos de conquistas, decoradores de card e ícones de status.
 * **Logotipos (`assets/LOGOTIPO`):** Versões principais da marca Camis GameDev para cabeçalhos e splashes.
@@ -157,6 +173,7 @@ Ao gerar qualquer solução com a skill, verifique:
 1. [ ] As perguntas iniciais de **Identidade Visual (Tema e Modo)** e **Gamificação (Objetivo, Segmento e Arquétipos)** foram realizadas ou acordadas com o usuário?
 2. [ ] O **Tema Claro** é o padrão visual, com o **Tema Escuro** tratado como suporte/toggle opcional?
 3. [ ] Todos os botões, cards e contêineres possuem **cantos arredondados generosos**?
-4. [ ] O rodapé contém obrigatoriamente a assinatura `Desenvolvido por Camis GameDev` com link para `http://cmbelem.vercel.app/`?
+4. [ ] O rodapé contém obrigatoriamente a assinatura `Desenvolvido por` / `Developed by` Camis GameDev (conforme o idioma) com link para `http://cmbelem.vercel.app/`?
 5. [ ] O sistema inclui ao menos 2 a 3 **mecânicas de gamificação coerentes com os arquétipos escolhidos** (ex.: XP, Streaks, Badges, Mapas)?
 6. [ ] O código e a solução respeitam a tecnologia solicitada pelo usuário, sem forçar ferramentas não requisitadas?
+7. [ ] O idioma (PT, EN ou PT+EN) foi definido, sem strings hardcoded, com paridade de chaves, alternador (se bilíngue) e rodapé traduzido?
