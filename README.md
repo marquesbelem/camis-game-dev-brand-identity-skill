@@ -126,6 +126,8 @@ A skill pode ser utilizada para construir soluções em qualquer linguagem ou te
     ├── 📄 definição.pdf      <- Tríade de Werbach & Hunter e aplicações reais
     ├── 📄 apps_exemplo.pdf   <- Estudos de caso (Duolingo, Habitica, Strava, etc.)
     ├── 📄 O guia definitivo...pdf <- Retenção, loops de dopamina e mecânicas
+    ├── 📄 sintese_videos.md  <- Síntese e princípios extraídos dos vídeos (links_videos.md)
+    ├── 📁 transcricoes/      <- Transcrições brutas dos vídeos do YouTube
     └── 🖼️ elementos_*.png    <- Referências visuais de UI gamificada (mapas, moedas, badges)
 ```
 

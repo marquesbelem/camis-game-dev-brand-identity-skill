@@ -104,6 +104,24 @@ A gamificação da Camis GameDev fundamenta-se nos princípios de **Game Thinkin
    * **Avatares & Mascotes:** Personagens virtuais ou mascotes que reagem emocionalmente às ações do usuário e oferecem tutoria empática (ex.: mascote Duo, Finch, Habitica).
    * **Rankings & Ligas:** Placares de líderes organizados por divisões semelhantes para manter a competição saudável sem desmotivar novatos.
 
+### 🧠 Princípios Avançados (extraídos dos vídeos em `gamificação/sintese_videos.md`)
+* **Mais que PBL:** Nunca reduza gamificação a pontos, badges e rankings. Garanta desafio, criatividade, social e sensação de crescimento.
+* **Aprender fazendo:** Ensine mecânicas via onboarding em desafios pequenos (modelo DragonBox), nunca com manuais longos.
+* **Falha segura:** Erro não é final. Retry imediato, XP também por tentativa e sem punições desproporcionais.
+* **Progresso visível:** Barras de XP/% do dia e efeito do gradiente de meta (motivação cresce perto da conclusão).
+* **XP ponderado por impacto:** Tarefas de alta fricção/alavancagem valem mais XP; peso configurável pelo usuário.
+* **Dia mínimo viável + extras:** Cumprir o essencial (ex.: 75%/100%) desbloqueia extras e celebra com pop-up/mudança de cor. Priorize consistência sobre picos.
+* **Autonomia:** Avatar, skill tree, metas e recompensas definidos pelo próprio usuário.
+* **Narrativa de metas (Boss Fight):** Meta vaga vira chefe com missões e recompensa por etapa.
+* **Mercado de recompensas:** Moedas ganhas são gastas em recompensas reais escolhidas pelo usuário.
+* **Imprevisibilidade e curiosidade (Octalysis):** Drops raros, missões surpresa e quests geradas por IA.
+* **Dificuldade adaptativa:** Ajuste o desafio ao nível para manter o estado de fluxo.
+* **Propósito e escolha:** Dê um motivo claro para a tarefa; controle gera conformidade, autonomia gera engajamento. Prefira recompensas intrínsecas (criar, ser reconhecido) a pontos trocáveis superficiais.
+* **Hábitos-âncora:** Gamifique poucos hábitos de alta alavancagem (3-10), separados da lista de tarefas e do calendário.
+* **Limiares de dia e histórico:** 75% (amarelo) e 100% (verde) com pop-up, calendário semanal/mensal de dias coloridos, "finalizar dia", edição de dias passados e detecção de padrões de hábitos pulados.
+* **Feedback encorajador:** O sistema luta junto com o usuário. Nota/XP reforça competência, nunca julga.
+* **Respeito ao usuário:** Sem fluff nem recompensas manipuladoras; ofereça dicas opcionais e trilhas não lineares. Vale para todas as idades.
+
 ### 🎯 Matriz de Aplicação por Segmento
 * **Educação / Ensino Digital:** Trilhas em mapa de fases, quizzes interativos, streaks diários, vidas/corações, badges de maestria pedagógica.
 * **Produtividade & Hábitos:** RPG de tarefas (HP/XP/Ouro ao cumprir to-dos), avatares evolutivos, penalidades amigáveis (árvore que morre no Forest se perder foco).
