@@ -51,6 +51,10 @@ Todas as aplicações, landing pages e telas desenvolvidas incluem obrigatoriame
 Desenvolvido por Camis GameDev (http://cmbelem.vercel.app/)
 ```
 
+### 🌍 Suporte a PT e EN
+O conteúdo dos projetos gerados pode ser **PT-BR, EN ou bilíngue (PT + EN com alternador)**. A skill pergunta o idioma no onboarding (que continua em PT), exige i18n com chaves de tradução (sem strings hardcoded), usa PT-BR como padrão/fallback e traduz o rodapé:
+* PT: `Desenvolvido por Camis GameDev`  |  EN: `Developed by Camis GameDev` (mesmo link).
+
 ### 🎭 Comparativo Objetivo dos 3 Temas
 
 | Tema | Foco & Trilha | Paleta Principal | Sensação & Estilo | Indicação de Uso |
