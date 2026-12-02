@@ -22,7 +22,7 @@ flowchart LR
     B --> B4["Rodapé Obrigatório: cmbelem.vercel.app"]
 
     C --> C1["Diagnóstico de Objetivo e Segmento"]
-    C --> C2["Seleção de Arquétipos (Bartle & Hexad)"]
+    C --> C2["Progressão Visual por XP e Conquistas"]
     C --> C3["Mecânicas Práticas (XP, Streaks, Badges, Mapas)"]
 
     D --> D1["Web, Mobile, Desktop e Game Engines"]
@@ -80,25 +80,26 @@ Antes de escrever qualquer linha de código ou layout, a skill realiza as seguin
 2️⃣ Qual é o SEGMENTO de mercado?
    (Ex.: Educação, Produtividade, Saúde/Fitness, Finanças, E-commerce, Jogos)
 
-3️⃣ Quais ARQUÉTIPOS de jogadores guiarão a experiência?
+3️⃣ Quais fontes de XP e conquistas sustentarão a progressão?
 ```
 
-### 🧠 Arquétipos de Usuários (Modelos de Bartle & Hexad)
+### ✨ Progressão Visual por XP (sem arquétipos)
 
-* 🏆 **Conquistadores / Realizadores (Achievers):** Motivados por metas, maestria e progresso visível.  
-  * *Mecânicas recomendadas:* Barras de XP, níveis, badges de conquistas raras, medalhas.
-* 🧭 **Exploradores / Espíritos Livres (Explorers / Free Spirits):** Motivados por curiosidade, autonomia e autoexpressão.  
-  * *Mecânicas recomendadas:* Mapas de fases não-lineares, personalização de visual, easter eggs, áreas secretas.
-* 🤝 **Socializadores (Socializers):** Motivados por conexão humana e cooperação.  
-  * *Mecânicas recomendadas:* Equipes/guildas, envio de vidas/recursos para amigos, desafios colaborativos.
-* ⚔️ **Competidores / Predadores (Killers):** Motivados por duelos diretos, superação dos outros e status.  
-  * *Mecânicas recomendadas:* Ligas semanais (ouro, diamante), leaderboards dinâmicos, rankings ao vivo.
-* 🎁 **Jogadores (Players):** Motivados por recompensas extrínsecas tangíveis.  
-  * *Mecânicas recomendadas:* Moedas in-app, baús diários, lojas de itens virtuais ou cupons reais.
-* 💖 **Filantropos (Philanthropists):** Motivados por propósito nobre e altruísmo.  
-  * *Mecânicas recomendadas:* Doação de recursos, mentoria de novatos, impacto social do uso da ferramenta.
-* ⚡ **Disruptores (Disruptors):** Motivados por desafiar limites e transformar o sistema.  
-  * *Mecânicas recomendadas:* Votação de features, criação de conteúdo pela comunidade, personalização avançada.
+A gamificação é guiada **somente por XP e conquistas** — a interface funciona como um **Troféu Vivo** que se torna mais premium automaticamente conforme o usuário avança, em harmonia com os **3 Temas da Marca** (`--accent` governa botões, links e foco; o tier governa molduras, barras, insígnias e atmosfera).
+
+| Tier | Faixa de XP | Camada Visual Cumulativa | Mascote & Símbolo |
+| :--- | :--- | :--- | :--- |
+| **0 · Bronze** | `0 – 99 XP` | Base limpa, bordas arredondadas e barra sólida | Estágio 0 + `+` |
+| **1 · Prata** | `100 – 299 XP` | Lapidação metálica, *glow* suave e barra viva animada | Estágio 1 + `[ ]` |
+| **2 · Ouro** | `300 – 699 XP` | Tipografia *foil shimmer*, badges vítreos e flutuação | Estágio 2 + `★` |
+| **3 · Platina** | `700 – 1.499 XP` | Cabeçalho *aurora*, borda dupla translúcida e micro-partículas | Estágio 3 + `X` |
+| **4 · Diamante** | `1.500 – 2.999 XP` | Orbes de luz ambiente no fundo e feixe *sheen* nos cards | Estágio 4 + Selo Duplo |
+| **5 · Lendário** | `3.000+ XP` | Moldura *conic-gradient* viva, constelação e **Estrelas de Prestígio** (`+500 XP`) | Estágio 5 + Coroa |
+
+* **Subníveis & Prestígio Infinito:** Cada tier possui subníveis visíveis (`•••◦`) e o endgame em *Lendário* continua concedendo Estrelas de Prestígio (`★1, ★2...`).
+* **4 Slots Cosméticos Automáticos (Conquistas):** Título Honorífico, Aura do Avatar, Selo de Canto (*Card Crest*) e Celebração Especial — ativados automaticamente ao desbloquear conquistas.
+* **Acessibilidade & Integridade:** Tema Claro padrão (com Dark Mode opcional), contraste WCAG AA, XP monotônico (nunca diminui) e equivalentes estáticos elegantes para `prefers-reduced-motion`.
+* **Demo de referência:** [`demo/xp-visual-progression/index.html`](demo/xp-visual-progression/index.html) (com os 3 temas, PT/EN, ativos reais e SFX opcional).
 
 ---
 
@@ -124,9 +125,11 @@ A skill pode ser utilizada para construir soluções em qualquer linguagem ou te
 │   ├── 📁 LOGOTIPO/          <- Variações oficiais da logo
 │   ├── 📁 SÍMBOLOS/          <- Ícones e selos (+, colchetes, estrelas, x)
 │   ├── 📁 FONT/              <- Tipografia da marca
+│   ├── 📁 SFX/               <- Kits de áudio retro e suave (OGG/WAV)
 │   └── 📁 ...                <- Mockups, padrões e capas
+├── 📁 demo/
+│   └── 📁 xp-visual-progression/ <- Implementação de referência interativa (HTML/CSS/JS)
 └── 📁 gamificação/           <- Acervo teórico e referências visuais
-    ├── 📄 arquetipos.pdf     <- Modelos de Bartle e Hexad detalhados
     ├── 📄 definição.pdf      <- Tríade de Werbach & Hunter e aplicações reais
     ├── 📄 apps_exemplo.pdf   <- Estudos de caso (Duolingo, Habitica, Strava, etc.)
     ├── 📄 O guia definitivo...pdf <- Retenção, loops de dopamina e mecânicas
@@ -162,6 +165,6 @@ Sempre que solicitado o desenvolvimento de interfaces, sistemas, mecânicas ou c
 ### Exemplos de Prompts para o Agente
 > *"Estou criando um app de organização diária em Flutter. Utilize a skill da Camis GameDev para definir o onboarding de gamificação e o visual no Tema 1."*
 
-> *"Quero criar um jogo educativo em Godot. Aplique a identidade visual da Camis GameDev e sugira as mecânicas de gamificação para o arquétipo Conquistador."*
+> *"Quero criar um jogo educativo em Godot. Aplique a identidade visual da Camis GameDev e sugira o sistema de XP, conquistas e a progressão visual por tiers."*
 
 > *"Gere um componente de card de progresso em React com Tailwind, seguindo os botões e cards arredondados da marca, no tema claro com o rodapé oficial."*
