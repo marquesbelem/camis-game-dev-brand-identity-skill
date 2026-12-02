@@ -1770,6 +1770,491 @@ body[data-goal="imminent"] .next-preview {
 }
 
 /* ==========================================================================
+   Cotidiano RPG: Mascote Falante, Modo Fogueira, Meta Diária, Boss, Missões e 3 Cartas
+   ========================================================================== */
+.avatar-frame {
+  cursor: pointer;
+}
+.avatar-frame:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.mascot-bubble {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--surface-alt);
+  border: 1.5px solid color-mix(in srgb, var(--tier-secondary) 55%, var(--line));
+  color: var(--fg);
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px var(--tier-glow);
+}
+.mascot-bubble::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--surface-alt);
+  border-left: 1.5px solid color-mix(in srgb, var(--tier-secondary) 55%, var(--line));
+  border-bottom: 1.5px solid color-mix(in srgb, var(--tier-secondary) 55%, var(--line));
+  transform: translateY(-50%) rotate(45deg);
+}
+@media (max-width: 860px) {
+  .mascot-bubble::before {
+    display: none;
+  }
+}
+
+.combo-pill,
+.overdrive-pill,
+.campfire-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  font: 700 0.78rem/1.1 "Ubuntu", sans-serif;
+}
+.combo-pill[hidden],
+.overdrive-pill[hidden],
+.campfire-pill[hidden] {
+  display: none;
+}
+.combo-pill {
+  background: linear-gradient(135deg, #EA580C, #FACC15);
+  color: #111827;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+}
+.combo-pill.hot {
+  animation: pulseBadge 0.9s ease-in-out infinite alternate;
+}
+.overdrive-pill {
+  background: linear-gradient(135deg, #06B6D4, #7C3AED);
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(6, 182, 212, 0.45);
+}
+.campfire-pill {
+  background: linear-gradient(135deg, #B45309, #F59E0B);
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
+}
+@keyframes pulseBadge {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* Modo Fogueira Anti-Burnout */
+body[data-campfire="true"] .hero-card {
+  box-shadow:
+    inset 0 0 28px rgba(245, 158, 11, 0.22),
+    0 12px 36px rgba(234, 88, 12, 0.35);
+}
+body[data-campfire="true"] .orb-1,
+body[data-campfire="true"] .orb-2 {
+  background: #F59E0B;
+}
+
+/* Meta Diária 75% / 100% + Fogueira */
+.daily-block {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-inner);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
+.daily-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 700 0.8rem/1.2 "Ubuntu", sans-serif;
+  margin-bottom: 8px;
+}
+.daily-track {
+  position: relative;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.daily-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent), #38BDF8);
+  transition: width 0.55s ease, background 0.4s ease;
+}
+.daily-block.reached-75 .daily-fill {
+  background: linear-gradient(90deg, #D97706, #FACC15);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+}
+.daily-block.reached-100 .daily-fill {
+  background: linear-gradient(90deg, #10B981, #34D399);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.5);
+}
+.daily-mark {
+  position: absolute;
+  top: 15px;
+  transform: translateX(-50%);
+  font: 700 0.66rem/1 "Ubuntu", sans-serif;
+  color: var(--muted);
+}
+.daily-mark.mark-75 { left: 75%; }
+.daily-mark.mark-100 { left: 100%; transform: translateX(-100%); }
+.daily-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.campfire-btn {
+  border: 1.5px solid rgba(245, 158, 11, 0.55);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(234, 88, 12, 0.12));
+  color: var(--fg);
+  font: 700 0.78rem/1 "Ubuntu", sans-serif;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.campfire-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+.campfire-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Arena de Boss Fight */
+.boss-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.boss-arena {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 16px;
+  border-radius: var(--radius-inner);
+  background: linear-gradient(145deg, var(--surface-alt), color-mix(in srgb, #E11D48 8%, var(--surface)));
+  border: 1.5px solid color-mix(in srgb, #E11D48 32%, var(--line));
+}
+@media (max-width: 720px) {
+  .boss-arena {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+.boss-arena.boss-hit {
+  animation: bossShake 0.34s ease;
+}
+@keyframes bossShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px) rotate(-0.5deg); }
+  50% { transform: translateX(6px) rotate(0.5deg); }
+  75% { transform: translateX(-4px); }
+}
+.boss-sprite {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 2px solid color-mix(in srgb, #E11D48 45%, var(--line));
+  box-shadow: 0 8px 22px rgba(225, 29, 72, 0.22);
+  margin: 0 auto;
+}
+.boss-sprite svg {
+  width: 72px;
+  height: 72px;
+}
+.boss-main {
+  flex: 1;
+  min-width: 0;
+}
+.boss-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.boss-name {
+  margin: 0;
+  font-family: "Bungee", "Raleway", sans-serif;
+  font-size: 1.05rem;
+}
+.boss-combo-tag {
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #E11D48, #F59E0B);
+  color: #FFFFFF;
+  font: 700 0.74rem/1 "Ubuntu", sans-serif;
+}
+.boss-hp-bar {
+  position: relative;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1.5px solid color-mix(in srgb, #E11D48 40%, var(--line));
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.boss-hp-ghost {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: #FDE047;
+  transition: width 0.9s ease 0.2s;
+}
+.boss-hp-fill {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #BE123C, #E11D48, #F97316);
+  box-shadow: 0 0 14px rgba(225, 29, 72, 0.45);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.boss-hp-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font: 700 0.78rem/1.2 "Ubuntu", sans-serif;
+  margin-bottom: 12px;
+}
+.boss-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+}
+.boss-step-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font: 600 0.82rem/1.2 "Raleway", sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+.boss-step-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #E11D48;
+}
+.boss-step-btn.done {
+  opacity: 0.65;
+  text-decoration: line-through;
+  border-color: #10B981;
+  cursor: default;
+}
+.boss-step-dmg {
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(225, 29, 72, 0.14);
+  color: #E11D48;
+  font: 700 0.7rem/1 "Ubuntu", sans-serif;
+  flex-shrink: 0;
+}
+#nextBossBtn {
+  margin-top: 12px;
+}
+.boss-creator {
+  margin-top: 12px;
+}
+.boss-creator summary {
+  cursor: pointer;
+  font: 700 0.82rem/1.2 "Ubuntu", sans-serif;
+  color: var(--accent);
+}
+.boss-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.pill-input {
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font: 600 0.82rem/1.2 "Raleway", sans-serif;
+}
+
+/* Missões Diárias com Reroll */
+.quests-wrap {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+.quests-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.quests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.quest-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-inner);
+  border: 1.5px solid var(--line);
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quest-card.done {
+  border-color: #10B981;
+  background: color-mix(in srgb, #10B981 10%, var(--surface));
+}
+.quest-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.quest-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.reroll-btn {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  background: var(--surface);
+  color: var(--fg);
+  font: 700 0.72rem/1 "Ubuntu", sans-serif;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+.reroll-btn:hover:not(:disabled) {
+  transform: rotate(10deg);
+  border-color: var(--accent);
+}
+.reroll-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.quest-foot {
+  display: flex;
+  justify-content: space-between;
+  font: 700 0.74rem/1 "Ubuntu", sans-serif;
+  color: var(--muted);
+}
+
+/* Minijogo das 3 Cartas Douradas (Flip 3D) */
+.cards-modal-card {
+  width: min(640px, 100%);
+}
+.mystery-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 18px 0 20px;
+  perspective: 900px;
+}
+@media (max-width: 560px) {
+  .mystery-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.mystery-card {
+  position: relative;
+  height: 186px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 900px;
+}
+.mystery-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+.mystery-card.is-flipped .mystery-card-inner {
+  transform: rotateY(180deg);
+}
+.mystery-card.is-unpicked .mystery-card-inner {
+  opacity: 0.56;
+  transform: rotateY(180deg) scale(0.95);
+}
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.card-face.front {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(145deg, #F59E0B, #7C3AED, #06B6D4) padding-box,
+    linear-gradient(135deg, #FDE047, #22D3EE, #EC4899) border-box;
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.35);
+}
+.card-face.front img {
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+}
+.card-face.back {
+  transform: rotateY(180deg);
+  background: var(--surface-alt);
+  border: 2px solid var(--tier-secondary);
+  color: var(--fg);
+  box-shadow: 0 10px 26px var(--tier-glow-strong);
+}
+.mystery-card.is-chosen .card-face.back {
+  border-color: #FACC15;
+  box-shadow: 0 0 30px rgba(250, 204, 21, 0.55);
+}
+.card-reward-icon {
+  font-size: 1.9rem;
+}
+.card-reward-title {
+  font: 700 0.88rem/1.2 "Ubuntu", sans-serif;
+}
+.card-reward-desc {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+/* ==========================================================================
    Acessibilidade: Equivalentes Estáticos de Alto Padrão (Reduced Motion)
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

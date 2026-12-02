@@ -101,6 +101,14 @@ A gamificação é guiada **somente por XP e conquistas** — a interface funcio
 * **Acessibilidade & Integridade:** Tema Claro padrão (com Dark Mode opcional), contraste WCAG AA, XP monotônico (nunca diminui) e equivalentes estáticos elegantes para `prefers-reduced-motion`.
 * **Demo de referência:** [`demo/xp-visual-progression/index.html`](demo/xp-visual-progression/index.html) (com os 3 temas, PT/EN, ativos reais e SFX opcional).
 
+### ⚔️ Loops Ativos "Cotidiano RPG" (Diversão & Retenção Diária)
+
+Para transformar tarefas reais do dia a dia em um jogo envolvente **sem depender de moedas virtuais**:
+
+* **Boss Fight Criável & Combo:** Problemas reais viram Chefes com barra de HP (com dano residual *ghost* e impacto), subtarefas atacáveis e multiplicador de Combo (`1.0x → 1.5x`).
+* **Meta Diária (`75%` / `100%`), Crítico, Reroll & 3 Cartas Douradas:** `75%` garante o Streak; `100%` (ou derrotar um Boss) abre o minigame de escolher **1 de 3 Cartas Douradas** com Power-Ups (`Overdrive 2x XP`, `Mega Golpe`, `Kit Fogueira + Dados`, `Jackpot`). Ações têm chance de **Crítico (`2x!`)** e missões possuem **`🎲 Reroll`**.
+* **Mascote Vivo & Modo Fogueira Anti-Burnout:** Balão de fala contextual reage às ações e cliques no avatar; o **Modo Fogueira** usa Cargas de Descanso para proteger o Streak sem culpa em dias cansativos.
+
 ---
 
 ## 🌐 3. Agnosticismo Tecnológico

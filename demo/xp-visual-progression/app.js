@@ -1,8 +1,8 @@
-/* Camis GameDev · XP Visual Progression Engine (Reference Implementation) */
+/* Camis GameDev · XP Visual Progression & Everyday RPG Engine (Reference Implementation) */
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'camis_xp_demo_v2';
+  const STORAGE_KEY = 'camis_xp_demo_v3';
   const PRESTIGE_STEP = 500;
   const SUBLEVELS_PER_TIER = 4;
 
@@ -10,13 +10,13 @@
   // CONFIGURAÇÃO DOS MINI-AVATARES NO MOUSE (tamanhos ficam no topo do styles.css)
   // ========================================================================
   const AVATAR_CONFIG = {
-    maxActiveSpawns: 28,                    // Máximo de mini-avatares simultâneos na tela
-    pointerOffsetX: 22,                     // Distância X do líder em relação ao ponteiro
-    pointerOffsetY: 22,                     // Distância Y do líder em relação ao ponteiro
-    followSpeedLeader: 0.24,                // Suavidade do líder (0.1 = lento, 0.5 = rápido)
-    followSpeedFollowers: 0.2,              // Suavidade dos seguidores
-    spawnDistanceByTier: [130, 100, 80, 62, 48, 36], // Distância do mouse p/ brotar (Bronze -> Lendário)
-    clickBurstBase: 2                       // Quantidade base ao clicar (+ tier atual)
+    maxActiveSpawns: 28,
+    pointerOffsetX: 22,
+    pointerOffsetY: 22,
+    followSpeedLeader: 0.24,
+    followSpeedFollowers: 0.2,
+    spawnDistanceByTier: [130, 100, 80, 62, 48, 36],
+    clickBurstBase: 2
   };
 
   const assetUrl = (relPath) => encodeURI(`../../assets/${relPath}`);
@@ -30,7 +30,6 @@
     { id: 'legend', xp: 3000, colors: ['#F59E0B', '#22D3EE', '#EC4899'], spark: '#FDE047', glow: 'rgba(168, 85, 247, 0.48)', glowStrong: 'rgba(34, 211, 238, 0.72)', symbol: 'ESTRELA ROXA.png', symbolDark: 'ESTRELA AMARELA.png' }
   ];
 
-  // 8 conquistas distribuídas nos 4 slots cosméticos automáticos
   const ACHIEVEMENTS = [
     { id: 'firstStep', slot: 'title', metric: 'xp', goal: 20, rank: 1, icon: '+ AZUL.png', crest: '+ AZUL.png' },
     { id: 'missionHunter', slot: 'title', metric: 'xp', goal: 300, rank: 2, icon: 'COLCHETE ROXO.png', crest: 'COLCHETE ROXO.png' },
@@ -42,10 +41,32 @@
     { id: 'legendSovereign', slot: 'celebration', metric: 'xp', goal: 3000, rank: 2, icon: 'X AMARELO.png', crest: 'X AMARELO.png' }
   ];
 
+  const BOSS_PRESETS = [
+    { id: 'inbox', maxHp: 300, steps: [95, 100, 105] },
+    { id: 'finance', maxHp: 330, steps: [110, 110, 110] },
+    { id: 'study', maxHp: 360, steps: [120, 120, 120] }
+  ];
+
+  const QUEST_POOL = [
+    { id: 'q_actions3', track: 'actions', goal: 3, xp: 45 },
+    { id: 'q_focus2', track: 'focus', goal: 2, xp: 55 },
+    { id: 'q_habit2', track: 'habits', goal: 2, xp: 45 },
+    { id: 'q_boss2', track: 'bossHits', goal: 2, xp: 60 },
+    { id: 'q_combo3', track: 'maxCombo', goal: 3, xp: 55 },
+    { id: 'q_crit1', track: 'crits', goal: 1, xp: 65 }
+  ];
+
+  const CARD_REWARDS = [
+    { id: 'overdrive', icon: '⚡' },
+    { id: 'bossStrike', icon: '💥' },
+    { id: 'supplies', icon: '🔥' },
+    { id: 'jackpot', icon: '💎' }
+  ];
+
   const I18N = {
     pt: {
       brandKicker: 'Identidade & Gamificação',
-      appTitle: 'Progressão Visual por XP',
+      appTitle: 'Cotidiano RPG · XP & Conquistas',
       brandUnity: 'Tema 1 · Neon Blue',
       brandRoblox: 'Tema 2 · Roblox',
       brandScratch: 'Tema 3 · Scratch',
@@ -75,16 +96,53 @@
       prestigeWord: 'Prestígio',
       streakWord: 'Streak',
       daysUnit: 'd',
+      comboBadge: 'Combo {mult}x',
+      overdriveBadge: '⚡ Overdrive 2x ({n})',
+      campfireBadge: '🔥 Na Fogueira',
       sublevelTxt: 'Subnível {s} de {total} · Gradiente de meta em {pct}%',
       xpNextTxt: 'Faltam {n} XP para {tier}',
       xpPrestigeTxt: 'Próxima Estrela ★ em {n} XP',
+      dailyLabel: 'Meta Diária (75% Streak · 100% Cartas)',
+      dailyStatus: '{xp} / {goal} XP ({pct}%)',
+      dailyGuaranteed: ' · Dia Garantido!',
+      dailyPerfect: ' · Dia Perfeito!',
+      campfireBtn: '🔥 Descansar na Fogueira ({n})',
+      campfireActiveBtn: '🔥 Descansando (Clique p/ voltar)',
+      newDayBtn: '🌅 Novo Ciclo Diário',
       nextKicker: 'Próxima evolução',
       nextMaxKicker: 'Endgame Infinito',
       nextMaxTitle: 'Estrela de Prestígio ★{n}',
       nextMaxDesc: 'Cada +500 XP concede uma nova estrela sem teto morto.',
       nextUnlockDesc: 'Ativa: {layer}',
-      simTitle: 'Simulador de Ações Ponderadas',
-      simSub: 'Ganhe XP por impacto real ou registre dias consecutivos para ativar os 4 slots cosméticos.',
+      bossSectionTitle: '⚔️ Boss Fight do Cotidiano',
+      bossSectionSub: 'Transforme um problema real em Chefe. Conclua etapas ou ações para causar dano com Combo!',
+      boss_inbox: 'Dragão da Caixa de Entrada',
+      boss_inbox_s1: 'Arquivar 15 e-mails antigos',
+      boss_inbox_s2: 'Responder 3 pendências urgentes',
+      boss_inbox_s3: 'Cancelar 2 newsletters inúteis',
+      boss_finance: 'Golem das Contas do Mês',
+      boss_finance_s1: 'Listar gastos da semana',
+      boss_finance_s2: 'Pagar ou agendar boletos',
+      boss_finance_s3: 'Separar reserva da meta',
+      boss_study: 'Hidra da Procrastinação',
+      boss_study_s1: 'Preparar ambiente sem celular',
+      boss_study_s2: 'Estudar 25 min sem pausa',
+      boss_study_s3: 'Anotar 3 aprendizados práticos',
+      bossPreset_inbox: '📧 E-mails',
+      bossPreset_finance: '💳 Finanças',
+      bossPreset_study: '📚 Foco',
+      bossHpTxt: 'HP: {hp} / {max}',
+      bossRewardHint: 'Derrotar dá +200 XP e abre as 3 Cartas!',
+      bossDefeatedTag: '🏆 DERROTADO!',
+      bossNextBtn: '⚔️ Invocar Próximo Boss',
+      bossCreateToggle: '+ Criar Boss com meu problema real',
+      bossNamePh: 'Nome do Boss (ex.: Monstro da Bagunça)',
+      bossStep1Ph: 'Etapa 1 (ex.: Separar papéis)',
+      bossStep2Ph: 'Etapa 2 (ex.: Organizar mesa)',
+      bossStep3Ph: 'Etapa 3 (ex.: Jogar lixo fora)',
+      bossCreateSubmit: 'Invocar Boss',
+      simTitle: 'Ações Ponderadas & Missões',
+      simSub: '15% de chance de CRÍTICO 2x em qualquer ação. Complete missões ou use 🎲 Reroll.',
       slotsCount: '{n}/4 slots cosméticos ativos',
       actHabit: 'Hábito-Âncora',
       actHabitDesc: 'Consistência diária essencial',
@@ -92,14 +150,25 @@
       actFocusDesc: 'Bloco focado sem distrações',
       actQuest: 'Missão Semanal',
       actQuestDesc: 'Entrega de médio porte',
-      actBoss: 'Boss Fight',
-      actBossDesc: 'Marco difícil concluído',
+      actBoss: 'Super Golpe',
+      actBossDesc: 'Ataque direto + marco difícil',
       actStreakTag: '+1 Dia · +30 XP',
       actStreak: 'Registrar Streak',
       actStreakDesc: 'Ativa Aura do Avatar',
+      questsTitle: 'Missões Rápidas do Dia',
+      rerollsTxt: '🎲 Dados de Reroll: {n}',
+      rerollBtn: '🎲 Trocar',
+      questDone: '✓ Concluída (+{xp} XP)',
+      q_actions3: 'Fazer 3 ações hoje',
+      q_focus2: 'Completar 2 sessões Deep Work',
+      q_habit2: 'Cumprir 2 Hábitos-Âncora',
+      q_boss2: 'Acertar 2 golpes no Boss',
+      q_combo3: 'Alcançar Combo 3x em sequência',
+      q_crit1: 'Acertar 1 Golpe Crítico (2x)',
       sandboxTitle: 'Sandbox de Demonstração',
-      sandboxNote: 'Salte entre tiers para inspecionar as camadas. Em produção, XP nunca regride.',
+      sandboxNote: 'Salte entre tiers ou abra o minigame para testar. Em produção, XP nunca regride.',
       sandboxJumpPrestige: '+500 XP Prestígio',
+      sandboxOpenCards: '🃏 Abrir 3 Cartas',
       sandboxReset: 'Reiniciar Demo',
       tiersTitle: 'Trilha dos 6 Tiers & Camadas Cumulativas',
       tiersSub: 'Cada tier soma profundidade luminosa mantendo contraste AA em Claro e Escuro.',
@@ -134,17 +203,47 @@
       statusActive: 'Ativo na UI',
       toastTierUp: 'Subiu para o Tier {tier}!',
       toastAch: 'Conquista desbloqueada: {name}',
+      toastCrit: '💥 ACERTO CRÍTICO 2x!',
+      toastDaily75: '🔥 75% do dia! Streak garantido sem culpa.',
+      toastDaily100: '🏆 100% do dia! +1 Carga de Fogueira e 3 Cartas!',
+      toastBossWin: '⚔️ Boss derrotado! +200 XP e Baú das 3 Cartas!',
+      toastQuestDone: '🎯 Missão cumprida: {name} (+{xp} XP)',
+      toastCampfire: '🔥 Modo Fogueira ativo! Streak protegido (+25 XP).',
+      cardsKicker: 'Recompensa Surpresa',
+      cardsTitle: 'Escolha 1 Carta Dourada',
+      cardsSub: 'Toque em uma carta para revelar seu Power-Up (e ver o que havia nas outras).',
+      cardsClose: 'Coletar & continuar',
+      cardFront: 'Carta Misteriosa',
+      card_overdrive_t: 'Overdrive 2x XP',
+      card_overdrive_d: 'Suas próximas 3 ações dão o dobro de XP!',
+      card_bossStrike_t: 'Mega Golpe Relâmpago',
+      card_bossStrike_d: 'Causa 160 de dano direto no Boss + 60 XP!',
+      card_supplies_t: 'Kit Fogueira + Dados',
+      card_supplies_d: '+1 Carga de Fogueira, +2 Dados Reroll e +50 XP!',
+      card_jackpot_t: 'Jackpot Prismático',
+      card_jackpot_d: 'Explosão imediata de +180 XP na sua barra!',
       modalKicker: 'Evolução Visual Desbloqueada',
       modalTitle: 'Você alcançou {tier}!',
       modalLayer: 'Nova camada ativada automaticamente: {layer}',
       modalClose: 'Continuar jornada',
       footerText: 'Desenvolvido por',
       cursorOn: '👾 Mini-Avatares: ON',
-      cursorOff: '👾 Mini-Avatares: OFF'
+      cursorOff: '👾 Mini-Avatares: OFF',
+      m_welcome: 'Pronto para transformar o dia em jogo? Clique em mim ou ataque o Boss!',
+      m_crit: 'ACERTO CRÍTICO! O dobro de XP e dano no Boss!',
+      m_combo: 'Combo {mult}x pegando fogo! Continue na sequência!',
+      m_bossLow: 'O Boss está quase caindo! Só mais um golpe!',
+      m_bossWin: 'VITÓRIA! Você destruiu o Boss e abriu as 3 Cartas!',
+      m_campfire: 'Respira fundo na fogueira. Seu streak está seguro hoje.',
+      m_overdrive: 'Overdrive ativo! Aproveite o XP em dobro!',
+      m_nearTier: 'Falta pouquinho para evoluir de Tier! Você consegue!',
+      m_pet1: 'Ei! Cada pequena tarefa já conta como XP real.',
+      m_pet2: 'Lembre-se: 75% do dia já garante a sua vitória!',
+      m_pet3: 'Se cansar hoje, acenda a Fogueira sem culpa!'
     },
     en: {
       brandKicker: 'Identity & Gamification',
-      appTitle: 'XP Visual Progression',
+      appTitle: 'Everyday RPG · XP & Achievements',
       brandUnity: 'Theme 1 · Neon Blue',
       brandRoblox: 'Theme 2 · Roblox',
       brandScratch: 'Theme 3 · Scratch',
@@ -174,16 +273,53 @@
       prestigeWord: 'Prestige',
       streakWord: 'Streak',
       daysUnit: 'd',
+      comboBadge: 'Combo {mult}x',
+      overdriveBadge: '⚡ Overdrive 2x ({n})',
+      campfireBadge: '🔥 Campfire Mode',
       sublevelTxt: 'Sublevel {s} of {total} · Goal gradient at {pct}%',
       xpNextTxt: '{n} XP to {tier}',
       xpPrestigeTxt: 'Next Star ★ in {n} XP',
+      dailyLabel: 'Daily Goal (75% Streak · 100% Cards)',
+      dailyStatus: '{xp} / {goal} XP ({pct}%)',
+      dailyGuaranteed: ' · Day Secured!',
+      dailyPerfect: ' · Perfect Day!',
+      campfireBtn: '🔥 Rest at Campfire ({n})',
+      campfireActiveBtn: '🔥 Resting (Click to resume)',
+      newDayBtn: '🌅 New Daily Cycle',
       nextKicker: 'Next evolution',
       nextMaxKicker: 'Infinite Endgame',
       nextMaxTitle: 'Prestige Star ★{n}',
       nextMaxDesc: 'Every +500 XP grants a new star with no dead ceiling.',
       nextUnlockDesc: 'Activates: {layer}',
-      simTitle: 'Weighted Actions Simulator',
-      simSub: 'Earn impact-weighted XP or log streak days to activate all 4 cosmetic slots.',
+      bossSectionTitle: '⚔️ Everyday Boss Fight',
+      bossSectionSub: 'Turn a real-life problem into a Boss. Finish steps or actions to deal Combo damage!',
+      boss_inbox: 'Inbox Overload Dragon',
+      boss_inbox_s1: 'Archive 15 old emails',
+      boss_inbox_s2: 'Reply to 3 urgent threads',
+      boss_inbox_s3: 'Unsubscribe from 2 noisy lists',
+      boss_finance: 'Monthly Bills Golem',
+      boss_finance_s1: 'Review weekly expenses',
+      boss_finance_s2: 'Pay or schedule due bills',
+      boss_finance_s3: 'Move savings to goal',
+      boss_study: 'Procrastination Hydra',
+      boss_study_s1: 'Clear desk & silence phone',
+      boss_study_s2: 'Study 25 min distraction-free',
+      boss_study_s3: 'Write 3 practical takeaways',
+      bossPreset_inbox: '📧 Inbox',
+      bossPreset_finance: '💳 Bills',
+      bossPreset_study: '📚 Focus',
+      bossHpTxt: 'HP: {hp} / {max}',
+      bossRewardHint: 'Defeat for +200 XP & 3 Mystery Cards!',
+      bossDefeatedTag: '🏆 DEFEATED!',
+      bossNextBtn: '⚔️ Summon Next Boss',
+      bossCreateToggle: '+ Create Boss from my real problem',
+      bossNamePh: 'Boss name (e.g., Messy Desk Monster)',
+      bossStep1Ph: 'Step 1 (e.g., Sort papers)',
+      bossStep2Ph: 'Step 2 (e.g., Clear cables)',
+      bossStep3Ph: 'Step 3 (e.g., Take out trash)',
+      bossCreateSubmit: 'Summon Boss',
+      simTitle: 'Weighted Actions & Quests',
+      simSub: '15% chance of 2x CRIT on any action. Complete quests or use 🎲 Reroll.',
       slotsCount: '{n}/4 cosmetic slots active',
       actHabit: 'Anchor Habit',
       actHabitDesc: 'Essential daily consistency',
@@ -191,14 +327,25 @@
       actFocusDesc: 'Focused distraction-free block',
       actQuest: 'Weekly Quest',
       actQuestDesc: 'Medium milestone delivery',
-      actBoss: 'Boss Fight',
-      actBossDesc: 'Hard milestone completed',
+      actBoss: 'Power Strike',
+      actBossDesc: 'Direct hit + hard milestone',
       actStreakTag: '+1 Day · +30 XP',
       actStreak: 'Log Streak Day',
       actStreakDesc: 'Activates Avatar Aura',
+      questsTitle: 'Daily Quick Quests',
+      rerollsTxt: '🎲 Reroll Dice: {n}',
+      rerollBtn: '🎲 Reroll',
+      questDone: '✓ Completed (+{xp} XP)',
+      q_actions3: 'Complete 3 actions today',
+      q_focus2: 'Finish 2 Deep Work sessions',
+      q_habit2: 'Complete 2 Anchor Habits',
+      q_boss2: 'Land 2 hits on the Boss',
+      q_combo3: 'Reach a 3x Combo streak',
+      q_crit1: 'Land 1 Critical Hit (2x)',
       sandboxTitle: 'Demo Sandbox',
-      sandboxNote: 'Jump across tiers to inspect layers. In production, XP never regresses.',
+      sandboxNote: 'Jump across tiers or open cards to test. In production, XP never regresses.',
       sandboxJumpPrestige: '+500 XP Prestige',
+      sandboxOpenCards: '🃏 Open 3 Cards',
       sandboxReset: 'Reset Demo',
       tiersTitle: '6-Tier Track & Cumulative Layers',
       tiersSub: 'Each tier adds luminous depth while keeping AA contrast in Light & Dark.',
@@ -233,15 +380,62 @@
       statusActive: 'Active in UI',
       toastTierUp: 'Reached {tier} Tier!',
       toastAch: 'Achievement unlocked: {name}',
+      toastCrit: '💥 CRITICAL HIT 2x!',
+      toastDaily75: '🔥 75% reached! Daily Streak secured.',
+      toastDaily100: '🏆 100% reached! +1 Campfire Charge & 3 Cards!',
+      toastBossWin: '⚔️ Boss defeated! +200 XP & 3 Mystery Cards!',
+      toastQuestDone: '🎯 Quest cleared: {name} (+{xp} XP)',
+      toastCampfire: '🔥 Campfire Mode on! Streak protected (+25 XP).',
+      cardsKicker: 'Surprise Reward',
+      cardsTitle: 'Pick 1 Golden Card',
+      cardsSub: 'Tap a card to reveal your Power-Up (and peek at what the others held).',
+      cardsClose: 'Collect & continue',
+      cardFront: 'Mystery Card',
+      card_overdrive_t: 'Overdrive 2x XP',
+      card_overdrive_d: 'Your next 3 actions grant double XP!',
+      card_bossStrike_t: 'Lightning Mega Strike',
+      card_bossStrike_d: 'Deals 160 direct damage to Boss + 60 XP!',
+      card_supplies_t: 'Campfire + Dice Kit',
+      card_supplies_d: '+1 Campfire Charge, +2 Reroll Dice & +50 XP!',
+      card_jackpot_t: 'Prismatic Jackpot',
+      card_jackpot_d: 'Instant +180 XP boost to your bar!',
       modalKicker: 'Visual Evolution Unlocked',
       modalTitle: 'You reached {tier}!',
       modalLayer: 'New layer auto-equipped: {layer}',
       modalClose: 'Continue journey',
       footerText: 'Developed by',
       cursorOn: '👾 Mini-Avatars: ON',
-      cursorOff: '👾 Mini-Avatars: OFF'
+      cursorOff: '👾 Mini-Avatars: OFF',
+      m_welcome: 'Ready to turn today into a game? Pet me or strike the Boss!',
+      m_crit: 'CRITICAL HIT! Double XP and massive Boss damage!',
+      m_combo: 'Combo {mult}x on fire! Keep the streak rolling!',
+      m_bossLow: 'The Boss is almost down! One more push!',
+      m_bossWin: 'VICTORY! You crushed the Boss and unlocked 3 Cards!',
+      m_campfire: 'Take a breather by the campfire. Your streak is safe today.',
+      m_overdrive: 'Overdrive active! Enjoy double XP!',
+      m_nearTier: 'Almost at the next Tier! You got this!',
+      m_pet1: 'Hey! Every small step counts as real XP.',
+      m_pet2: 'Remember: hitting 75% already secures your day!',
+      m_pet3: 'Low energy today? Light the Campfire guilt-free!'
     }
   };
+
+  function makePresetBoss(presetIdx = 0) {
+    const p = BOSS_PRESETS[presetIdx % BOSS_PRESETS.length];
+    return {
+      presetIdx: presetIdx % BOSS_PRESETS.length,
+      id: p.id,
+      customName: '',
+      maxHp: p.maxHp,
+      hp: p.maxHp,
+      defeated: false,
+      steps: p.steps.map((dmg, idx) => ({ key: `boss_${p.id}_s${idx + 1}`, custom: '', dmg, done: false }))
+    };
+  }
+
+  function pickInitialQuests() {
+    return QUEST_POOL.slice(0, 3).map((q) => ({ ...q, progress: 0, claimed: false }));
+  }
 
   const defaultState = () => ({
     xp: 0,
@@ -253,19 +447,40 @@
     brand: 'unity',
     sfx: false,
     sfxKit: 'retro',
-    cursorFx: true
+    cursorFx: true,
+    comboCount: 0,
+    overdriveCharges: 0,
+    campfireCharges: 2,
+    campfireActive: false,
+    rerolls: 3,
+    dailyXp: 0,
+    dailyGoal: 150,
+    daily75Done: false,
+    daily100Done: false,
+    mascotMsgKey: 'm_welcome',
+    mascotMsgVars: {},
+    boss: makePresetBoss(0),
+    quests: pickInitialQuests()
   });
 
   const loadState = () => {
     try {
       const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      return { ...defaultState(), ...parsed };
+      const base = defaultState();
+      return {
+        ...base,
+        ...parsed,
+        boss: parsed.boss?.steps ? parsed.boss : base.boss,
+        quests: Array.isArray(parsed.quests) && parsed.quests.length === 3 ? parsed.quests : base.quests
+      };
     } catch {
       return defaultState();
     }
   };
 
   let state = loadState();
+  let pendingCardsAfterTierModal = false;
+
   const saveState = () => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -285,9 +500,14 @@
   const getTierIndex = (xp) => TIERS.reduce((acc, tier, idx) => (xp >= tier.xp ? idx : acc), 0);
   const getPrestigeStars = (xp) => (xp >= 3000 ? Math.floor((xp - 3000) / PRESTIGE_STEP) : 0);
   const getGlobalLevel = (xp) => 1 + Math.floor(xp / 65);
+  const getComboMult = (count) => (count >= 4 ? 1.5 : count === 3 ? 1.3 : count === 2 ? 1.15 : 1);
   const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 6 Mascotes SVG morfológicos com gradiente tricolor e brilho especular
+  function setMascotSpeech(key, vars = {}) {
+    state.mascotMsgKey = key;
+    state.mascotMsgVars = vars;
+  }
+
   function mascotSVG(stage) {
     const [c1, c2, c3] = TIERS[stage].colors;
     const crown = stage >= 3
@@ -332,7 +552,20 @@
     </svg>`;
   }
 
-  // Áudio real da marca com fallback Web Audio
+  function bossSpriteSVG(defeated) {
+    const eyes = defeated
+      ? `<path d="M30 42 L40 52 M40 42 L30 52 M60 42 L70 52 M70 42 L60 52" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>`
+      : `<polygon points="28,42 44,48 30,52" fill="#FDE047"/><polygon points="72,42 56,48 70,52" fill="#FDE047"/>`;
+    const body = defeated ? '#64748B' : '#E11D48';
+    const horn = defeated ? '#94A3B8' : '#F59E0B';
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M22 30 L12 10 L36 22 Z M78 30 L88 10 L64 22 Z" fill="${horn}" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="18" y="24" width="64" height="58" rx="18" fill="${body}" stroke="#0F172A" stroke-width="3"/>
+      ${eyes}
+      <path d="M32 68 L40 62 L50 68 L60 62 L68 68" stroke="#0F172A" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+  }
+
   function playSfx(eventName) {
     if (!state.sfx) return;
     const kit = state.sfxKit === 'suave' ? 'suave' : 'retro';
@@ -350,7 +583,7 @@
         gain.connect(ctx.destination);
         osc.start();
         osc.stop(ctx.currentTime + 0.14);
-      } catch { /* ignore audio context restrictions */ }
+      } catch { /* ignore */ }
     });
   }
 
@@ -365,12 +598,12 @@
     return { unlocked, bestBySlot };
   }
 
-  function spawnFloatingXp(amount, originEl, isFoil) {
+  function spawnFloatingText(text, originEl, isFoil = false) {
     if (reducedMotion()) return;
     const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0 };
     const pill = document.createElement('span');
     pill.className = `float-xp ${isFoil ? 'foil' : ''}`;
-    pill.textContent = `+${amount} XP`;
+    pill.textContent = text;
     pill.style.left = `${rect.left + rect.width / 2}px`;
     pill.style.top = `${rect.top}px`;
     $('#floatingLayer').appendChild(pill);
@@ -408,10 +641,9 @@
     const tick = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (shockwave && frame < 34) {
-        const radius = frame * 14;
         ctx.save();
         ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.arc(cx, cy, frame * 14, 0, Math.PI * 2);
         ctx.strokeStyle = TIERS[tierIdx].spark;
         ctx.globalAlpha = Math.max(0, 1 - frame / 34) * 0.7;
         ctx.lineWidth = 4;
@@ -455,6 +687,126 @@
     $('#modalClose').focus();
   }
 
+  function openMysteryCardsModal() {
+    if (!$('#tierModal').hidden) {
+      pendingCardsAfterTierModal = true;
+      return;
+    }
+    const modal = $('#cardsModal');
+    const grid = $('#mysteryCardsGrid');
+    const closeBtn = $('#cardsModalClose');
+    closeBtn.hidden = true;
+
+    const shuffled = [...CARD_REWARDS].sort(() => Math.random() - 0.5).slice(0, 3);
+    const frontSym = assetUrl(`SÍMBOLOS/ESTRELA AMARELA.png`);
+    let picked = false;
+
+    grid.innerHTML = shuffled.map((r, idx) => `
+      <button type="button" class="mystery-card" data-card-idx="${idx}">
+        <div class="mystery-card-inner">
+          <div class="card-face front">
+            <img src="${frontSym}" alt="">
+            <strong>${t('cardFront')}</strong>
+          </div>
+          <div class="card-face back">
+            <span class="card-reward-icon">${r.icon}</span>
+            <strong class="card-reward-title">${t(`card_${r.id}_t`)}</strong>
+            <span class="card-reward-desc">${t(`card_${r.id}_d`)}</span>
+          </div>
+        </div>
+      </button>
+    `).join('');
+
+    grid.querySelectorAll('.mystery-card').forEach((cardEl) => {
+      cardEl.addEventListener('click', () => {
+        if (picked) return;
+        picked = true;
+        const chosenIdx = Number(cardEl.dataset.cardIdx);
+        const reward = shuffled[chosenIdx];
+        cardEl.classList.add('is-flipped', 'is-chosen');
+        playSfx('moeda');
+
+        setTimeout(() => {
+          grid.querySelectorAll('.mystery-card').forEach((other, i) => {
+            if (i !== chosenIdx) other.classList.add('is-unpicked');
+          });
+          applyCardReward(reward);
+          closeBtn.hidden = false;
+          closeBtn.focus();
+        }, 420);
+      });
+    });
+
+    modal.hidden = false;
+  }
+
+  function applyCardReward(reward) {
+    if (reward.id === 'overdrive') {
+      state.overdriveCharges += 3;
+      setMascotSpeech('m_overdrive');
+      saveState();
+      render();
+      playSfx('conquista');
+    } else if (reward.id === 'bossStrike') {
+      dealBossDamage(160, $('#bossArena'));
+      applyProgress({ xpDelta: 60, originEl: $('#bossArena'), sfxName: 'missao', skipBossDmg: true });
+    } else if (reward.id === 'supplies') {
+      state.campfireCharges = Math.min(5, state.campfireCharges + 1);
+      state.rerolls += 2;
+      applyProgress({ xpDelta: 50, originEl: $('#heroCard'), sfxName: 'conquista', skipBossDmg: true });
+    } else if (reward.id === 'jackpot') {
+      applyProgress({ xpDelta: 180, originEl: $('#heroCard'), sfxName: 'conquista', skipBossDmg: true });
+    }
+  }
+
+  function dealBossDamage(rawDmg, originEl) {
+    if (!state.boss || state.boss.defeated) return;
+    state.boss.hp = Math.max(0, state.boss.hp - rawDmg);
+    const arena = $('#bossArena');
+    if (arena && !reducedMotion()) {
+      arena.classList.remove('boss-hit');
+      void arena.offsetWidth;
+      arena.classList.add('boss-hit');
+    }
+    spawnFloatingText(`-${rawDmg} HP`, originEl || arena, false);
+
+    if (state.boss.hp === 0 && !state.boss.defeated) {
+      state.boss.defeated = true;
+      state.bosses += 1;
+      state.xp += 200;
+      setMascotSpeech('m_bossWin');
+      playSfx('dia_100');
+      pushToast(t('toastBossWin'));
+      burstConfetti(getTierIndex(state.xp), true, true);
+      saveState();
+      render();
+      setTimeout(() => openMysteryCardsModal(), 350);
+    } else if (state.boss.hp / state.boss.maxHp <= 0.3) {
+      setMascotSpeech('m_bossLow');
+    }
+  }
+
+  function advanceQuests(events) {
+    let bonusXp = 0;
+    state.quests.forEach((q) => {
+      if (q.claimed) return;
+      if (q.track === 'maxCombo') {
+        q.progress = Math.max(q.progress, state.comboCount);
+      } else if (events[q.track]) {
+        q.progress = Math.min(q.goal, q.progress + events[q.track]);
+      }
+      if (q.progress >= q.goal) {
+        q.claimed = true;
+        bonusXp += q.xp;
+        playSfx('missao');
+        pushToast(t('toastQuestDone', { name: t(q.id), xp: q.xp }));
+      }
+    });
+    if (bonusXp > 0) {
+      state.xp += bonusXp;
+    }
+  }
+
   function render() {
     const tierIdx = getTierIndex(state.xp);
     const tier = TIERS[tierIdx];
@@ -466,6 +818,7 @@
     document.documentElement.dataset.theme = state.dark ? 'dark' : 'light';
     document.documentElement.dataset.brand = state.brand;
     document.body.dataset.tier = String(tierIdx);
+    document.body.dataset.campfire = String(Boolean(state.campfireActive));
     document.body.style.setProperty('--tier-primary', tier.colors[0]);
     document.body.style.setProperty('--tier-secondary', tier.colors[1]);
     document.body.style.setProperty('--tier-tertiary', tier.colors[2]);
@@ -477,11 +830,9 @@
       el.textContent = t(el.dataset.i18n);
     });
 
-    // Logo oficial por modo
     const logoFile = state.dark ? 'BRANCO E AMARELO.png' : 'AMARELO E AZUL.png';
     $('#brandLogo').src = assetUrl(`LOGOTIPO/RGB (USO PARA WEB)/SEM FUNDO/${logoFile}`);
 
-    // Controles do cabeçalho
     document.querySelectorAll('[data-brand-opt]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.brandOpt === state.brand));
     });
@@ -494,13 +845,13 @@
     $('#cursorFxToggle').setAttribute('aria-pressed', String(state.cursorFx));
     $('#cursorWorld').hidden = !state.cursorFx;
 
-    // Avatar + Símbolo oficial
+    // Avatar + Mascote Falante
     $('#avatarMascot').innerHTML = mascotSVG(tierIdx);
     const symFile = state.dark ? tier.symbolDark : tier.symbol;
     $('#avatarSymbol').src = assetUrl(`SÍMBOLOS/${symFile}`);
     $('#levelChip').textContent = `${t('levelWord')} ${getGlobalLevel(state.xp)}`;
+    $('#mascotBubble').textContent = t(state.mascotMsgKey, state.mascotMsgVars);
 
-    // Slots cosméticos automáticos no Herói
     const avatarStage = $('#avatarStage');
     avatarStage.classList.toggle('has-aura', Boolean(bestBySlot.aura));
     avatarStage.classList.toggle('has-aura-intense', bestBySlot.aura?.rank >= 2);
@@ -529,12 +880,33 @@
       prestigePill.hidden = true;
     }
 
+    const comboMult = getComboMult(state.comboCount);
+    const comboPill = $('#comboPill');
+    if (comboMult > 1) {
+      comboPill.hidden = false;
+      comboPill.classList.toggle('hot', comboMult >= 1.3);
+      comboPill.textContent = `🔥 ${t('comboBadge', { mult: comboMult })}`;
+    } else {
+      comboPill.hidden = true;
+    }
+
+    const odPill = $('#overdrivePill');
+    if (state.overdriveCharges > 0) {
+      odPill.hidden = false;
+      odPill.textContent = t('overdriveBadge', { n: state.overdriveCharges });
+    } else {
+      odPill.hidden = true;
+    }
+
+    $('#campfirePill').hidden = !state.campfireActive;
+    $('#campfirePill').textContent = t('campfireBadge');
+
     $('#tierBadge').textContent = `Tier ${tierIdx} · ${t(`tier_${tier.id}`)}`;
     $('#streakPill').textContent = `🔥 ${t('streakWord')}: ${state.streak}${t('daysUnit')}`;
     $('#tierHeading').textContent = t(`tier_${tier.id}`);
     $('#tierSubtitle').textContent = t(`sub_${tier.id}`);
 
-    // Barra de XP, subníveis e gradiente de meta
+    // Barra de XP
     const span = nextTier ? nextTier.xp - tier.xp : PRESTIGE_STEP;
     const progressInSpan = nextTier ? state.xp - tier.xp : (state.xp - 3000) % PRESTIGE_STEP;
     const pct = Math.min(100, Math.max(0, (progressInSpan / span) * 100));
@@ -553,12 +925,25 @@
       return `<span class="sub-dot ${cls}"></span>`;
     }).join('');
 
-    // Camadas cumulativas
+    // Meta Diária (75% / 100%) + Fogueira
+    const dailyPct = Math.min(100, Math.round((state.dailyXp / state.dailyGoal) * 100));
+    const dailyBlock = $('#dailyBlock');
+    dailyBlock.classList.toggle('reached-75', dailyPct >= 75);
+    dailyBlock.classList.toggle('reached-100', dailyPct >= 100);
+    $('#dailyLabel').textContent = t('dailyLabel');
+    const dailyTag = dailyPct >= 100 ? t('dailyPerfect') : dailyPct >= 75 ? t('dailyGuaranteed') : '';
+    $('#dailyStatus').textContent = t('dailyStatus', { xp: state.dailyXp, goal: state.dailyGoal, pct: dailyPct }) + dailyTag;
+    $('#dailyFill').style.width = `${dailyPct}%`;
+    const campBtn = $('#campfireBtn');
+    campBtn.textContent = state.campfireActive ? t('campfireActiveBtn') : t('campfireBtn', { n: state.campfireCharges });
+    campBtn.disabled = !state.campfireActive && state.campfireCharges <= 0;
+    $('#newDayBtn').hidden = !state.daily100Done;
+    $('#newDayBtn').textContent = t('newDayBtn');
+
     $('#layersStrip').innerHTML = TIERS.map((_, i) => (
       `<span class="layer-chip ${i <= tierIdx ? 'on' : ''}">${i <= tierIdx ? '✓' : '○'} ${t(`layer_${i}`)}</span>`
     )).join('');
 
-    // Prévia do próximo tier
     if (nextTier) {
       $('#nextThumb').innerHTML = mascotSVG(tierIdx + 1);
       $('#nextKicker').textContent = t('nextKicker');
@@ -571,13 +956,59 @@
       $('#nextDesc').textContent = t('nextMaxDesc');
     }
 
+    // Boss Fight do Cotidiano
+    const b = state.boss;
+    const hpPct = Math.max(0, Math.round((b.hp / b.maxHp) * 100));
+    $('#bossPresets').innerHTML = BOSS_PRESETS.map((p, idx) => (
+      `<button type="button" class="sandbox-pill" data-boss-preset="${idx}">${t(`bossPreset_${p.id}`)}</button>`
+    )).join('');
+    $('#bossSprite').innerHTML = bossSpriteSVG(b.defeated);
+    $('#bossName').textContent = b.customName || t(`boss_${b.id}`);
+    $('#bossComboTag').textContent = b.defeated ? t('bossDefeatedTag') : t('comboBadge', { mult: comboMult });
+    $('#bossHpGhost').style.width = `${hpPct}%`;
+    $('#bossHpFill').style.width = `${hpPct}%`;
+    $('#bossHpBar').setAttribute('aria-valuenow', String(hpPct));
+    $('#bossHpText').textContent = t('bossHpTxt', { hp: b.hp, max: b.maxHp });
+    $('#bossRewardHint').textContent = t('bossRewardHint');
+    $('#bossSteps').innerHTML = b.steps.map((st, idx) => `
+      <button type="button" class="boss-step-btn ${st.done ? 'done' : ''}" data-boss-step="${idx}" ${st.done || b.defeated ? 'disabled' : ''}>
+        <span>${st.custom || t(st.key)}</span>
+        <span class="boss-step-dmg">-${st.dmg} HP</span>
+      </button>
+    `).join('');
+    $('#nextBossBtn').hidden = !b.defeated;
+    $('#nextBossBtn').textContent = t('bossNextBtn');
+    $('#customBossName').placeholder = t('bossNamePh');
+    $('#customStep1').placeholder = t('bossStep1Ph');
+    $('#customStep2').placeholder = t('bossStep2Ph');
+    $('#customStep3').placeholder = t('bossStep3Ph');
+
+    // Missões com Reroll
+    $('#rerollsBadge').textContent = t('rerollsTxt', { n: state.rerolls });
+    $('#questsGrid').innerHTML = state.quests.map((q, idx) => {
+      const qPct = Math.min(100, Math.round((q.progress / q.goal) * 100));
+      return `
+        <article class="quest-card ${q.claimed ? 'done' : ''}">
+          <div class="quest-top">
+            <span class="quest-title">${t(q.id)}</span>
+            <button type="button" class="reroll-btn" data-reroll="${idx}" ${q.claimed || state.rerolls <= 0 ? 'disabled' : ''}>${t('rerollBtn')}</button>
+          </div>
+          <div class="ach-mini-bar"><span style="width:${qPct}%"></span></div>
+          <div class="quest-foot">
+            <span>${q.claimed ? t('questDone', { xp: q.xp }) : `${q.progress} / ${q.goal}`}</span>
+            <span>+${q.xp} XP</span>
+          </div>
+        </article>`;
+    }).join('');
+
     $('#slotSummary').textContent = t('slotsCount', { n: Object.keys(bestBySlot).length });
     $('#achCounter').textContent = t('achCounterTxt', { n: unlocked.length, total: ACHIEVEMENTS.length });
 
     // Sandbox
     $('#sandboxPills').innerHTML = [
-      ...TIERS.map((tr, i) => `<button type="button" class="sandbox-pill" data-jump-xp="${tr.xp}">${t(`tier_${tr.id}`)} (${tr.xp})</button>`),
+      ...TIERS.map((tr) => `<button type="button" class="sandbox-pill" data-jump-xp="${tr.xp}">${t(`tier_${tr.id}`)} (${tr.xp})</button>`),
       `<button type="button" class="sandbox-pill" data-add-xp="${PRESTIGE_STEP}">${t('sandboxJumpPrestige')}</button>`,
+      `<button type="button" class="sandbox-pill" id="openCardsSandboxBtn">${t('sandboxOpenCards')}</button>`,
       `<button type="button" class="sandbox-pill danger" id="resetDemoBtn">${t('sandboxReset')}</button>`
     ].join('');
 
@@ -614,39 +1045,92 @@
         </article>`;
     }).join('');
 
-    // Rodapé obrigatório da Camis GameDev
     $('#siteFooter').innerHTML = `${t('footerText')} <a href="http://cmbelem.vercel.app/" target="_blank" rel="noopener noreferrer">Camis GameDev</a>`;
   }
 
-  function applyProgress({ xpDelta = 0, streakDelta = 0, isBoss = false, originEl = null, sfxName = 'xp', silentJump = false }) {
+  function applyProgress({
+    xpDelta = 0,
+    streakDelta = 0,
+    isBoss = false,
+    bossDmg = 0,
+    questTrack = null,
+    originEl = null,
+    sfxName = 'xp',
+    skipBossDmg = false,
+    allowCrit = true
+  }) {
     const prevTier = getTierIndex(state.xp);
     const prevUnlocked = new Set(ACHIEVEMENTS.filter((a) => state[a.metric] >= a.goal).map((a) => a.id));
 
-    state.xp = Math.max(0, state.xp + xpDelta);
+    state.campfireActive = false;
+    state.comboCount += 1;
+    const comboMult = getComboMult(state.comboCount);
+    const isCrit = allowCrit && xpDelta > 0 && Math.random() < 0.15;
+    const critMult = isCrit ? 2 : 1;
+    const hasOverdrive = state.overdriveCharges > 0 && xpDelta > 0;
+    if (hasOverdrive) state.overdriveCharges -= 1;
+    const odMult = hasOverdrive ? 2 : 1;
+
+    const finalXp = Math.round(xpDelta * comboMult * critMult * odMult);
+    state.xp = Math.max(0, state.xp + finalXp);
+    state.dailyXp += finalXp;
     state.streak += streakDelta;
-    if (xpDelta > 0) state.actions += 1;
+    if (finalXp > 0) state.actions += 1;
     if (isBoss) state.bosses += 1;
 
-    saveState();
-    // Cursor Spotlight interativo nos cards
-  document.querySelectorAll('.card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      if (reducedMotion()) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
+    const questEvents = { actions: 1, crits: isCrit ? 1 : 0, bossHits: 0 };
+    if (questTrack) questEvents[questTrack] = 1;
 
-  render();
+    const dmgBase = bossDmg > 0 ? bossDmg : (!skipBossDmg && xpDelta > 0 ? Math.min(60, Math.round(xpDelta * 0.45)) : 0);
+    const finalDmg = Math.round(dmgBase * comboMult * critMult);
+    if (finalDmg > 0 && state.boss && !state.boss.defeated) {
+      questEvents.bossHits = 1;
+      dealBossDamage(finalDmg, originEl);
+    }
+
+    advanceQuests(questEvents);
+
+    // Marcos da Meta Diária (75% e 100%)
+    const dailyPct = (state.dailyXp / state.dailyGoal) * 100;
+    if (!state.daily75Done && dailyPct >= 75) {
+      state.daily75Done = true;
+      state.streak += 1;
+      playSfx('dia_75');
+      pushToast(t('toastDaily75'));
+    }
+    if (!state.daily100Done && dailyPct >= 100) {
+      state.daily100Done = true;
+      state.campfireCharges = Math.min(5, state.campfireCharges + 1);
+      playSfx('dia_100');
+      pushToast(t('toastDaily100'));
+      setTimeout(() => openMysteryCardsModal(), 450);
+    }
+
+    // Reação contextual do Mascote
+    if (isCrit) {
+      setMascotSpeech('m_crit');
+      pushToast(t('toastCrit'));
+      playSfx('moeda');
+    } else if (state.overdriveCharges > 0) {
+      setMascotSpeech('m_overdrive');
+    } else if (comboMult >= 1.3) {
+      setMascotSpeech('m_combo', { mult: comboMult });
+    } else {
+      const nt = TIERS[getTierIndex(state.xp) + 1];
+      if (nt && (nt.xp - state.xp) <= 60) setMascotSpeech('m_nearTier');
+    }
+
+    saveState();
+    render();
 
     const nextTier = getTierIndex(state.xp);
     const { bestBySlot } = getActiveCosmetics();
-    const foilPills = bestBySlot.celebration?.rank >= 2;
+    const foilPills = isCrit || hasOverdrive || bestBySlot.celebration?.rank >= 2;
     const symbolConfetti = Boolean(bestBySlot.celebration);
 
-    if (xpDelta > 0 && !silentJump) {
-      spawnFloatingXp(xpDelta, originEl, foilPills);
+    if (finalXp > 0) {
+      const label = isCrit ? `💥 +${finalXp} XP (2x!)` : `+${finalXp} XP`;
+      spawnFloatingText(label, originEl, foilPills);
       const stage = $('#avatarStage');
       stage.classList.add('react-xp');
       setTimeout(() => stage.classList.remove('react-xp'), 260);
@@ -659,9 +1143,9 @@
       pushToast(t('toastTierUp', { tier: t(`tier_${TIERS[nextTier].id}`) }));
       burstConfetti(nextTier, symbolConfetti, true);
       openTierModal(prevTier, nextTier);
-    } else if (!silentJump && xpDelta > 0) {
+    } else if (finalXp > 0 && !isCrit) {
       playSfx(sfxName);
-      if (xpDelta >= 140) burstConfetti(nextTier, symbolConfetti, false);
+      if (finalXp >= 140) burstConfetti(nextTier, symbolConfetti, false);
     }
 
     ACHIEVEMENTS.forEach((a) => {
@@ -672,11 +1156,110 @@
     });
   }
 
-  // Eventos de UI
+  // Eventos do Mascote, Fogueira e Meta Diária
+  const petMascot = () => {
+    const keys = ['m_pet1', 'm_pet2', 'm_pet3'];
+    setMascotSpeech(keys[Math.floor(Math.random() * keys.length)]);
+    saveState();
+    render();
+    playSfx('clique');
+    const stage = $('#avatarStage');
+    stage.classList.add('react-xp');
+    setTimeout(() => stage.classList.remove('react-xp'), 260);
+  };
+  $('#avatarFrame').addEventListener('click', petMascot);
+  $('#avatarFrame').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); petMascot(); }
+  });
+
+  $('#campfireBtn').addEventListener('click', (e) => {
+    if (state.campfireActive) {
+      state.campfireActive = false;
+      setMascotSpeech('m_welcome');
+      saveState();
+      render();
+      playSfx('clique');
+      return;
+    }
+    if (state.campfireCharges <= 0) return;
+    state.campfireCharges -= 1;
+    state.campfireActive = true;
+    state.comboCount = 0;
+    state.streak += 1;
+    state.xp += 25;
+    setMascotSpeech('m_campfire');
+    playSfx('streak');
+    pushToast(t('toastCampfire'));
+    spawnFloatingText('+25 XP 🔥', e.currentTarget, true);
+    saveState();
+    render();
+  });
+
+  $('#newDayBtn').addEventListener('click', () => {
+    state.dailyXp = 0;
+    state.daily75Done = false;
+    state.daily100Done = false;
+    state.quests = pickInitialQuests();
+    saveState();
+    render();
+    playSfx('clique');
+  });
+
+  // Eventos do Boss Fight
+  $('#bossSteps').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-boss-step]');
+    if (!btn || state.boss.defeated) return;
+    const idx = Number(btn.dataset.bossStep);
+    const step = state.boss.steps[idx];
+    if (!step || step.done) return;
+    step.done = true;
+    applyProgress({ xpDelta: 40, bossDmg: step.dmg, questTrack: 'bossHits', originEl: btn, sfxName: 'missao' });
+  });
+
+  $('#bossPresets').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-boss-preset]');
+    if (!btn) return;
+    state.boss = makePresetBoss(Number(btn.dataset.bossPreset));
+    saveState();
+    render();
+    playSfx('clique');
+  });
+
+  $('#nextBossBtn').addEventListener('click', () => {
+    state.boss = makePresetBoss((state.boss.presetIdx ?? 0) + 1);
+    saveState();
+    render();
+    playSfx('clique');
+  });
+
+  $('#bossForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.boss = {
+      presetIdx: 0,
+      id: 'custom',
+      customName: $('#customBossName').value.trim(),
+      maxHp: 300,
+      hp: 300,
+      defeated: false,
+      steps: [
+        { key: '', custom: $('#customStep1').value.trim(), dmg: 100, done: false },
+        { key: '', custom: $('#customStep2').value.trim(), dmg: 100, done: false },
+        { key: '', custom: $('#customStep3').value.trim(), dmg: 100, done: false }
+      ]
+    };
+    e.target.reset();
+    $('#bossCreator').open = false;
+    saveState();
+    render();
+    playSfx('missao');
+  });
+
+  // Eventos das Ações Ponderadas e Missões com Reroll
   document.querySelectorAll('.action-btn[data-xp]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const xp = Number(btn.dataset.xp);
-      applyProgress({ xpDelta: xp, isBoss: xp >= 300, originEl: btn, sfxName: btn.dataset.sfx || 'xp' });
+      const track = xp === 20 ? 'habits' : xp === 60 ? 'focus' : null;
+      applyProgress({ xpDelta: xp, isBoss: xp >= 300, questTrack: track, originEl: btn, sfxName: btn.dataset.sfx || 'xp' });
     });
   });
 
@@ -684,6 +1267,22 @@
     applyProgress({ xpDelta: 30, streakDelta: 1, originEl: e.currentTarget, sfxName: 'streak' });
   });
 
+  $('#questsGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-reroll]');
+    if (!btn || state.rerolls <= 0) return;
+    const idx = Number(btn.dataset.reroll);
+    const activeIds = new Set(state.quests.map((q) => q.id));
+    const candidates = QUEST_POOL.filter((q) => !activeIds.has(q.id));
+    if (candidates.length === 0) return;
+    const nextQuest = candidates[Math.floor(Math.random() * candidates.length)];
+    state.quests[idx] = { ...nextQuest, progress: 0, claimed: false };
+    state.rerolls -= 1;
+    saveState();
+    render();
+    playSfx('clique');
+  });
+
+  // Sandbox & Controles Globais
   $('#sandboxPills').addEventListener('click', (e) => {
     const jumpBtn = e.target.closest('[data-jump-xp]');
     if (jumpBtn) {
@@ -691,17 +1290,7 @@
       const prevTier = getTierIndex(state.xp);
       state.xp = targetXp;
       saveState();
-      // Cursor Spotlight interativo nos cards
-  document.querySelectorAll('.card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      if (reducedMotion()) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-
-  render();
+      render();
       const nextTier = getTierIndex(state.xp);
       if (nextTier > prevTier) {
         playSfx('level_up');
@@ -715,25 +1304,21 @@
 
     const addBtn = e.target.closest('[data-add-xp]');
     if (addBtn) {
-      applyProgress({ xpDelta: Number(addBtn.dataset.addXp), originEl: addBtn, sfxName: 'missao' });
+      applyProgress({ xpDelta: Number(addBtn.dataset.addXp), originEl: addBtn, sfxName: 'missao', allowCrit: false });
+      return;
+    }
+
+    if (e.target.id === 'openCardsSandboxBtn') {
+      openMysteryCardsModal();
+      playSfx('clique');
       return;
     }
 
     if (e.target.id === 'resetDemoBtn') {
-      const preserved = { lang: state.lang, dark: state.dark, brand: state.brand, sfx: state.sfx, sfxKit: state.sfxKit };
+      const preserved = { lang: state.lang, dark: state.dark, brand: state.brand, sfx: state.sfx, sfxKit: state.sfxKit, cursorFx: state.cursorFx };
       state = { ...defaultState(), ...preserved };
       saveState();
-      // Cursor Spotlight interativo nos cards
-  document.querySelectorAll('.card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      if (reducedMotion()) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-
-  render();
+      render();
       playSfx('clique');
     }
   });
@@ -742,17 +1327,7 @@
     btn.addEventListener('click', () => {
       state.brand = btn.dataset.brandOpt;
       saveState();
-      // Cursor Spotlight interativo nos cards
-  document.querySelectorAll('.card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      if (reducedMotion()) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-
-  render();
+      render();
       playSfx('clique');
     });
   });
@@ -793,13 +1368,29 @@
     playSfx('clique');
   });
 
-  const closeModal = () => { $('#tierModal').hidden = true; };
-  $('#modalClose').addEventListener('click', closeModal);
+  const closeTierModal = () => {
+    $('#tierModal').hidden = true;
+    if (pendingCardsAfterTierModal) {
+      pendingCardsAfterTierModal = false;
+      openMysteryCardsModal();
+    }
+  };
+  $('#modalClose').addEventListener('click', closeTierModal);
   $('#tierModal').addEventListener('click', (e) => {
-    if (e.target.id === 'tierModal') closeModal();
+    if (e.target.id === 'tierModal') closeTierModal();
   });
+
+  const closeCardsModal = () => { $('#cardsModal').hidden = true; };
+  $('#cardsModalClose').addEventListener('click', closeCardsModal);
+  $('#cardsModal').addEventListener('click', (e) => {
+    if (e.target.id === 'cardsModal' && !$('#cardsModalClose').hidden) closeCardsModal();
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !$('#tierModal').hidden) closeModal();
+    if (e.key === 'Escape') {
+      if (!$('#tierModal').hidden) closeTierModal();
+      else if (!$('#cardsModal').hidden && !$('#cardsModalClose').hidden) closeCardsModal();
+    }
   });
 
   // Cursor Spotlight interativo nos cards
@@ -834,35 +1425,29 @@
   const MINI_MASCOTS = TIERS.map((_, i) => miniMascotSVG(i));
 
   // ========================================================================
-  // Motor do Cenário de Jogo (#bgCanvas): Sprites por Tier, Cometas e Paralaxe
+  // Motor do Cenário de Jogo (#bgCanvas) + Mini-Avatares no Cursor (#cursorWorld)
   // ========================================================================
-  const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2, lastX: window.innerWidth / 2, lastY: window.innerHeight / 2, dist: 0, active: false };
+  const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2, lastX: window.innerWidth / 2, lastY: window.innerHeight / 2, dist: 0 };
   const bgCanvas = $('#bgCanvas');
   const bgCtx = bgCanvas.getContext('2d');
   let bgSprites = [];
   let comets = [];
 
-  function resizeBg() {
-    bgCanvas.width = window.innerWidth;
-    bgCanvas.height = window.innerHeight;
-  }
+  const resizeBg = () => { bgCanvas.width = window.innerWidth; bgCanvas.height = window.innerHeight; };
   resizeBg();
   window.addEventListener('resize', resizeBg);
 
-  function createBgSprites() {
-    bgSprites = Array.from({ length: 52 }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      size: 7 + Math.random() * 14,
-      speedY: -(0.22 + Math.random() * 0.65),
-      speedX: (Math.random() - 0.5) * 0.35,
-      rot: Math.random() * Math.PI * 2,
-      rotSpeed: (Math.random() - 0.5) * 0.02,
-      depth: 0.4 + Math.random() * 0.9,
-      kind: Math.floor(Math.random() * 4)
-    }));
-  }
-  createBgSprites();
+  bgSprites = Array.from({ length: 52 }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    size: 7 + Math.random() * 14,
+    speedY: -(0.22 + Math.random() * 0.65),
+    speedX: (Math.random() - 0.5) * 0.35,
+    rot: Math.random() * Math.PI * 2,
+    rotSpeed: (Math.random() - 0.5) * 0.02,
+    depth: 0.4 + Math.random() * 0.9,
+    kind: Math.floor(Math.random() * 4)
+  }));
 
   function drawStageLoop() {
     const tierIdx = getTierIndex(state.xp);
@@ -875,14 +1460,7 @@
     const py = ((pointer.y / Math.max(1, h)) - 0.5) * 20;
     const activeCount = Math.min(bgSprites.length, 18 + tierIdx * 7);
     const palette = [...tier.colors, tier.spark];
-    const glyphsByTier = [
-      ['+', '■', '+'],
-      ['[ ]', '◆', '+'],
-      ['★', '●', '[ ]'],
-      ['◆', 'X', '★'],
-      ['✦', '◆', '★'],
-      ['♛', '✦', '★']
-    ][tierIdx];
+    const glyphsByTier = [['+', '■', '+'], ['[ ]', '◆', '+'], ['★', '●', '[ ]'], ['◆', 'X', '★'], ['✦', '◆', '★'], ['♛', '✦', '★']][tierIdx];
 
     if (!reducedMotion()) {
       for (let i = 0; i < activeCount; i++) {
@@ -894,12 +1472,9 @@
         if (s.x < -30) s.x = w + 30;
         if (s.x > w + 30) s.x = -30;
 
-        const drawX = s.x - px * s.depth;
-        const drawY = s.y - py * s.depth;
         const color = palette[i % palette.length];
-
         bgCtx.save();
-        bgCtx.translate(drawX, drawY);
+        bgCtx.translate(s.x - px * s.depth, s.y - py * s.depth);
         bgCtx.rotate(s.rot);
         bgCtx.globalAlpha = state.dark ? 0.38 : 0.28;
         bgCtx.fillStyle = color;
@@ -927,16 +1502,8 @@
         bgCtx.restore();
       }
 
-      // Cometas cadentes a partir do Tier 4 (Diamante)
       if (tierIdx >= 4 && Math.random() < (tierIdx === 5 ? 0.045 : 0.02)) {
-        comets.push({
-          x: Math.random() * w * 0.9,
-          y: -20,
-          vx: 6 + Math.random() * 5,
-          vy: 4 + Math.random() * 4,
-          life: 1,
-          color: palette[Math.floor(Math.random() * palette.length)]
-        });
+        comets.push({ x: Math.random() * w * 0.9, y: -20, vx: 6 + Math.random() * 5, vy: 4 + Math.random() * 4, life: 1, color: palette[Math.floor(Math.random() * palette.length)] });
       }
       comets = comets.filter((c) => c.life > 0);
       for (const c of comets) {
@@ -956,14 +1523,10 @@
         c.life -= 0.022;
       }
     }
-
     requestAnimationFrame(drawStageLoop);
   }
   requestAnimationFrame(drawStageLoop);
 
-  // ========================================================================
-  // Sistema Duplo de Mini-Avatares no Cursor (Party RPG + Spawner Arcade)
-  // ========================================================================
   const cursorWorld = $('#cursorWorld');
   let party = [];
   let lastPartyCount = -1;
@@ -1010,27 +1573,21 @@
     el.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 34)}deg`);
 
     const tags = ['+', '[ ]', '★', 'X', '✦', '♛'];
-    const tagHtml = tierIdx >= 2 && Math.random() < 0.65
-      ? `<span class="cursor-spawn-tag">${tags[stage]}</span>`
-      : '';
+    const tagHtml = tierIdx >= 2 && Math.random() < 0.65 ? `<span class="cursor-spawn-tag">${tags[stage]}</span>` : '';
     el.innerHTML = `${MINI_MASCOTS[stage]}${tagHtml}`;
     cursorWorld.appendChild(el);
     setTimeout(() => el.remove(), 860);
   }
 
   window.addEventListener('pointermove', (e) => {
-    pointer.active = true;
     pointer.x = e.clientX;
     pointer.y = e.clientY;
-    const dx = e.clientX - pointer.lastX;
-    const dy = e.clientY - pointer.lastY;
-    pointer.dist += Math.hypot(dx, dy);
+    pointer.dist += Math.hypot(e.clientX - pointer.lastX, e.clientY - pointer.lastY);
     pointer.lastX = e.clientX;
     pointer.lastY = e.clientY;
 
     const tierIdx = getTierIndex(state.xp);
-    const threshold = AVATAR_CONFIG.spawnDistanceByTier[tierIdx];
-    if (pointer.dist >= threshold) {
+    if (pointer.dist >= AVATAR_CONFIG.spawnDistanceByTier[tierIdx]) {
       pointer.dist = 0;
       spawnMiniAvatarAt(e.clientX, e.clientY, false);
     }
@@ -1038,11 +1595,8 @@
 
   window.addEventListener('pointerdown', (e) => {
     if (!state.cursorFx || reducedMotion()) return;
-    const tierIdx = getTierIndex(state.xp);
-    const burstCount = AVATAR_CONFIG.clickBurstBase + tierIdx;
-    for (let i = 0; i < burstCount; i++) {
-      spawnMiniAvatarAt(e.clientX, e.clientY, true);
-    }
+    const burstCount = AVATAR_CONFIG.clickBurstBase + getTierIndex(state.xp);
+    for (let i = 0; i < burstCount; i++) spawnMiniAvatarAt(e.clientX, e.clientY, true);
   }, { passive: true });
 
   function updatePartyLoop() {

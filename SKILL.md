@@ -48,8 +48,8 @@ A gamificação é o núcleo que transforma o projeto em uma experiência memor�
    *(Ex.: aumentar retenção diária, motivar conclusão de tarefas, combater procrastinação, ensinar uma habilidade complexa, engajar comunidade, melhorar onboarding, fidelizar clientes).*
 2. **Qual é o segmento / nicho de atuação?**
    *(Ex.: Educação/EdTech, Produtividade, Saúde/Fitness, Finanças, E-commerce, Jogos/GameDev, RH/Treinamento).*
-3. **Quais fontes de XP e conquistas sustentarão a progressão?**
-   A skill **não usa arquétipos de jogador**. A progressão é guiada **somente por XP e conquistas**, para todos os usuários. Colete: (a) quais ações geram XP (com peso por impacto), (b) quais conquistas existirão e (c) se os limiares dos tiers seguirão a curva padrão ou customizada. Aplique a seção 3.2.
+3. **Quais fontes de XP, conquistas e módulos de gameplay sustentarão a progressão?**
+   A skill **não usa arquétipos de jogador**. A progressão é guiada **somente por XP e conquistas**, para todos os usuários. Colete: (a) quais ações geram XP (com peso por impacto), (b) quais conquistas existirão, (c) se os limiares dos tiers seguirão a curva padrão ou customizada e (d) quais **módulos de gameplay do cotidiano (Seção 3.3)** entrarão no produto — recomendando por padrão o trio integrado: **Boss Fight + Combo**, **Meta 75%/100% + Crítico + 3 Cartas/Reroll**, e **Mascote Vivo + Fogueira**. Aplique as seções 3.2 e 3.3.
 4. **Incluir efeitos sonoros de gamificação?** (Sim / Não)
    * Se **Não**: nenhum áudio no projeto.
    * Se **Sim**: pergunte qual kit (`assets/SFX/`): 🎮 **Retro 8-bit** (chiptune, coerente com a intro da marca) ou 🎧 **Suave** (senoidal, moderno). Aplique a seção 3.1.
@@ -217,6 +217,27 @@ Independentemente do tier de XP, conquistas ativam automaticamente **4 slots vis
   * **`prefers-reduced-motion: reduce`:** Substitui animações contínuas, *shimmer* em movimento, rotação de moldura e confete por **equivalentes estáticos de alto padrão** (gradientes metálicos fixos, bordas duplas e brilhos estáticos preservados).
   * **Identidade preservada:** Cantos arredondados (`16px–24px` e `9999px`) e rodapé oficial da Camis GameDev intactos em todos os tiers.
 
+### ⚔️ 3.3 Loops Ativos de Jogo para Problemas do Cotidiano (Everyday RPG — Zero Moedas)
+Além da elevação estética por XP (Seção 3.2), sistemas que resolvem problemas reais do cotidiano devem transformar a rotina em **gameplay ativo sem depender de moedas virtuais**:
+
+#### 3.3.1 Boss Fight Criável & Multiplicador de Combo
+* **Transformar metas grandes em Chefes:** O usuário converte qualquer problema real (ex.: *"Zerar caixa de entrada"*, *"Organizar finanças"*, *"Entregar módulo"*) em um **Boss** com nome, barra de HP estilo jogo de luta e subtarefas/etapas clicáveis.
+* **Feedback visceral de impacto:** Cada etapa concluída (e ações do dia) causa dano ao Boss com barra de **dano residual (*ghost HP bar*)**, tremor leve (*hit shake* desativado em `reduced-motion`) e números flutuantes `-XX HP`.
+* **Multiplicador de Combo:** Ações em sequência escalam o Combo (`1.0x` → `1.15x` → `1.3x` → `1.5x MAX`), amplificando XP e dano ao Boss sem punir pausas com perda de XP.
+* **Vitória no Boss:** Zerar o HP dispara bônus de XP, celebração e abertura automática do **Minijogo das 3 Cartas Douradas**.
+
+#### 3.3.2 Meta Diária (75%/100%), Crítico, Reroll e Minijogo das 3 Cartas Misteriosas
+* **Limiar Duplo do Dia (75% / 100%):**
+  * **`75%` (Ouro — Dia Garantido):** Salva/consolida o Streak do dia com celebração e SFX `dia_75`, evitando frustração por dias imperfeitos.
+  * **`100%` (Esmeralda — Dia Perfeito):** Concede `+1 Carga de Fogueira`, SFX `dia_100` e abre o **Minijogo das 3 Cartas Douradas**.
+* **Acerto Crítico (`CRÍTICO 2x!`, ~15%):** Chance surpresa em qualquer ação de dobrar o XP ganho e o dano ao Boss, com pílula dourada e SFX `moeda`.
+* **Missões Rápidas com Dado de Reroll (`🎲`):** 3 micro-desafios rotativos; o botão `🎲 Reroll` consome uma carga de dado para sortear outra missão caso a atual não faça sentido no dia.
+* **Minijogo das 3 Cartas Douradas (sem moedas):** O usuário escolhe 1 de 3 cartas viradas (revelando depois as outras 2 com opacidade reduzida para gerar curiosidade). Recompensas puras de gameplay: `⚡ Overdrive 2x XP` (próximas ações), `💥 Mega Golpe no Boss`, `🔥 Kit Fogueira + Dados` e `💎 Jackpot de XP`.
+
+#### 3.3.3 Mascote Vivo Contextual & Modo Fogueira Anti-Burnout
+* **Balão de fala contextual:** O mascote do usuário reage com falas curtas e empáticas a **Críticos**, **Combo alto**, **Boss com HP <= 30%**, **proximidade de Tier-Up**, **Overdrive ativo** e **clique direto no avatar** (*petting*).
+* **Modo Fogueira (`🔥 Descansar`):** Em dias de baixa energia, o usuário consome `1 Carga de Descanso` (ganha ao fechar metas ou nas Cartas) para **congelar/avançar o Streak sem culpa**, ganhar `+XP` leve de recuperação, ativar clima visual âmbar acolhedor e receber mensagem de apoio do mascote.
+
 ### 🎯 Matriz de Aplicação por Segmento
 * **Educação / Ensino Digital:** Trilhas em mapa de fases, quizzes interativos, streaks diários, vidas/corações, badges de maestria pedagógica.
 * **Produtividade & Hábitos:** RPG de tarefas (HP/XP/Ouro ao cumprir to-dos), avatares evolutivos, penalidades amigáveis (árvore que morre no Forest se perder foco).
@@ -253,7 +274,7 @@ Ao gerar qualquer solução com a skill, verifique:
 2. [ ] O **Tema Claro** é o padrão visual, com o **Tema Escuro** tratado como suporte/toggle opcional?
 3. [ ] Todos os botões, cards e contêineres possuem **cantos arredondados generosos**?
 4. [ ] O rodapé contém obrigatoriamente a assinatura `Desenvolvido por` / `Developed by` Camis GameDev (conforme o idioma) com link para `http://cmbelem.vercel.app/`?
-5. [ ] O sistema inclui XP, conquistas e a **progressão visual por tiers (seção 3.2)**, além de 1 a 2 mecânicas de apoio (ex.: Streaks, Badges, Mapas)?
+5. [ ] O sistema inclui XP, conquistas, a **progressão visual por tiers (seção 3.2)** e os **loops ativos de gameplay escolhidos (seção 3.3)** (ex.: Boss Fight + Combo, Meta 75%/100%, Cartas/Reroll, Mascote Vivo + Fogueira)?
 6. [ ] O código e a solução respeitam a tecnologia solicitada pelo usuário, sem forçar ferramentas não requisitadas?
 7. [ ] O idioma (PT, EN ou PT+EN) foi definido, sem strings hardcoded, com paridade de chaves, alternador (se bilíngue) e rodapé traduzido?
 8. [ ] Se efeitos sonoros foram escolhidos: kit definido, toggle on/off persistido, desligado por padrão, tocando só após interação e com rótulos i18n?

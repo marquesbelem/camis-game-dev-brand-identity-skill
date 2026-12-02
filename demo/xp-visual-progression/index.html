@@ -56,23 +56,28 @@
       <img id="cardCrest" class="card-crest" alt="" aria-hidden="true">
 
       <div class="hero-layout">
-        <!-- Anel do Avatar Evolutivo -->
+        <!-- Anel do Avatar Evolutivo (clicável para interagir com o mascote) -->
         <div class="avatar-stage" id="avatarStage">
           <div class="avatar-aura" aria-hidden="true"></div>
-          <div class="avatar-frame" id="avatarFrame">
+          <div class="avatar-frame" id="avatarFrame" role="button" tabindex="0" aria-label="Interagir com mascote">
             <div class="avatar-mascot" id="avatarMascot"></div>
           </div>
           <img id="avatarSymbol" class="avatar-symbol" alt="" aria-hidden="true">
           <span class="level-chip" id="levelChip"></span>
         </div>
 
-        <!-- Dados de Tier, Barra de XP, Subníveis e Slots Ativos -->
+        <!-- Dados de Tier, Balão do Mascote, Barra de XP e Meta Diária -->
         <div class="hero-info">
+          <div class="mascot-bubble" id="mascotBubble" role="status"></div>
+
           <div class="hero-badges">
             <span class="tier-pill" id="tierBadge"></span>
             <span class="honor-pill" id="honorPill" hidden></span>
             <span class="prestige-pill" id="prestigePill" hidden></span>
             <span class="streak-pill" id="streakPill"></span>
+            <span class="combo-pill" id="comboPill" hidden></span>
+            <span class="overdrive-pill" id="overdrivePill" hidden></span>
+            <span class="campfire-pill" id="campfirePill" hidden></span>
           </div>
 
           <h2 class="tier-heading" id="tierHeading"></h2>
@@ -95,6 +100,23 @@
             </div>
           </div>
 
+          <!-- Barra de Meta Diária (75% Garantido / 100% 3 Cartas) + Modo Fogueira -->
+          <div class="daily-block" id="dailyBlock">
+            <div class="daily-head">
+              <span class="daily-label" id="dailyLabel"></span>
+              <span class="daily-status" id="dailyStatus"></span>
+            </div>
+            <div class="daily-track">
+              <div class="daily-fill" id="dailyFill"></div>
+              <span class="daily-mark mark-75" title="75%">75%</span>
+              <span class="daily-mark mark-100" title="100%">100%</span>
+            </div>
+            <div class="daily-actions">
+              <button type="button" id="campfireBtn" class="campfire-btn"></button>
+              <button type="button" id="newDayBtn" class="sandbox-pill" hidden></button>
+            </div>
+          </div>
+
           <!-- Painel de Camadas Visuais Cumulativas -->
           <div class="layers-strip" id="layersStrip"></div>
         </div>
@@ -111,7 +133,49 @@
       </div>
     </section>
 
-    <!-- Simulador de Ações Ponderadas + Sandbox -->
+    <!-- Boss Fight do Cotidiano -->
+    <section class="card boss-section" id="bossSection">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="bossSectionTitle"></h2>
+          <p class="muted" data-i18n="bossSectionSub"></p>
+        </div>
+        <div class="boss-presets" id="bossPresets"></div>
+      </div>
+
+      <div class="boss-arena" id="bossArena">
+        <div class="boss-sprite" id="bossSprite" aria-hidden="true"></div>
+        <div class="boss-main">
+          <div class="boss-title-row">
+            <h3 class="boss-name" id="bossName"></h3>
+            <span class="boss-combo-tag" id="bossComboTag"></span>
+          </div>
+          <div class="boss-hp-bar" role="progressbar" id="bossHpBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <div class="boss-hp-ghost" id="bossHpGhost"></div>
+            <div class="boss-hp-fill" id="bossHpFill"></div>
+          </div>
+          <div class="boss-hp-meta">
+            <span id="bossHpText"></span>
+            <span class="muted" id="bossRewardHint"></span>
+          </div>
+          <div class="boss-steps" id="bossSteps"></div>
+          <button type="button" id="nextBossBtn" class="btn-primary" hidden></button>
+        </div>
+      </div>
+
+      <details class="boss-creator" id="bossCreator">
+        <summary data-i18n="bossCreateToggle"></summary>
+        <form id="bossForm" class="boss-form">
+          <input type="text" id="customBossName" class="pill-input" maxlength="48" required>
+          <input type="text" id="customStep1" class="pill-input" maxlength="48" required>
+          <input type="text" id="customStep2" class="pill-input" maxlength="48" required>
+          <input type="text" id="customStep3" class="pill-input" maxlength="48" required>
+          <button type="submit" class="btn-primary" data-i18n="bossCreateSubmit"></button>
+        </form>
+      </details>
+    </section>
+
+    <!-- Simulador de Ações Ponderadas + Missões com Reroll + Sandbox -->
     <section class="card sim-card">
       <div class="section-head">
         <div>
@@ -147,6 +211,14 @@
           <strong data-i18n="actStreak"></strong>
           <small data-i18n="actStreakDesc"></small>
         </button>
+      </div>
+
+      <div class="quests-wrap" id="questsWrap">
+        <div class="quests-head">
+          <strong data-i18n="questsTitle"></strong>
+          <span class="slot-indicator" id="rerollsBadge"></span>
+        </div>
+        <div class="quests-grid" id="questsGrid"></div>
       </div>
 
       <div class="sandbox-bar">
@@ -207,6 +279,17 @@
       </div>
       <p id="modalLayerCopy" class="modal-layer"></p>
       <button type="button" id="modalClose" class="btn-primary" data-i18n="modalClose"></button>
+    </div>
+  </div>
+
+  <!-- Modal do Minijogo das 3 Cartas Douradas -->
+  <div id="cardsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cardsModalTitle" hidden>
+    <div class="modal-card cards-modal-card">
+      <span class="modal-kicker" data-i18n="cardsKicker"></span>
+      <h2 id="cardsModalTitle" class="modal-title" data-i18n="cardsTitle"></h2>
+      <p class="muted" id="cardsSubtitle" data-i18n="cardsSub"></p>
+      <div class="mystery-cards-grid" id="mysteryCardsGrid"></div>
+      <button type="button" id="cardsModalClose" class="btn-primary" data-i18n="cardsClose" hidden></button>
     </div>
   </div>
 
