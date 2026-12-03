@@ -8,12 +8,6 @@ A skill é **100% agnóstica a linguagem de programação, framework ou platafor
 
 [![Demo Interativa - Cotidiano RPG & Progressão Visual por XP](demo/xp-visual-progression/banner.png)](https://marquesbelem.github.io/cami-brand-identity-skill/)
 
-> **🕹️ [Abrir Demo Interativa ao Vivo (GitHub Pages)](https://marquesbelem.github.io/cami-brand-identity-skill/)** · Código-fonte em [`demo/xp-visual-progression/`](demo/xp-visual-progression/index.html)
-
----
-
-[![Demo Interativa - Cotidiano RPG & Progressão Visual por XP](demo/xp-visual-progression/banner.png)](https://marquesbelem.github.io/cami-brand-identity-skill/)
-
 > 🎮 **[Abrir Demo Interativa ao Vivo (GitHub Pages)](https://marquesbelem.github.io/cami-brand-identity-skill/)** · Código-fonte em [`demo/xp-visual-progression/index.html`](demo/xp-visual-progression/index.html)
 
 ---
