@@ -1,6 +1,6 @@
 ---
 name: cami-brand-identity
-description: Identidade visual, tokens de design e motor de gamificação estratégica para a marca Camis GameDev. Aplica a identidade da marca (padrão Tema Claro com suporte a Escuro, botões e cards arredondados, assinatura no rodapé e seção opcional de apoio via Pix) e orienta a concepção e implementação de gamificação baseada em XP e conquistas (objetivos, segmentos, mecânicas de retenção e interface que fica mais premium conforme o XP), totalmente agnóstica a linguagem, framework ou plataforma.
+description: Identidade visual, tokens de design e motor de gamificação estratégica para a marca Camis GameDev. Aplica a identidade da marca (padrão Tema Claro com suporte a Escuro, botões e cards arredondados, assinatura no rodapé e seção opcional de apoio via Pix) e orienta a concepção e implementação de gamificação baseada em XP e conquistas (objetivos, segmentos, Card do Avatar Simplificado ou Completo, tipografia Foil Shimmer e hover spotlight/sheen por tier em todo o projeto), totalmente agnóstica a linguagem, framework ou plataforma.
 ---
 
 # 🎯 System Prompt: Camis GameDev Identity & Gamification Engine
@@ -52,8 +52,15 @@ A gamificação é o núcleo que transforma o projeto em uma experiência memor�
 2. **Qual é o segmento / nicho de atuação?**
    *(Ex.: Educação/EdTech, Produtividade, Saúde/Fitness, Finanças, E-commerce, Jogos/GameDev, RH/Treinamento).*
 3. **Quais fontes de XP, conquistas e módulos de gameplay sustentarão a progressão?**
-   A skill **não usa arquétipos de jogador**. A progressão é guiada **somente por XP e conquistas**, para todos os usuários. Colete: (a) quais ações geram XP (com peso por impacto), (b) quais conquistas existirão, (c) se os limiares dos tiers seguirão a curva padrão ou customizada e (d) quais **módulos de gameplay do cotidiano (Seção 3.3)** entrarão no produto — recomendando por padrão o quarteto integrado: **Boss Fight + Combo**, **Meta 75%/100% + Crítico + 3 Cartas/Reroll**, **Mascote Vivo + Fogueira** e **Ímã de Gemas `.io` + Modo Horda *Survivors***. Aplique as seções 3.2 e 3.3.
-4. **Incluir efeitos sonoros de gamificação?** (Sim / Não)
+   A skill **não usa arquétipos de jogador**. A progressão é guiada **somente por XP e conquistas**, para todos os usuários. Colete: (a) quais ações geram XP (com peso por impacto), (b) quais conquistas existirão, (c) se os limiares dos tiers seguirão a curva padrão ou customizada (ex.: curva rápida de 50% para sessões curtas) e (d) quais **módulos de gameplay do cotidiano (Seção 3.3)** entrarão no produto — os módulos são **independentes e opcionais** (ex.: comparadores, simuladores ou EdTechs podem omitir *Boss Fight* mantendo Combo, Meta 75%/100%, Cartas, Mascote/Fogueira e Gemas/Horda, adaptando conquistas/missões/cartas para ações reais do domínio). Por padrão para apps de rotina, recomende o quarteto integrado: **Boss Fight + Combo**, **Meta 75%/100% + Crítico + 3 Cartas/Reroll**, **Mascote Vivo + Fogueira** e **Ímã de Gemas `.io` + Modo Horda *Survivors***. Aplique as seções 3.2 e 3.3.
+4. **Qual formato terá o Card do Avatar / Progresso?**
+   * 🪶 **Card Simplificado (Recomendado para apps com conteúdo principal próprio — comparadores, SaaS, EdTechs, ferramentas):** faixa horizontal enxuta com avatar médio clicável, `Tier · Nível` em *foil shimmer*, XP, fala curta de 1 linha, barra única de XP com miniatura inline do próximo estágio, pílulas compactas (Streak / Meta % / Fogueira) e gaveta recolhida por padrão (`Missões & Tiers ▾`).
+   * 🛡️ **Card Herói Completo:** dashboard RPG expandido com avatar grande, card separado de prévia do próximo tier, barras detalhadas de subníveis e meta diária sempre visíveis — ideal quando o próprio RPG é a tela principal.
+5. **Qual será o alcance visual do Tier na interface do projeto?**
+   * ✨ **Global Completo · Progressivo desde o Tier 0 (Recomendado):** *Foil Shimmer* em títulos (`h1`, `h2`, `h3`, display), bordas/glow evolutivos por Tier e **Hover Interativo (*Cursor Spotlight* radial + *Card Sheen* diagonal)** em **todos os cards principais e subcards** já a partir do Bronze (Tier 0), escalando até o Supernova Lendário (Tier 5).
+   * 🏆 **Global Completo · Desbloqueio por Marco (Tier 2 Ouro / Tier 4 Diamante):** mesmo alcance global em todo o projeto, porém mantendo Tiers 0–1 planos: *Foil Shimmer* nos títulos desperta ao atingir o **Tier 2 (Ouro)** e *Hover Spotlight + Feixe Sheen* em cards e subcards desperta ao atingir o **Tier 4 (Diamante)**.
+   * 🎯 **Contido apenas no Card do Avatar / HUD** (ou **Escolha granular** por efeito, caso o domínio exija área de trabalho neutra).
+6. **Incluir efeitos sonoros de gamificação?** (Sim / Não)
    * Se **Não**: nenhum áudio no projeto.
    * Se **Sim**: pergunte qual kit (`assets/SFX/`): 🎮 **Retro 8-bit** (chiptune, coerente com a intro da marca) ou 🎧 **Suave** (senoidal, moderno). Aplique a seção 3.1.
 
@@ -207,13 +214,22 @@ Cada tier **soma** uma nova camada sem desligar as anteriores:
 | **5 · Lendário** | Supernova *Conic-Gradient* Viva & Prestígio | Moldura do avatar em *conic-gradient* completo (Amarelo, Ciano, Azul, Roxo, Rosa) + halo pulsante; constelação multicolorida no cabeçalho; borda iridescente viva no card herói; contador de Estrelas de Prestígio; mascote Estágio 5. |
 
 * **Cenário de Fundo Evolutivo (*Game-Stage Background*):** Além dos cards, o fundo da aplicação evolui como uma fase de jogo com grid em perspectiva 2.5D, cantoneiras estilo HUD, paralaxe suave no mouse e sprites flutuantes por tier: *blueprint grid* tático + blocos/símbolos `+` (`Bronze`) → *horizon grid* arcade em movimento + fragmentos de XP `[ ]` (`Prata`) → orbes/moedas solares e estrelas `★` (`Ouro`) → ondas *aurora synth-grid* e glifos girando (`Platina`) → nebulosa prismática com cometas cadentes (`Diamante`) → arena cósmica *endgame* com chuva estelar e coroas (`Lendário`).
+* **Alcance Global na UI (Títulos *Foil Shimmer* + Cards & Subcards com Hover Spotlight/Sheen):**
+  * Quando o usuário escolher o alcance **Global Completo**, a estética viva do Tier não fica presa ao card do avatar — ela se propaga para todo o projeto conforme o regime escolhido:
+    * **Progressivo desde o Tier 0 (Recomendado):** `.tier-foil-title` já nasce no Bronze (Tier 0) com gradiente metálico legível e ganha *shimmer* animado crescente da Prata (Tier 1) ao Supernova multicor do Lendário (Tier 5); `.camis-surface-card` e `.camis-subcard` recebem bordas/glow evolutivos, **Cursor Spotlight radial (`::before`)** desde o Tier 0 (`0.25` → `0.60` em T4–T5), elevação de `box-shadow` no `:hover` (T1–T5) e varredura **Card Sheen diagonal (`::after`)** de `-130%` a `130%` nos Tiers 4–5.
+    * **Desbloqueio por Marco (T2/T4):** mantém Tiers 0–1 limpos e planos fora do avatar; desperta *Foil Shimmer* global no **Tier 2 (Ouro)** e *Hover Spotlight + Feixe Sheen* em todos os cards e subcards no **Tier 4 (Diamante)**.
+  * **Contraste Light vs. Dark em `.tier-foil-title`:** Sempre definir paradas cromáticas distintas — tons profundos/saturados no **Light Mode** (garantindo leitura nítida sobre `#FFFFFF`/`#F8FAFC`) e tons neon-foil luminosos no **Dark Mode** (`#0F172A`/`#020617`).
+  * **Contrato de Delegação Global de Pointer (`--spot-x` / `--spot-y`):** Em vez de anexar *listeners* em cada card, usar um único `pointermove` global percorrendo os ancestrais de `e.target` até `document.body` (`while (el && el !== document.body)`) para atualizar simultaneamente `--spot-x` e `--spot-y` em qualquer `.camis-hero-card`, `.camis-surface-card` e `.camis-subcard` sob o ponteiro. Todos os pseudo-elementos usam `pointer-events: none` e a varredura `::after` é desativada em `@media (prefers-reduced-motion: reduce)`.
 
-#### 3.2.3 Arquitetura de Avatares Evolutivos e Símbolos (`assets/SÍMBOLOS`)
+#### 3.2.3 Arquitetura de Avatares Evolutivos, Formatos do Card e Símbolos (`assets/SÍMBOLOS`)
 O avatar é composto automaticamente em **3 anéis**:
 1. **Mascote SVG Evolutivo (6 estágios morfológicos):** Evolui silhueta, expressão, acessórios (visor, asas/antenas geométricas, coroa) e brilho do Estágio 0 ao 5, com reações curtas a eventos (`idle`, `xp-gain`, `tier-up`).
 2. **Moldura Progressiva:** Anel simples no Bronze até *conic-gradient* rotativo no Lendário.
 3. **Insígnia Oficial da Marca:** Utiliza os símbolos reais de `assets/SÍMBOLOS` (`+`, `COLCHETE`, `ESTRELA`, `X`) com variações de cor contrastantes ao fundo ativo.
 4. **Mini-Avatares no Cursor/Toque (*RPG Companion Squad & Cursor Spawner*):** Pequenos mascotes dos tiers já desbloqueados que brotam dinamicamente na posição do ponteiro/clique (com frequência, variedade e leque arcade crescentes por tier) somados a um esquadrão de *companions* em miniatura que segue o cursor em cadeia (`1` a `4` mascotes conforme a progressão), sempre em camada `pointer-events: none`, com toggle visível para o usuário e desativação automática sob `prefers-reduced-motion: reduce`.
+5. **Dois Formatos Oficiais do Card do Avatar:**
+   * **🪶 Card Simplificado (Recomendado para apps com conteúdo principal próprio):** faixa horizontal compacta em 1 linha visual (avatar médio clicável + `Tier · Nível` em *foil shimmer* + pílula de XP + fala curta de 1 linha à esquerda; barra única de XP com miniatura inline do próximo tier + pílulas compactas de Streak / Meta `%` / Fogueira + botão de gaveta `Missões & Tiers ▾` recolhida por padrão à direita). Preserva a prévia obrigatória do próximo tier sem competir com o conteúdo principal.
+   * **🛡️ Card Herói Completo:** dashboard expandido com avatar grande, card lateral dedicado de Prévia do Próximo Tier, barras separadas de subníveis/meta diária e faixa de camadas sempre visíveis.
 
 #### 3.2.4 Conquistas como Multiplicadores Cosméticos Automáticos (4 Slots)
 Independentemente do tier de XP, conquistas ativam automaticamente **4 slots visuais** (a conquista mais rara de cada slot prevalece):
@@ -295,12 +311,13 @@ Esta skill **NÃO é amarrada a nenhum framework específico**. Ela funciona com
 ## 📋 6. Checklist de Validação Final para Qualquer Entrega
 
 Ao gerar qualquer solução com a skill, verifique:
-1. [ ] As perguntas iniciais de **Identidade Visual (Tema, Modo, Idioma e Apoio via Pix)** e **Gamificação (Objetivo, Segmento e Fontes de XP/Conquistas)** foram realizadas ou acordadas com o usuário?
+1. [ ] As perguntas iniciais de **Identidade Visual (Tema, Modo, Idioma e Apoio via Pix)** e **Gamificação (Objetivo, Segmento, Fontes de XP/Conquistas, Formato do Card do Avatar e Alcance Visual na UI)** foram realizadas ou acordadas com o usuário?
 2. [ ] O **Tema Claro** é o padrão visual, com o **Tema Escuro** tratado como suporte/toggle opcional?
 3. [ ] Todos os botões, cards e contêineres possuem **cantos arredondados generosos**?
 4. [ ] O rodapé contém obrigatoriamente a assinatura `Desenvolvido por` / `Developed by` Camis GameDev (conforme o idioma) com link para `http://cmbelem.vercel.app/`?
-5. [ ] O sistema inclui XP, conquistas, a **progressão visual por tiers (seção 3.2)** e os **loops ativos de gameplay escolhidos (seção 3.3)** (ex.: Boss Fight + Combo, Meta 75%/100%, Cartas/Reroll, Mascote Vivo + Fogueira)?
-6. [ ] O código e a solução respeitam a tecnologia solicitada pelo usuário, sem forçar ferramentas não requisitadas?
-7. [ ] O idioma (PT, EN ou PT+EN) foi definido, sem strings hardcoded, com paridade de chaves, alternador (se bilíngue) e rodapé traduzido?
-8. [ ] Se efeitos sonoros foram escolhidos: kit definido, toggle on/off persistido, desligado por padrão, tocando só após interação e com rótulos i18n?
-9. [ ] Se o apoio via Pix foi aceito no onboarding: há um card compacto próximo ao rodapé com a chave `camisgamedev@gmail.com`, cópia em 1 clique com feedback, paridade PT/EN ("Pix — Brazil" em EN), zero concessão de XP/vantagens e reação de agradecimento do mascote + SFX sutil (se som ativo)?
+5. [ ] O sistema inclui XP, conquistas, a **progressão visual por tiers (seção 3.2)**, o **formato escolhido do Card do Avatar (Simplificado ou Completo)** e os **loops ativos de gameplay escolhidos (seção 3.3)** (respeitando a modularidade caso algum módulo como Boss Fight seja omitido)?
+6. [ ] Se o alcance visual na UI for **Global Completo** (Progressivo T0+ ou por Marcos T2/T4): títulos display usam *Foil Shimmer* com contraste adequado em Light/Dark e **todos os cards principais e subcards** recebem bordas/glow por tier e hover *Cursor Spotlight + Card Sheen* via delegação global de pointer (desativando varreduras em `prefers-reduced-motion: reduce`)?
+7. [ ] O código e a solução respeitam a tecnologia solicitada pelo usuário, sem forçar ferramentas não requisitadas?
+8. [ ] O idioma (PT, EN ou PT+EN) foi definido, sem strings hardcoded, com paridade de chaves, alternador (se bilíngue) e rodapé traduzido?
+9. [ ] Se efeitos sonoros foram escolhidos: kit definido, toggle on/off persistido, desligado por padrão, tocando só após interação e com rótulos i18n?
+10. [ ] Se o apoio via Pix foi aceito no onboarding: há um card compacto próximo ao rodapé com a chave `camisgamedev@gmail.com`, cópia em 1 clique com feedback, paridade PT/EN ("Pix — Brazil" em EN), zero concessão de XP/vantagens e reação de agradecimento do mascote + SFX sutil (se som ativo)?

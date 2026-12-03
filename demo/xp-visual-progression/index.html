@@ -25,7 +25,7 @@
       <img id="brandLogo" class="brand-logo" alt="Camis GameDev" src="">
       <div class="brand-meta">
         <span class="brand-kicker" data-i18n="brandKicker"></span>
-        <h1 class="brand-title" data-i18n="appTitle"></h1>
+        <h1 class="brand-title tier-foil-title" data-i18n="appTitle"></h1>
       </div>
     </div>
 
@@ -39,6 +39,17 @@
       <button type="button" id="themeToggle" class="pill-btn" aria-pressed="false"></button>
       <button type="button" id="langToggle" class="pill-btn" aria-label="Idioma / Language">PT | EN</button>
       <button type="button" id="cursorFxToggle" class="pill-btn" aria-pressed="true"></button>
+
+      <select id="heroModeSelect" class="pill-select" aria-label="Card do Avatar">
+        <option value="compact" data-i18n="heroOptCompact"></option>
+        <option value="full" data-i18n="heroOptFull"></option>
+      </select>
+
+      <select id="fxScopeSelect" class="pill-select" aria-label="Alcance Visual UI">
+        <option value="global-t0" data-i18n="fxOptGlobalT0"></option>
+        <option value="global-milestone" data-i18n="fxOptMilestone"></option>
+        <option value="avatar-only" data-i18n="fxOptAvatar"></option>
+      </select>
 
       <div class="sfx-group">
         <button type="button" id="sfxToggle" class="pill-btn" aria-pressed="false">🔇</button>
@@ -82,14 +93,17 @@
             <span class="campfire-pill" id="campfirePill" hidden></span>
           </div>
 
-          <h2 class="tier-heading" id="tierHeading"></h2>
+          <h2 class="tier-heading tier-foil-title" id="tierHeading"></h2>
           <p class="tier-subtitle" id="tierSubtitle"></p>
 
           <!-- Barra de XP com subníveis -->
           <div class="xp-block">
             <div class="xp-header">
               <span class="xp-current" id="xpCurrent"></span>
-              <span class="xp-goal" id="xpGoal"></span>
+              <span class="xp-goal-wrap">
+                <span class="xp-goal" id="xpGoal"></span>
+                <span class="compact-next-thumb" id="compactNextThumb" aria-hidden="true"></span>
+              </span>
             </div>
             <div class="xp-bar" role="progressbar" id="xpBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <div class="xp-fill" id="xpFill">
@@ -116,6 +130,7 @@
             <div class="daily-actions">
               <button type="button" id="campfireBtn" class="campfire-btn"></button>
               <button type="button" id="newDayBtn" class="sandbox-pill" hidden></button>
+              <button type="button" id="heroDetailsToggle" class="sandbox-pill hero-details-toggle" aria-expanded="false"></button>
             </div>
           </div>
 
@@ -124,7 +139,7 @@
         </div>
 
         <!-- Card de Prévia do Próximo Tier -->
-        <aside class="next-preview" id="nextPreview">
+        <aside class="next-preview subcard" id="nextPreview">
           <div class="next-thumb" id="nextThumb" aria-hidden="true"></div>
           <div class="next-copy">
             <span class="next-kicker" id="nextKicker"></span>
@@ -140,7 +155,7 @@
       <div class="horde-launcher-main">
         <div>
           <span class="horde-kicker" data-i18n="hordeKicker"></span>
-          <h2 class="horde-launcher-title" data-i18n="hordeLauncherTitle"></h2>
+          <h2 class="horde-launcher-title tier-foil-title" data-i18n="hordeLauncherTitle"></h2>
           <p class="muted" data-i18n="hordeLauncherSub"></p>
           <div class="horde-buffs-row">
             <span class="horde-buff-chip" id="hordeBuffSize"></span>
@@ -157,17 +172,17 @@
     <section class="card boss-section" id="bossSection">
       <div class="section-head">
         <div>
-          <h2 data-i18n="bossSectionTitle"></h2>
+          <h2 class="tier-foil-title" data-i18n="bossSectionTitle"></h2>
           <p class="muted" data-i18n="bossSectionSub"></p>
         </div>
         <div class="boss-presets" id="bossPresets"></div>
       </div>
 
-      <div class="boss-arena" id="bossArena">
+      <div class="boss-arena subcard" id="bossArena">
         <div class="boss-sprite" id="bossSprite" aria-hidden="true"></div>
         <div class="boss-main">
           <div class="boss-title-row">
-            <h3 class="boss-name" id="bossName"></h3>
+            <h3 class="boss-name tier-foil-title" id="bossName"></h3>
             <span class="boss-combo-tag" id="bossComboTag"></span>
           </div>
           <div class="boss-hp-bar" role="progressbar" id="bossHpBar" aria-valuemin="0" aria-valuemax="100"
@@ -200,34 +215,34 @@
     <section class="card sim-card">
       <div class="section-head">
         <div>
-          <h2 data-i18n="simTitle"></h2>
+          <h2 class="tier-foil-title" data-i18n="simTitle"></h2>
           <p class="muted" data-i18n="simSub"></p>
         </div>
         <span class="slot-indicator" id="slotSummary"></span>
       </div>
 
       <div class="action-grid">
-        <button type="button" class="action-btn" data-xp="20" data-sfx="xp">
+        <button type="button" class="action-btn subcard" data-xp="20" data-sfx="xp">
           <span class="act-xp">+20 XP</span>
           <strong data-i18n="actHabit"></strong>
           <small data-i18n="actHabitDesc"></small>
         </button>
-        <button type="button" class="action-btn" data-xp="60" data-sfx="xp">
+        <button type="button" class="action-btn subcard" data-xp="60" data-sfx="xp">
           <span class="act-xp">+60 XP</span>
           <strong data-i18n="actFocus"></strong>
           <small data-i18n="actFocusDesc"></small>
         </button>
-        <button type="button" class="action-btn" data-xp="140" data-sfx="missao">
+        <button type="button" class="action-btn subcard" data-xp="140" data-sfx="missao">
           <span class="act-xp">+140 XP</span>
           <strong data-i18n="actQuest"></strong>
           <small data-i18n="actQuestDesc"></small>
         </button>
-        <button type="button" class="action-btn boss" data-xp="300" data-sfx="missao">
+        <button type="button" class="action-btn boss subcard" data-xp="300" data-sfx="missao">
           <span class="act-xp">+300 XP</span>
           <strong data-i18n="actBoss"></strong>
           <small data-i18n="actBossDesc"></small>
         </button>
-        <button type="button" class="action-btn streak" id="streakBtn">
+        <button type="button" class="action-btn streak subcard" id="streakBtn">
           <span class="act-xp" data-i18n="actStreakTag"></span>
           <strong data-i18n="actStreak"></strong>
           <small data-i18n="actStreakDesc"></small>
@@ -255,7 +270,7 @@
     <section class="card">
       <div class="section-head">
         <div>
-          <h2 data-i18n="tiersTitle"></h2>
+          <h2 class="tier-foil-title" data-i18n="tiersTitle"></h2>
           <p class="muted" data-i18n="tiersSub"></p>
         </div>
       </div>
@@ -266,7 +281,7 @@
     <section class="card">
       <div class="section-head">
         <div>
-          <h2 data-i18n="achsTitle"></h2>
+          <h2 class="tier-foil-title" data-i18n="achsTitle"></h2>
           <p class="muted" data-i18n="achsSub"></p>
         </div>
         <span class="ach-counter" id="achCounter"></span>
@@ -279,7 +294,7 @@
       <div class="pix-support-layout">
         <div class="pix-support-copy">
           <span class="pix-kicker" data-i18n="pixKicker"></span>
-          <h2 class="pix-title" id="pixTitle" data-i18n="pixTitle"></h2>
+          <h2 class="pix-title tier-foil-title" id="pixTitle" data-i18n="pixTitle"></h2>
           <p class="muted pix-desc" data-i18n="pixDesc"></p>
         </div>
         <div class="pix-support-actions">
@@ -302,7 +317,7 @@
   <div id="tierModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-card">
       <span class="modal-kicker" data-i18n="modalKicker"></span>
-      <h2 id="modalTitle" class="modal-title"></h2>
+      <h2 id="modalTitle" class="modal-title tier-foil-title"></h2>
       <div class="modal-compare">
         <div class="compare-box">
           <div class="compare-avatar" id="modalBeforeAvatar"></div>
@@ -323,7 +338,7 @@
   <div id="cardsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cardsModalTitle" hidden>
     <div class="modal-card cards-modal-card">
       <span class="modal-kicker" data-i18n="cardsKicker"></span>
-      <h2 id="cardsModalTitle" class="modal-title" data-i18n="cardsTitle"></h2>
+      <h2 id="cardsModalTitle" class="modal-title tier-foil-title" data-i18n="cardsTitle"></h2>
       <p class="muted" id="cardsSubtitle" data-i18n="cardsSub"></p>
       <div class="mystery-cards-grid" id="mysteryCardsGrid"></div>
       <button type="button" id="cardsModalClose" class="btn-primary" data-i18n="cardsClose" hidden></button>
@@ -335,7 +350,7 @@
     <div class="modal-card horde-modal-card">
       <div class="horde-hud">
         <div class="horde-hud-left">
-          <h2 id="hordeModalTitle" class="horde-hud-title" data-i18n="hordeModalTitle"></h2>
+          <h2 id="hordeModalTitle" class="horde-hud-title tier-foil-title" data-i18n="hordeModalTitle"></h2>
           <span class="horde-hud-stat" id="hordeScore"></span>
           <span class="horde-hud-stat" id="hordeMass"></span>
         </div>

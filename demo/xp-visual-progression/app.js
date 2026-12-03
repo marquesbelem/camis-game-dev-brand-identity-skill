@@ -237,6 +237,13 @@
       m_pixThanks: 'Muito obrigado pelo carinho! Seu apoio fortalece novos projetos da Camis GameDev! 💚',
       cursorOn: '👾 Mini-Avatares: ON',
       cursorOff: '👾 Mini-Avatares: OFF',
+      heroOptCompact: '🪶 Card: Simplificado',
+      heroOptFull: '🛡️ Card: Completo',
+      fxOptGlobalT0: '✨ UI: Global (Tier 0+)',
+      fxOptMilestone: '🏆 UI: Marcos (T2/T4)',
+      fxOptAvatar: '🎯 UI: Só Avatar',
+      heroExpandBtn: 'Detalhes ▾',
+      heroCollapseBtn: 'Recolher ▴',
       m_welcome: 'Pronto para transformar o dia em jogo? Clique em mim ou ataque o Boss!',
       m_crit: 'ACERTO CRÍTICO! O dobro de XP e dano no Boss!',
       m_combo: 'Combo {mult}x pegando fogo! Continue na sequência!',
@@ -455,6 +462,13 @@
       m_pixThanks: 'Thank you so much! Your support fuels new projects by Camis GameDev! 💚',
       cursorOn: '👾 Mini-Avatars: ON',
       cursorOff: '👾 Mini-Avatars: OFF',
+      heroOptCompact: '🪶 Card: Compact',
+      heroOptFull: '🛡️ Card: Full Hero',
+      fxOptGlobalT0: '✨ UI: Global (Tier 0+)',
+      fxOptMilestone: '🏆 UI: Milestones (T2/T4)',
+      fxOptAvatar: '🎯 UI: Avatar Only',
+      heroExpandBtn: 'Details ▾',
+      heroCollapseBtn: 'Collapse ▴',
       m_welcome: 'Ready to turn today into a game? Pet me or strike the Boss!',
       m_crit: 'CRITICAL HIT! Double XP and massive Boss damage!',
       m_combo: 'Combo {mult}x on fire! Keep the streak rolling!',
@@ -531,6 +545,9 @@
     sfx: false,
     sfxKit: 'retro',
     cursorFx: true,
+    heroMode: 'compact',
+    heroExpanded: false,
+    fxScope: 'global-t0',
     comboCount: 0,
     overdriveCharges: 0,
     campfireCharges: 2,
@@ -952,7 +969,10 @@
     document.documentElement.dataset.theme = state.dark ? 'dark' : 'light';
     document.documentElement.dataset.brand = state.brand;
     document.body.dataset.tier = String(tierIdx);
+    document.body.dataset.hero = state.heroMode || 'compact';
+    document.body.dataset.fxScope = state.fxScope || 'global-t0';
     document.body.dataset.campfire = String(Boolean(state.campfireActive));
+    $('#heroCard').classList.toggle('is-expanded', Boolean(state.heroExpanded));
     document.body.style.setProperty('--tier-primary', tier.colors[0]);
     document.body.style.setProperty('--tier-secondary', tier.colors[1]);
     document.body.style.setProperty('--tier-tertiary', tier.colors[2]);
@@ -978,6 +998,10 @@
     $('#cursorFxToggle').textContent = state.cursorFx ? t('cursorOn') : t('cursorOff');
     $('#cursorFxToggle').setAttribute('aria-pressed', String(state.cursorFx));
     $('#cursorWorld').hidden = !state.cursorFx;
+    $('#heroModeSelect').value = state.heroMode || 'compact';
+    $('#fxScopeSelect').value = state.fxScope || 'global-t0';
+    $('#heroDetailsToggle').textContent = state.heroExpanded ? t('heroCollapseBtn') : t('heroExpandBtn');
+    $('#heroDetailsToggle').setAttribute('aria-expanded', String(Boolean(state.heroExpanded)));
 
     // Avatar + Mascote Falante
     $('#avatarMascot').innerHTML = mascotSVG(tierIdx);
@@ -1079,11 +1103,13 @@
     )).join('');
 
     if (nextTier) {
+      $('#compactNextThumb').innerHTML = mascotSVG(tierIdx + 1);
       $('#nextThumb').innerHTML = mascotSVG(tierIdx + 1);
       $('#nextKicker').textContent = t('nextKicker');
       $('#nextTitle').textContent = t(`tier_${nextTier.id}`);
       $('#nextDesc').textContent = t('nextUnlockDesc', { layer: t(`layer_${tierIdx + 1}`) });
     } else {
+      $('#compactNextThumb').innerHTML = mascotSVG(tierIdx);
       $('#nextThumb').innerHTML = mascotSVG(tierIdx);
       $('#nextKicker').textContent = t('nextMaxKicker');
       $('#nextTitle').textContent = t('nextMaxTitle', { n: stars + 1 });
@@ -1130,7 +1156,7 @@
     $('#questsGrid').innerHTML = state.quests.map((q, idx) => {
       const qPct = Math.min(100, Math.round((q.progress / q.goal) * 100));
       return `
-        <article class="quest-card ${q.claimed ? 'done' : ''}">
+        <article class="quest-card subcard ${q.claimed ? 'done' : ''}">
           <div class="quest-top">
             <span class="quest-title">${t(q.id)}</span>
             <button type="button" class="reroll-btn" data-reroll="${idx}" ${q.claimed || state.rerolls <= 0 ? 'disabled' : ''}>${t('rerollBtn')}</button>
@@ -1160,7 +1186,7 @@
       const status = i === tierIdx ? t('tierCurrent') : i < tierIdx ? t('tierUnlocked') : t('tierLocked', { xp: tr.xp });
       const tileVars = `--tile-c1:${tr.colors[1]};--tile-c2:${tr.colors[2]};--tile-glow:${tr.glow}`;
       return `
-        <article class="tier-tile ${cls}" style="${tileVars}">
+        <article class="tier-tile subcard ${cls}" style="${tileVars}">
           <div class="tier-tile-avatar">${mascotSVG(i)}</div>
           <strong>${t(`tier_${tr.id}`)}</strong>
           <span class="tier-tile-xp">${tr.xp} XP</span>
@@ -1175,7 +1201,7 @@
       const isUnlocked = val >= a.goal;
       const fillPct = Math.round((val / a.goal) * 100);
       return `
-        <article class="ach-card ${isUnlocked ? 'unlocked' : 'locked'}" data-slot="${a.slot}">
+        <article class="ach-card subcard ${isUnlocked ? 'unlocked' : 'locked'}" data-slot="${a.slot}">
           <img class="ach-icon" src="${assetUrl(`SÍMBOLOS/${a.icon}`)}" alt="">
           <div class="ach-body">
             <span class="ach-slot">${t(`slot_${a.slot}`)}</span>
@@ -1465,7 +1491,7 @@
     }
 
     if (e.target.id === 'resetDemoBtn') {
-      const preserved = { lang: state.lang, dark: state.dark, brand: state.brand, sfx: state.sfx, sfxKit: state.sfxKit, cursorFx: state.cursorFx };
+      const preserved = { lang: state.lang, dark: state.dark, brand: state.brand, sfx: state.sfx, sfxKit: state.sfxKit, cursorFx: state.cursorFx, heroMode: state.heroMode, fxScope: state.fxScope };
       state = { ...defaultState(), ...preserved };
       saveState();
       render();
@@ -1518,6 +1544,27 @@
     playSfx('clique');
   });
 
+  $('#heroModeSelect').addEventListener('change', (e) => {
+    state.heroMode = e.target.value;
+    saveState();
+    render();
+    playSfx('clique');
+  });
+
+  $('#fxScopeSelect').addEventListener('change', (e) => {
+    state.fxScope = e.target.value;
+    saveState();
+    render();
+    playSfx('clique');
+  });
+
+  $('#heroDetailsToggle').addEventListener('click', () => {
+    state.heroExpanded = !state.heroExpanded;
+    saveState();
+    render();
+    playSfx('clique');
+  });
+
   const closeTierModal = () => {
     $('#tierModal').hidden = true;
     if (pendingCardsAfterTierModal) {
@@ -1566,15 +1613,19 @@
     }
   });
 
-  // Cursor Spotlight interativo nos cards
-  document.querySelectorAll('.card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      if (reducedMotion()) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
+  // Cursor Spotlight interativo em TODOS os cards e subcards (delegação global)
+  window.addEventListener('pointermove', (e) => {
+    if (reducedMotion()) return;
+    let el = e.target;
+    while (el && el !== document.body) {
+      if (el.classList?.contains('card') || el.classList?.contains('subcard')) {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${Math.round(e.clientX - r.left)}px`);
+        el.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`);
+      }
+      el = el.parentElement;
+    }
+  }, { passive: true });
 
   // ========================================================================
   // Chibis leves para o Cursor (sem <defs>/IDs duplicados no DOM)
@@ -1991,7 +2042,7 @@
     const picks = [...WEAPON_KEYS].sort(() => Math.random() - 0.5).slice(0, 3);
     const icons = { orbitals: '🌀', lightning: '⚡', nova: '💥', magnet: '🧲' };
     $('#hordeUpgradeGrid').innerHTML = picks.map((k) => `
-      <button type="button" class="horde-up-card" data-weapon="${k}">
+      <button type="button" class="horde-up-card subcard" data-weapon="${k}">
         <span class="horde-up-icon">${icons[k]}</span>
         <strong>${t(`w_${k}_t`)} (Nv.${hordeGame.weapons[k] + 1})</strong>
         <small>${t(`w_${k}_d`)}</small>

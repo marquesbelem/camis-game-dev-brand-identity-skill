@@ -486,8 +486,14 @@ body[data-tier="5"] .hud-corners span {
   transition: border-color 0.45s ease, box-shadow 0.45s ease, transform 0.25s ease;
 }
 
-/* Cursor Spotlight radial (ilumina com a cor do tier sob o mouse) */
-.card::before {
+.subcard {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Cursor Spotlight radial (ilumina com a cor do tier sob o mouse em cards e subcards) */
+.card::before,
+.subcard::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -501,11 +507,13 @@ body[data-tier="5"] .hud-corners span {
   transition: opacity 0.35s ease;
 }
 
-.card:hover::before {
+.card:hover::before,
+.subcard:hover::before {
   opacity: 1;
 }
 
-body[data-tier="0"] .card:hover::before {
+body[data-tier="0"] .card:hover::before,
+body[data-tier="0"] .subcard:hover::before {
   opacity: 0.45;
 }
 
@@ -536,9 +544,11 @@ body[data-tier="5"] .hero-card {
     0 0 34px color-mix(in srgb, var(--tier-tertiary) 32%, transparent);
 }
 
-/* Tier 4+ (Diamante+): Feixe diagonal cristalino (sheen) */
+/* Tier 4+ (Diamante+): Feixe diagonal cristalino (sheen) em cards e subcards */
 body[data-tier="4"] .card::after,
-body[data-tier="5"] .card::after {
+body[data-tier="5"] .card::after,
+body[data-tier="4"] .subcard::after,
+body[data-tier="5"] .subcard::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -550,8 +560,178 @@ body[data-tier="5"] .card::after {
 }
 
 body[data-tier="4"] .card:hover::after,
-body[data-tier="5"] .card:hover::after {
+body[data-tier="5"] .card:hover::after,
+body[data-tier="4"] .subcard:hover::after,
+body[data-tier="5"] .subcard:hover::after {
   transform: translateX(125%);
+}
+
+/* ==========================================================================
+   Alcance Visual Global: Global T0+ | Global Marcos T2/T4 | Só no Avatar
+   ========================================================================== */
+body[data-fx-scope="global-t0"] .tier-foil-title {
+  background: linear-gradient(110deg, #9a3412 10%, #e11d48 55%, #b45309 95%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="dark"] body[data-fx-scope="global-t0"] .tier-foil-title {
+  background-image: linear-gradient(110deg, #fdba74 10%, #fb7185 55%, #fde047 95%);
+}
+body[data-fx-scope="global-t0"][data-tier="1"] .tier-foil-title {
+  background-image: linear-gradient(110deg, #1d4ed8 10%, #0284c7 50%, #7c3aed 90%);
+  animation: foilShine 4.5s linear infinite;
+}
+[data-theme="dark"] body[data-fx-scope="global-t0"][data-tier="1"] .tier-foil-title {
+  background-image: linear-gradient(110deg, #93c5fd 10%, #38bdf8 50%, #c4b5fd 90%);
+}
+body[data-fx-scope="global-t0"][data-tier="2"] .tier-foil-title {
+  background-image: linear-gradient(110deg, #b45309 10%, #d97706 45%, #e11d48 90%);
+  animation: foilShine 3.8s linear infinite;
+}
+[data-theme="dark"] body[data-fx-scope="global-t0"][data-tier="2"] .tier-foil-title {
+  background-image: linear-gradient(110deg, #fde047 10%, #facc15 48%, #fb7185 90%);
+}
+body[data-fx-scope="global-t0"][data-tier="3"] .tier-foil-title {
+  background-image: linear-gradient(110deg, #0e7490 10%, #2563eb 50%, #7c3aed 90%);
+  animation: foilShine 3.5s linear infinite;
+}
+[data-theme="dark"] body[data-fx-scope="global-t0"][data-tier="3"] .tier-foil-title {
+  background-image: linear-gradient(110deg, #67e8f9 10%, #38bdf8 50%, #c084fc 90%);
+}
+body[data-fx-scope="global-t0"][data-tier="4"] .tier-foil-title {
+  background-image: linear-gradient(110deg, #0891b2 10%, #4f46e5 50%, #db2777 90%);
+  animation: foilShine 3.2s linear infinite;
+  filter: drop-shadow(0 1px 6px var(--tier-glow));
+}
+[data-theme="dark"] body[data-fx-scope="global-t0"][data-tier="4"] .tier-foil-title {
+  background-image: linear-gradient(110deg, #67e8f9 10%, #a5b4fc 50%, #f472b6 90%);
+}
+body[data-fx-scope="global-t0"][data-tier="5"] .tier-foil-title {
+  background-image: linear-gradient(110deg, #d97706 0%, #0891b2 25%, #e11d48 50%, #7c3aed 75%, #d97706 100%);
+  animation: foilShine 2.9s linear infinite;
+  filter: drop-shadow(0 2px 10px var(--tier-glow));
+}
+[data-theme="dark"] body[data-fx-scope="global-t0"][data-tier="5"] .tier-foil-title {
+  background-image: linear-gradient(110deg, #fde047 0%, #22d3ee 25%, #fb7185 50%, #c084fc 75%, #fef08a 100%);
+}
+
+/* Modo Global por Marcos (T2 Ouro para Foil / T4 Diamante para Spotlight+Sheen) */
+body[data-fx-scope="global-milestone"][data-tier="2"] .tier-foil-title,
+body[data-fx-scope="global-milestone"][data-tier="3"] .tier-foil-title,
+body[data-fx-scope="global-milestone"][data-tier="4"] .tier-foil-title,
+body[data-fx-scope="global-milestone"][data-tier="5"] .tier-foil-title {
+  background: linear-gradient(105deg, var(--fg) 15%, var(--tier-secondary) 42%, var(--tier-tertiary) 55%, var(--fg) 80%);
+  background-size: 230% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px var(--tier-glow));
+  animation: foilShine 3.2s linear infinite;
+}
+body[data-fx-scope="global-milestone"][data-tier="0"] .card:hover::before,
+body[data-fx-scope="global-milestone"][data-tier="1"] .card:hover::before,
+body[data-fx-scope="global-milestone"][data-tier="2"] .card:hover::before,
+body[data-fx-scope="global-milestone"][data-tier="3"] .card:hover::before,
+body[data-fx-scope="global-milestone"][data-tier="0"] .subcard:hover::before,
+body[data-fx-scope="global-milestone"][data-tier="1"] .subcard:hover::before,
+body[data-fx-scope="global-milestone"][data-tier="2"] .subcard:hover::before,
+body[data-fx-scope="global-milestone"][data-tier="3"] .subcard:hover::before {
+  opacity: 0;
+}
+
+/* Modo Contido apenas no Card do Avatar */
+body[data-fx-scope="avatar-only"] .card:not(.hero-card) {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+body[data-fx-scope="avatar-only"] .card:not(.hero-card)::before,
+body[data-fx-scope="avatar-only"] .card:not(.hero-card)::after,
+body[data-fx-scope="avatar-only"] .subcard::before,
+body[data-fx-scope="avatar-only"] .subcard::after {
+  display: none;
+}
+
+/* ==========================================================================
+   Modo Card do Avatar Simplificado (body[data-hero="compact"])
+   ========================================================================== */
+.xp-goal-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.compact-next-thumb {
+  display: none;
+  width: 26px;
+  height: 26px;
+}
+.compact-next-thumb svg {
+  width: 100%;
+  height: 100%;
+}
+.hero-details-toggle {
+  display: none;
+}
+
+body[data-hero="compact"] .hero-card {
+  padding: 16px 20px;
+}
+body[data-hero="compact"] .hero-layout {
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+}
+body[data-hero="compact"] .avatar-stage {
+  width: 96px;
+  height: 96px;
+}
+body[data-hero="compact"] .avatar-frame {
+  width: 82px;
+  height: 82px;
+}
+body[data-hero="compact"] .avatar-mascot {
+  width: 58px;
+  height: 58px;
+}
+body[data-hero="compact"] .avatar-symbol {
+  width: 26px;
+  height: 26px;
+}
+body[data-hero="compact"] .next-preview,
+body[data-hero="compact"] .hero-card:not(.is-expanded) .tier-subtitle,
+body[data-hero="compact"] .hero-card:not(.is-expanded) .sublevel-row,
+body[data-hero="compact"] .hero-card:not(.is-expanded) .daily-track,
+body[data-hero="compact"] .hero-card:not(.is-expanded) .layers-strip {
+  display: none;
+}
+body[data-hero="compact"] .compact-next-thumb {
+  display: inline-flex;
+}
+body[data-hero="compact"] .hero-details-toggle {
+  display: inline-flex;
+}
+body[data-hero="compact"] .mascot-bubble {
+  margin-bottom: 6px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+body[data-hero="compact"] .tier-heading {
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+}
+body[data-hero="compact"] .xp-block {
+  margin-bottom: 8px;
+}
+body[data-hero="compact"] .daily-block {
+  padding: 8px 12px;
+}
+body[data-hero="compact"] .daily-head {
+  margin-bottom: 4px;
+}
+@media (max-width: 720px) {
+  body[data-hero="compact"] .hero-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Tier 5 (Lendário): Borda Supernova arco-íris viva */

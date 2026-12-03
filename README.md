@@ -26,9 +26,10 @@ flowchart LR
     B --> B4["Rodapé Obrigatório: cmbelem.vercel.app"]
     B --> B5["Apoio via Pix Opcional (camisgamedev@gmail.com)"]
 
-    C --> C1["Diagnóstico de Objetivo e Segmento"]
-    C --> C2["Progressão Visual por XP e Conquistas"]
-    C --> C3["Mecânicas Práticas (XP, Streaks, Badges, Mapas)"]
+    C --> C1["Diagnóstico de Objetivo, Segmento & Modularidade"]
+    C --> C2["Card do Avatar: Simplificado ou Completo"]
+    C --> C3["Foil Shimmer & Hover Spotlight/Sheen Global"]
+    C --> C4["Mecânicas Práticas (XP, Streaks, Badges, Horda)"]
 
     D --> D1["Web, Mobile, Desktop e Game Engines"]
 ```
@@ -91,7 +92,11 @@ Antes de escrever qualquer linha de código ou layout, a skill realiza as seguin
 2️⃣ Qual é o SEGMENTO de mercado?
    (Ex.: Educação, Produtividade, Saúde/Fitness, Finanças, E-commerce, Jogos)
 
-3️⃣ Quais fontes de XP e conquistas sustentarão a progressão?
+3️⃣ Quais fontes de XP, conquistas e módulos de gameplay sustentarão a progressão?
+
+4️⃣ Qual formato de Card do Avatar adotar? (Simplificado ou Herói Completo)
+
+5️⃣ Qual alcance visual dos Tiers na UI? (Global desde Tier 0 | Global por Marcos T2/T4 | Só no Avatar)
 ```
 
 ### ✨ Progressão Visual por XP (sem arquétipos)
@@ -107,14 +112,16 @@ A gamificação é guiada **somente por XP e conquistas** — a interface funcio
 | **4 · Diamante** | `1.500 – 2.999 XP` | Orbes de luz ambiente no fundo e feixe *sheen* nos cards | Estágio 4 + Selo Duplo |
 | **5 · Lendário** | `3.000+ XP` | Moldura *conic-gradient* viva, constelação e **Estrelas de Prestígio** (`+500 XP`) | Estágio 5 + Coroa |
 
+* **Formatos do Card do Avatar:** Escolha no onboarding entre **Card Simplificado** (faixa horizontal enxuta com miniatura inline do próximo tier e gaveta recolhida — ideal para apps com conteúdo principal próprio) ou **Card Herói Completo** (dashboard RPG expandido).
+* **Alcance Visual Global na UI (Foil Shimmer + Hover em Cards & Subcards):** Opcionalmente aplicado a todo o projeto — de forma **progressiva desde o Tier 0** ou **desbloqueado por marcos (T2 Ouro / T4 Diamante)** — propagando tipografia *Foil Shimmer* (com contraste dedicado para Claro/Escuro), bordas/glow evolutivos e *Hover Cursor Spotlight + Card Sheen* para **todos os cards principais e subcards**.
 * **Subníveis & Prestígio Infinito:** Cada tier possui subníveis visíveis (`•••◦`) e o endgame em *Lendário* continua concedendo Estrelas de Prestígio (`★1, ★2...`).
 * **4 Slots Cosméticos Automáticos (Conquistas):** Título Honorífico, Aura do Avatar, Selo de Canto (*Card Crest*) e Celebração Especial — ativados automaticamente ao desbloquear conquistas.
 * **Acessibilidade & Integridade:** Tema Claro padrão (com Dark Mode opcional), contraste WCAG AA, XP monotônico (nunca diminui) e equivalentes estáticos elegantes para `prefers-reduced-motion`.
-* **Demo de referência:** [`demo/xp-visual-progression/index.html`](demo/xp-visual-progression/index.html) (com os 3 temas, PT/EN, ativos reais e SFX opcional).
+* **Demo de referência:** [`demo/xp-visual-progression/index.html`](demo/xp-visual-progression/index.html) (com os 3 temas, PT/EN, alternador de Card Simplificado/Completo, seletor de alcance visual Global/Marcos/Avatar, ativos reais e SFX opcional).
 
 ### ⚔️ Loops Ativos "Cotidiano RPG" (Diversão & Retenção Diária)
 
-Para transformar tarefas reais do dia a dia em um jogo envolvente **sem depender de moedas virtuais**:
+Para transformar tarefas reais do dia a dia em um jogo envolvente **sem depender de moedas virtuais** (todos os módulos são **independentes e opcionais**, podendo omitir por exemplo o *Boss Fight* em simuladores/comparadores):
 
 * **Boss Fight Criável & Combo:** Problemas reais viram Chefes com barra de HP (com dano residual *ghost* e impacto), subtarefas atacáveis e multiplicador de Combo (`1.0x → 1.5x`).
 * **Meta Diária (`75%` / `100%`), Crítico, Reroll & 3 Cartas Douradas:** `75%` garante o Streak; `100%` (ou derrotar um Boss) abre o minigame de escolher **1 de 3 Cartas Douradas** com Power-Ups (`Overdrive 2x XP`, `Mega Golpe`, `Kit Fogueira + Dados`, `Jackpot`). Ações têm chance de **Crítico (`2x!`)** e missões possuem **`🎲 Reroll`**.
