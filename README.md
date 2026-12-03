@@ -108,6 +108,7 @@ Para transformar tarefas reais do dia a dia em um jogo envolvente **sem depender
 * **Boss Fight Criável & Combo:** Problemas reais viram Chefes com barra de HP (com dano residual *ghost* e impacto), subtarefas atacáveis e multiplicador de Combo (`1.0x → 1.5x`).
 * **Meta Diária (`75%` / `100%`), Crítico, Reroll & 3 Cartas Douradas:** `75%` garante o Streak; `100%` (ou derrotar um Boss) abre o minigame de escolher **1 de 3 Cartas Douradas** com Power-Ups (`Overdrive 2x XP`, `Mega Golpe`, `Kit Fogueira + Dados`, `Jackpot`). Ações têm chance de **Crítico (`2x!`)** e missões possuem **`🎲 Reroll`**.
 * **Mascote Vivo & Modo Fogueira Anti-Burnout:** Balão de fala contextual reage às ações e cliques no avatar; o **Modo Fogueira** usa Cargas de Descanso para proteger o Streak sem culpa em dias cansativos.
+* **🧲 Física `.io` & Modo Horda *Survivors* (35s):** Tarefas reais explodem gemas físicas na tela aspiradas pelo mouse com som ascendente, crescimento `.io` e orbitais; o **Modo Horda (35s)** é livre para bater recordes e fica mais forte conforme você conclui tarefas reais no dia (dando XP + Dano no Boss na 1ª partida do dia).
 
 ---
 

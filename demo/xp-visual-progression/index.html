@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light" data-brand="unity">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Camis GameDev · XP Visual Progression</title>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body data-tier="0" data-goal="normal">
   <!-- Palco de Jogo Evolutivo (Cenário 2.5D + Sprites + Luz Volumétrica) -->
   <div class="ambient-bg" aria-hidden="true">
@@ -133,6 +135,24 @@
       </div>
     </section>
 
+    <!-- Banner do Modo Horda (.io x Vampire Survivors) -->
+    <section class="card horde-launcher-card" id="hordeLauncher">
+      <div class="horde-launcher-main">
+        <div>
+          <span class="horde-kicker" data-i18n="hordeKicker"></span>
+          <h2 class="horde-launcher-title" data-i18n="hordeLauncherTitle"></h2>
+          <p class="muted" data-i18n="hordeLauncherSub"></p>
+          <div class="horde-buffs-row">
+            <span class="horde-buff-chip" id="hordeBuffSize"></span>
+            <span class="horde-buff-chip" id="hordeBuffPower"></span>
+            <span class="horde-buff-chip" id="hordeBestScore"></span>
+            <span class="horde-buff-chip daily" id="hordeDailyBadge"></span>
+          </div>
+        </div>
+        <button type="button" id="startHordeBtn" class="btn-horde" data-i18n="hordeStartBtn"></button>
+      </div>
+    </section>
+
     <!-- Boss Fight do Cotidiano -->
     <section class="card boss-section" id="bossSection">
       <div class="section-head">
@@ -150,7 +170,8 @@
             <h3 class="boss-name" id="bossName"></h3>
             <span class="boss-combo-tag" id="bossComboTag"></span>
           </div>
-          <div class="boss-hp-bar" role="progressbar" id="bossHpBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="boss-hp-bar" role="progressbar" id="bossHpBar" aria-valuemin="0" aria-valuemax="100"
+            aria-valuenow="100">
             <div class="boss-hp-ghost" id="bossHpGhost"></div>
             <div class="boss-hp-fill" id="bossHpFill"></div>
           </div>
@@ -256,9 +277,10 @@
 
   <footer class="site-footer" id="siteFooter"></footer>
 
-  <!-- Camadas de feedback e cerimônia -->
+  <!-- Camadas de feedback, gemas magnéticas e cerimônia -->
   <div id="floatingLayer" class="floating-layer" aria-hidden="true"></div>
   <div id="toastStack" class="toast-stack" role="status" aria-live="polite"></div>
+  <canvas id="gemCanvas" class="gem-canvas" aria-hidden="true"></canvas>
   <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
 
   <!-- Modal de Cerimônia de Tier-Up -->
@@ -293,9 +315,55 @@
     </div>
   </div>
 
+  <!-- Modal da Arena Modo Horda (.io x Vampire Survivors - 35s) -->
+  <div id="hordeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hordeModalTitle" hidden>
+    <div class="modal-card horde-modal-card">
+      <div class="horde-hud">
+        <div class="horde-hud-left">
+          <h2 id="hordeModalTitle" class="horde-hud-title" data-i18n="hordeModalTitle"></h2>
+          <span class="horde-hud-stat" id="hordeScore"></span>
+          <span class="horde-hud-stat" id="hordeMass"></span>
+        </div>
+        <div class="horde-timer" id="hordeTimer">35.0s</div>
+        <div class="horde-hud-right">
+          <div class="horde-weapons-hud" id="hordeWeaponsHud"></div>
+          <button type="button" id="hordeQuitBtn" class="sandbox-pill" data-i18n="hordeQuit"></button>
+        </div>
+      </div>
+
+      <div class="horde-xp-track">
+        <div class="horde-xp-fill" id="hordeXpFill"></div>
+      </div>
+
+      <div class="horde-stage">
+        <canvas id="hordeCanvas" width="780" height="440"></canvas>
+
+        <!-- Escolha Relâmpago de Arma (Vampire Survivors) -->
+        <div id="hordeUpgradeOverlay" class="horde-overlay" hidden>
+          <span class="modal-kicker" data-i18n="hordeUpKicker"></span>
+          <h3 data-i18n="hordeUpTitle"></h3>
+          <div class="horde-upgrade-grid" id="hordeUpgradeGrid"></div>
+        </div>
+
+        <!-- Resultado de Fim de Partida -->
+        <div id="hordeResultOverlay" class="horde-overlay" hidden>
+          <span class="modal-kicker" id="hordeResultKicker"></span>
+          <h3 id="hordeResultTitle"></h3>
+          <p class="muted" id="hordeResultSummary"></p>
+          <div class="horde-result-stats" id="hordeResultStats"></div>
+          <div class="horde-result-actions">
+            <button type="button" id="hordeReplayBtn" class="btn-primary" data-i18n="hordeReplay"></button>
+            <button type="button" id="hordeDoneBtn" class="sandbox-pill" data-i18n="hordeDone"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Mundo dos Mini-Avatares no Cursor (Party RPG + Spawner) -->
   <div id="cursorWorld" class="cursor-world" aria-hidden="true"></div>
 
   <script src="app.js"></script>
 </body>
+
 </html>

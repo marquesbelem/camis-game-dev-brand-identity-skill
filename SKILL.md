@@ -49,7 +49,7 @@ A gamificação é o núcleo que transforma o projeto em uma experiência memor�
 2. **Qual é o segmento / nicho de atuação?**
    *(Ex.: Educação/EdTech, Produtividade, Saúde/Fitness, Finanças, E-commerce, Jogos/GameDev, RH/Treinamento).*
 3. **Quais fontes de XP, conquistas e módulos de gameplay sustentarão a progressão?**
-   A skill **não usa arquétipos de jogador**. A progressão é guiada **somente por XP e conquistas**, para todos os usuários. Colete: (a) quais ações geram XP (com peso por impacto), (b) quais conquistas existirão, (c) se os limiares dos tiers seguirão a curva padrão ou customizada e (d) quais **módulos de gameplay do cotidiano (Seção 3.3)** entrarão no produto — recomendando por padrão o trio integrado: **Boss Fight + Combo**, **Meta 75%/100% + Crítico + 3 Cartas/Reroll**, e **Mascote Vivo + Fogueira**. Aplique as seções 3.2 e 3.3.
+   A skill **não usa arquétipos de jogador**. A progressão é guiada **somente por XP e conquistas**, para todos os usuários. Colete: (a) quais ações geram XP (com peso por impacto), (b) quais conquistas existirão, (c) se os limiares dos tiers seguirão a curva padrão ou customizada e (d) quais **módulos de gameplay do cotidiano (Seção 3.3)** entrarão no produto — recomendando por padrão o quarteto integrado: **Boss Fight + Combo**, **Meta 75%/100% + Crítico + 3 Cartas/Reroll**, **Mascote Vivo + Fogueira** e **Ímã de Gemas `.io` + Modo Horda *Survivors***. Aplique as seções 3.2 e 3.3.
 4. **Incluir efeitos sonoros de gamificação?** (Sim / Não)
    * Se **Não**: nenhum áudio no projeto.
    * Se **Sim**: pergunte qual kit (`assets/SFX/`): 🎮 **Retro 8-bit** (chiptune, coerente com a intro da marca) ou 🎧 **Suave** (senoidal, moderno). Aplique a seção 3.1.
@@ -237,6 +237,10 @@ Além da elevação estética por XP (Seção 3.2), sistemas que resolvem proble
 #### 3.3.3 Mascote Vivo Contextual & Modo Fogueira Anti-Burnout
 * **Balão de fala contextual:** O mascote do usuário reage com falas curtas e empáticas a **Críticos**, **Combo alto**, **Boss com HP <= 30%**, **proximidade de Tier-Up**, **Overdrive ativo** e **clique direto no avatar** (*petting*).
 * **Modo Fogueira (`🔥 Descansar`):** Em dias de baixa energia, o usuário consome `1 Carga de Descanso` (ganha ao fechar metas ou nas Cartas) para **congelar/avançar o Streak sem culpa**, ganhar `+XP` leve de recuperação, ativar clima visual âmbar acolhedor e receber mensagem de apoio do mascote.
+
+#### 3.3.4 Satisfação Visceral (`.io` + *Vampire Survivors*: Ímã de Gemas & Modo Horda)
+* **Aspiração Magnética de Gemas na Tela Viva:** Concluir ações reais explode gemas físicas proporcionais ao peso da tarefa (mais ocasionais `🧲 Orbes Ímã` que puxam tudo da tela). Passar o mouse perto aspira as gemas com física de ímã e escala sonora ascendente (`dó-ré-mi...`), com *auto-collect* de segurança após `~4s` para nunca perder XP, gerando crescimento `.io` temporário e escudos/lâminas orbitais girando ao redor do companheiro de cursor.
+* **Modo Horda Curto (30–40s) com Sinergia Pró-Produtividade:** Arena jogável estilo *Vampire Survivors* + `.io` livre a qualquer hora (engolir bolhas menores para crescer + escolha relâmpago de armas automáticas como Lâminas Orbitais, Raio em Cadeia, Aura de Pulso e Super Ímã), porém **converte gemas em XP + Dano ao Boss apenas na 1ª partida do ciclo diário** (evitando *farming* infinito que distraia da vida real). Nas demais partidas, funciona como disputa de **Recorde** onde **tarefas reais concluídas no dia aumentam o tamanho inicial e o poder de arma na Arena**. Falha segura absoluta: encostar em inimigos maiores nunca reduz o XP real do usuário.
 
 ### 🎯 Matriz de Aplicação por Segmento
 * **Educação / Ensino Digital:** Trilhas em mapa de fases, quizzes interativos, streaks diários, vidas/corações, badges de maestria pedagógica.

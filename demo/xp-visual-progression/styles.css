@@ -1714,6 +1714,7 @@ body[data-goal="imminent"] .next-preview {
   width: 100%;
   height: 100%;
   transition: transform 0.14s ease;
+  scale: var(--io-scale, 1);
 }
 
 .cursor-pet.moving .cursor-pet-inner {
@@ -2252,6 +2253,241 @@ body[data-campfire="true"] .orb-2 {
 .card-reward-desc {
   font-size: 0.76rem;
   color: var(--muted);
+}
+
+/* ==========================================================================
+   Mecânica .io + Vampire Survivors: Gemas Magnéticas & Arena Modo Horda 35s
+   ========================================================================== */
+.gem-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 43;
+}
+
+.horde-launcher-card {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--surface) 90%, transparent), color-mix(in srgb, #7C3AED 12%, var(--surface))) padding-box,
+    linear-gradient(135deg, #22D3EE, #7C3AED, #F59E0B) border-box;
+  border: 2px solid transparent;
+}
+.horde-launcher-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.horde-kicker {
+  display: inline-block;
+  font: 700 0.72rem/1 "Ubuntu", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7C3AED;
+  margin-bottom: 4px;
+}
+[data-theme="dark"] .horde-kicker {
+  color: #22D3EE;
+}
+.horde-launcher-title {
+  margin: 0 0 4px;
+  font-family: "Bungee", "Raleway", sans-serif;
+  font-size: 1.15rem;
+}
+.horde-buffs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.horde-buff-chip {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  font: 700 0.75rem/1 "Ubuntu", sans-serif;
+}
+.horde-buff-chip.daily {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.12);
+}
+.btn-horde {
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 14px 26px;
+  background: linear-gradient(135deg, #7C3AED, #EC4899, #F59E0B);
+  color: #FFFFFF;
+  font: 700 0.94rem/1 "Ubuntu", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(124, 58, 237, 0.42);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
+}
+.btn-horde:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 32px rgba(236, 72, 153, 0.5);
+}
+
+.horde-modal-card {
+  width: min(840px, 96vw);
+  padding: 20px;
+  text-align: left;
+}
+.horde-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.horde-hud-left,
+.horde-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.horde-hud-title {
+  margin: 0;
+  font-family: "Bungee", "Raleway", sans-serif;
+  font-size: 1rem;
+}
+.horde-hud-stat {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  font: 700 0.76rem/1 "Ubuntu", sans-serif;
+}
+.horde-timer {
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #2563EB, #06B6D4);
+  color: #FFFFFF;
+  font: 700 1.05rem/1 "Bungee", sans-serif;
+  box-shadow: 0 4px 14px rgba(6, 182, 212, 0.4);
+}
+.horde-weapons-hud {
+  display: flex;
+  gap: 5px;
+}
+.horde-weapon-pill {
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(124, 58, 237, 0.16);
+  border: 1px solid rgba(124, 58, 237, 0.4);
+  font: 700 0.72rem/1 "Ubuntu", sans-serif;
+}
+
+.horde-xp-track {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.horde-xp-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #22D3EE, #A855F7, #FACC15);
+  transition: width 0.18s ease;
+}
+
+.horde-stage {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #050816;
+  border: 2px solid color-mix(in srgb, var(--tier-secondary) 70%, #38BDF8);
+  box-shadow: inset 0 0 40px rgba(37, 99, 235, 0.28);
+}
+#hordeCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 780 / 440;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.horde-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  text-align: center;
+  color: #F8FAFC;
+  z-index: 4;
+}
+.horde-overlay[hidden] {
+  display: none;
+}
+.horde-overlay h3 {
+  margin: 10px 0 8px;
+  font-family: "Bungee", "Raleway", sans-serif;
+  font-size: 1.35rem;
+}
+.horde-upgrade-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: min(680px, 100%);
+  margin-top: 12px;
+}
+@media (max-width: 640px) {
+  .horde-upgrade-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.horde-up-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 12px;
+  border-radius: 18px;
+  border: 2px solid rgba(56, 189, 248, 0.55);
+  background: linear-gradient(155deg, #0F172A, #1E1B4B);
+  color: #F8FAFC;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.horde-up-card:hover {
+  transform: translateY(-4px);
+  border-color: #FACC15;
+  box-shadow: 0 10px 26px rgba(250, 204, 21, 0.35);
+}
+.horde-up-icon {
+  font-size: 1.8rem;
+}
+.horde-up-card small {
+  color: #CBD5E1;
+  font-size: 0.78rem;
+}
+.horde-result-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.horde-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
 }
 
 /* ==========================================================================

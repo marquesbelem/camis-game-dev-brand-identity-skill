@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'camis_xp_demo_v3';
+  const STORAGE_KEY = 'camis_xp_demo_v4';
   const PRESTIGE_STEP = 500;
   const SUBLEVELS_PER_TIER = 4;
 
@@ -239,7 +239,41 @@
       m_nearTier: 'Falta pouquinho para evoluir de Tier! Você consegue!',
       m_pet1: 'Ei! Cada pequena tarefa já conta como XP real.',
       m_pet2: 'Lembre-se: 75% do dia já garante a sua vitória!',
-      m_pet3: 'Se cansar hoje, acenda a Fogueira sem culpa!'
+      m_pet3: 'Se cansar hoje, acenda a Fogueira sem culpa!',
+      hordeKicker: 'Arena .io × Survivors (35s)',
+      hordeLauncherTitle: 'Modo Horda do Cotidiano',
+      hordeLauncherSub: 'Aspire gemas, engula bolhas menores e evolua armas automáticas. Tarefas de hoje fortalecem você na Arena!',
+      hordeStartBtn: '🕹️ Jogar Modo Horda (35s)',
+      hordeBuffSize: 'Tamanho Inicial: +{n}%',
+      hordeBuffPower: 'Poder de Arma: +{n}%',
+      hordeBest: '🏆 Recorde: {n}',
+      hordeDailyReady: '🎁 1ª do dia: dá XP + Dano no Boss',
+      hordeDailyDone: '🎮 Modo Recorde Livre',
+      hordeModalTitle: 'Arena Horda 35s',
+      hordeScoreLbl: 'Score: {n}',
+      hordeMassLbl: 'Massa .io: {n}',
+      hordeQuit: '✕ Sair',
+      hordeUpKicker: 'Level Up na Arena!',
+      hordeUpTitle: 'Escolha 1 Arma Automática',
+      hordeReplay: '🔄 Jogar de Novo',
+      hordeDone: '✓ Voltar às Tarefas',
+      hordeEndWin: 'Tempo Esgotado!',
+      hordeEndRecord: '🏆 NOVO RECORDE!',
+      hordeEndFree: 'Partida Livre Concluída',
+      hordeEndBonus: 'Bônus Diário: +{xp} XP e -{dmg} HP no Boss!',
+      hordeEndNoBonus: 'Bônus diário já coletado hoje. Bata seu recorde!',
+      hordeStatGems: '💎 Gemas: {n}',
+      hordeStatSwallow: '🫧 Engolidos: {n}',
+      hordeStatScore: '⭐ Score: {n}',
+      w_orbitals_t: 'Lâminas Orbitais',
+      w_orbitals_d: '+2 lâminas giratórias ao redor do mascote.',
+      w_lightning_t: 'Raio em Cadeia',
+      w_lightning_d: 'Dispara raios que saltam entre inimigos próximos.',
+      w_nova_t: 'Aura de Pulso',
+      w_nova_d: 'Onda expansiva periódica que derrete enxames.',
+      w_magnet_t: 'Super Ímã & Turbo',
+      w_magnet_d: 'Puxa todas as gemas da arena + velocidade.',
+      toastHordeBonus: '🕹️ Bônus da Arena: +{xp} XP e -{dmg} HP no Boss!'
     },
     en: {
       brandKicker: 'Identity & Gamification',
@@ -416,7 +450,41 @@
       m_nearTier: 'Almost at the next Tier! You got this!',
       m_pet1: 'Hey! Every small step counts as real XP.',
       m_pet2: 'Remember: hitting 75% already secures your day!',
-      m_pet3: 'Low energy today? Light the Campfire guilt-free!'
+      m_pet3: 'Low energy today? Light the Campfire guilt-free!',
+      hordeKicker: 'Arena .io × Survivors (35s)',
+      hordeLauncherTitle: 'Everyday Horde Mode',
+      hordeLauncherSub: 'Vacuum gems, swallow smaller blobs and evolve auto-weapons. Today’s tasks boost your starting power!',
+      hordeStartBtn: '🕹️ Play Horde Mode (35s)',
+      hordeBuffSize: 'Start Size: +{n}%',
+      hordeBuffPower: 'Weapon Power: +{n}%',
+      hordeBest: '🏆 Best: {n}',
+      hordeDailyReady: '🎁 1st today: grants XP + Boss Damage',
+      hordeDailyDone: '🎮 Free Record Mode',
+      hordeModalTitle: 'Horde Arena 35s',
+      hordeScoreLbl: 'Score: {n}',
+      hordeMassLbl: 'Mass .io: {n}',
+      hordeQuit: '✕ Quit',
+      hordeUpKicker: 'Arena Level Up!',
+      hordeUpTitle: 'Pick 1 Auto-Weapon',
+      hordeReplay: '🔄 Play Again',
+      hordeDone: '✓ Back to Tasks',
+      hordeEndWin: 'Time Up!',
+      hordeEndRecord: '🏆 NEW RECORD!',
+      hordeEndFree: 'Free Run Complete',
+      hordeEndBonus: 'Daily Bonus: +{xp} XP and -{dmg} Boss HP!',
+      hordeEndNoBonus: 'Daily bonus already claimed today. Beat your record!',
+      hordeStatGems: '💎 Gems: {n}',
+      hordeStatSwallow: '🫧 Swallowed: {n}',
+      hordeStatScore: '⭐ Score: {n}',
+      w_orbitals_t: 'Orbital Blades',
+      w_orbitals_d: '+2 spinning blades orbiting your mascot.',
+      w_lightning_t: 'Chain Lightning',
+      w_lightning_d: 'Zaps nearby foes and arcs across targets.',
+      w_nova_t: 'Pulse Aura',
+      w_nova_d: 'Periodic shockwave melting nearby swarms.',
+      w_magnet_t: 'Super Magnet & Haste',
+      w_magnet_d: 'Pulls all arena gems + movement speed.',
+      toastHordeBonus: '🕹️ Arena Bonus: +{xp} XP & -{dmg} Boss HP!'
     }
   };
 
@@ -460,7 +528,9 @@
     mascotMsgKey: 'm_welcome',
     mascotMsgVars: {},
     boss: makePresetBoss(0),
-    quests: pickInitialQuests()
+    quests: pickInitialQuests(),
+    hordeBestScore: 0,
+    hordeDailyClaimed: false
   });
 
   const loadState = () => {
@@ -585,6 +655,30 @@
         osc.stop(ctx.currentTime + 0.14);
       } catch { /* ignore */ }
     });
+  }
+
+  let gemToneTimer = null;
+  let gemToneStep = 0;
+  function playGemPickupTone() {
+    if (!state.sfx) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const freq = Math.min(1120, 340 + gemToneStep * 48);
+      gemToneStep = Math.min(16, gemToneStep + 1);
+      clearTimeout(gemToneTimer);
+      gemToneTimer = setTimeout(() => { gemToneStep = 0; }, 450);
+      osc.type = state.sfxKit === 'retro' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.18, ctx.currentTime + 0.06);
+      gain.gain.setValueAtTime(0.055, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.095);
+    } catch { /* ignore */ }
   }
 
   function getActiveCosmetics() {
@@ -956,6 +1050,14 @@
       $('#nextDesc').textContent = t('nextMaxDesc');
     }
 
+    // Launcher da Arena Modo Horda (.io x Survivors)
+    const sizeBonusPct = tierIdx * 10 + Math.min(50, Math.floor(state.dailyXp / 30) * 5);
+    const powerBonusPct = tierIdx * 12 + Math.min(60, state.actions * 5);
+    $('#hordeBuffSize').textContent = t('hordeBuffSize', { n: sizeBonusPct });
+    $('#hordeBuffPower').textContent = t('hordeBuffPower', { n: powerBonusPct });
+    $('#hordeBestScore').textContent = t('hordeBest', { n: state.hordeBestScore });
+    $('#hordeDailyBadge').textContent = state.hordeDailyClaimed ? t('hordeDailyDone') : t('hordeDailyReady');
+
     // Boss Fight do Cotidiano
     const b = state.boss;
     const hpPct = Math.max(0, Math.round((b.hp / b.maxHp) * 100));
@@ -1131,6 +1233,7 @@
     if (finalXp > 0) {
       const label = isCrit ? `💥 +${finalXp} XP (2x!)` : `+${finalXp} XP`;
       spawnFloatingText(label, originEl, foilPills);
+      spawnFieldGems(originEl, Math.min(28, Math.max(8, Math.round(finalXp / 6))));
       const stage = $('#avatarStage');
       stage.classList.add('react-xp');
       setTimeout(() => stage.classList.remove('react-xp'), 260);
@@ -1199,6 +1302,7 @@
     state.dailyXp = 0;
     state.daily75Done = false;
     state.daily100Done = false;
+    state.hordeDailyClaimed = false;
     state.quests = pickInitialQuests();
     saveState();
     render();
@@ -1623,6 +1727,547 @@
     requestAnimationFrame(updatePartyLoop);
   }
   requestAnimationFrame(updatePartyLoop);
+
+  // ========================================================================
+  // Sistema 1: Gemas Magnéticas + Crescimento .io + Orbitais na Tela Viva
+  // ========================================================================
+  const gemCanvas = $('#gemCanvas');
+  const gemCtx = gemCanvas.getContext('2d');
+  const resizeGem = () => { gemCanvas.width = window.innerWidth; gemCanvas.height = window.innerHeight; };
+  resizeGem();
+  window.addEventListener('resize', resizeGem);
+
+  let fieldGems = [];
+  let gemSparks = [];
+  let ioBoost = 0;
+  let orbitalTimer = 0;
+  let orbitalAngle = 0;
+
+  function spawnFieldGems(originEl, count = 12) {
+    if (reducedMotion()) return;
+    const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const colors = ['#22D3EE', '#10B981', '#FACC15', '#A855F7', '#EC4899'];
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const spd = 2.5 + Math.random() * 5.5;
+      fieldGems.push({
+        x: cx, y: cy,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd - 1.5,
+        age: 0,
+        magnetized: false,
+        isMagnetOrb: i === 0 && Math.random() < 0.25,
+        color: colors[i % colors.length],
+        size: 5 + Math.random() * 4
+      });
+    }
+  }
+
+  function updateGemLoop() {
+    gemCtx.clearRect(0, 0, gemCanvas.width, gemCanvas.height);
+    const tierIdx = getTierIndex(state.xp);
+    const leader = party[0] || { x: pointer.x, y: pointer.y };
+
+    if (!reducedMotion() && $('#hordeModal').hidden) {
+      for (let i = fieldGems.length - 1; i >= 0; i--) {
+        const g = fieldGems[i];
+        g.age += 0.016;
+        if (!g.magnetized) {
+          g.x += g.vx;
+          g.y += g.vy;
+          g.vx *= 0.92;
+          g.vy *= 0.92;
+          const dist = Math.hypot(pointer.x - g.x, pointer.y - g.y);
+          if (dist < 140 || g.age > 3.8) g.magnetized = true;
+        } else {
+          const dx = leader.x - g.x;
+          const dy = leader.y - g.y;
+          const dist = Math.hypot(dx, dy);
+          const pull = Math.min(24, 9 + g.age * 4);
+          if (dist < 18) {
+            if (g.isMagnetOrb) fieldGems.forEach((other) => { other.magnetized = true; });
+            ioBoost = Math.min(0.45, ioBoost + 0.035);
+            orbitalTimer = Math.max(orbitalTimer, 5.5);
+            playGemPickupTone();
+            for (let k = 0; k < 4; k++) {
+              const a = Math.random() * Math.PI * 2;
+              gemSparks.push({ x: g.x, y: g.y, vx: Math.cos(a) * 3, vy: Math.sin(a) * 3, life: 1, c: g.color });
+            }
+            fieldGems.splice(i, 1);
+            continue;
+          }
+          g.x += (dx / dist) * pull;
+          g.y += (dy / dist) * pull;
+        }
+
+        gemCtx.save();
+        gemCtx.translate(g.x, g.y);
+        gemCtx.shadowColor = g.color;
+        gemCtx.shadowBlur = 12;
+        if (g.isMagnetOrb) {
+          gemCtx.font = '18px sans-serif';
+          gemCtx.textAlign = 'center';
+          gemCtx.textBaseline = 'middle';
+          gemCtx.fillText('🧲', 0, 0);
+        } else {
+          gemCtx.fillStyle = g.color;
+          gemCtx.beginPath();
+          gemCtx.moveTo(0, -g.size);
+          gemCtx.lineTo(g.size * 0.75, 0);
+          gemCtx.lineTo(0, g.size);
+          gemCtx.lineTo(-g.size * 0.75, 0);
+          gemCtx.closePath();
+          gemCtx.fill();
+        }
+        gemCtx.restore();
+      }
+
+      for (let i = gemSparks.length - 1; i >= 0; i--) {
+        const s = gemSparks[i];
+        s.x += s.vx; s.y += s.vy; s.life -= 0.06;
+        if (s.life <= 0) { gemSparks.splice(i, 1); continue; }
+        gemCtx.save();
+        gemCtx.globalAlpha = s.life;
+        gemCtx.fillStyle = s.c;
+        gemCtx.fillRect(s.x, s.y, 4, 4);
+        gemCtx.restore();
+      }
+
+      ioBoost = Math.max(0, ioBoost - 0.0018);
+      document.documentElement.style.setProperty('--io-scale', (1 + ioBoost).toFixed(3));
+      if (orbitalTimer > 0 && state.cursorFx && party.length > 0) {
+        orbitalTimer = Math.max(0, orbitalTimer - 0.016);
+        orbitalAngle += 0.075;
+        const orbCount = Math.min(4, 1 + Math.floor(tierIdx / 2) + (ioBoost > 0.2 ? 1 : 0));
+        const orbSymbols = ['+', '[ ]', '★', 'X'];
+        for (let i = 0; i < orbCount; i++) {
+          const a = orbitalAngle + (i * Math.PI * 2) / orbCount;
+          const ox = leader.x + Math.cos(a) * (28 + ioBoost * 24);
+          const oy = leader.y + Math.sin(a) * (28 + ioBoost * 24);
+          gemCtx.save();
+          gemCtx.globalAlpha = Math.min(1, orbitalTimer);
+          gemCtx.fillStyle = TIERS[tierIdx].spark;
+          gemCtx.shadowColor = TIERS[tierIdx].colors[1];
+          gemCtx.shadowBlur = 10;
+          gemCtx.font = 'bold 13px Bungee, sans-serif';
+          gemCtx.textAlign = 'center';
+          gemCtx.textBaseline = 'middle';
+          gemCtx.fillText(orbSymbols[i % orbSymbols.length], ox, oy);
+          gemCtx.restore();
+        }
+      }
+    }
+    requestAnimationFrame(updateGemLoop);
+  }
+  requestAnimationFrame(updateGemLoop);
+
+  // ========================================================================
+  // Sistema 2: Arena Jogável "Modo Horda 35s" (.io x Vampire Survivors)
+  // ========================================================================
+  const hordeModal = $('#hordeModal');
+  const hordeCanvas = $('#hordeCanvas');
+  const hCtx = hordeCanvas.getContext('2d');
+  let hordeGame = null;
+  let hordeRaf = null;
+
+  const WEAPON_KEYS = ['orbitals', 'lightning', 'nova', 'magnet'];
+
+  function createHordeGame() {
+    const tierIdx = getTierIndex(state.xp);
+    const startRadius = 18 + tierIdx * 2 + Math.min(10, Math.floor(state.dailyXp / 30));
+    const powerMult = 1 + tierIdx * 0.12 + Math.min(0.6, state.actions * 0.05);
+    return {
+      running: true,
+      paused: false,
+      finishing: false,
+      timeLeft: 35.0,
+      lastTs: performance.now(),
+      score: 0,
+      gemsCount: 0,
+      swallowed: 0,
+      nextUpgradeAt: 12,
+      upgradesTaken: 0,
+      powerMult,
+      mouse: { x: hordeCanvas.width / 2, y: hordeCanvas.height / 2 },
+      player: { x: hordeCanvas.width / 2, y: hordeCanvas.height / 2, r: startRadius, speed: 3.8, invuln: 0, orbitAngle: 0 },
+      weapons: { orbitals: 1, lightning: tierIdx >= 2 ? 1 : 0, nova: 0, magnet: 0 },
+      timers: { spawn: 0, lightning: 0.4, nova: 1.0 },
+      enemies: [],
+      gems: [],
+      fx: []
+    };
+  }
+
+  function updateHordeHud() {
+    if (!hordeGame) return;
+    $('#hordeTimer').textContent = `${Math.max(0, hordeGame.timeLeft).toFixed(1)}s`;
+    $('#hordeScore').textContent = t('hordeScoreLbl', { n: hordeGame.score });
+    $('#hordeMass').textContent = t('hordeMassLbl', { n: Math.round(hordeGame.player.r) });
+    const prevGate = hordeGame.upgradesTaken === 0 ? 0 : 12;
+    const span = Math.max(1, hordeGame.nextUpgradeAt - prevGate);
+    const pct = Math.min(100, Math.round(((hordeGame.gemsCount - prevGate) / span) * 100));
+    $('#hordeXpFill').style.width = `${pct}%`;
+
+    const icons = { orbitals: '🌀', lightning: '⚡', nova: '💥', magnet: '🧲' };
+    $('#hordeWeaponsHud').innerHTML = WEAPON_KEYS
+      .filter((k) => hordeGame.weapons[k] > 0)
+      .map((k) => `<span class="horde-weapon-pill">${icons[k]} ${hordeGame.weapons[k]}</span>`)
+      .join('');
+  }
+
+  function showHordeUpgrades() {
+    hordeGame.paused = true;
+    const picks = [...WEAPON_KEYS].sort(() => Math.random() - 0.5).slice(0, 3);
+    const icons = { orbitals: '🌀', lightning: '⚡', nova: '💥', magnet: '🧲' };
+    $('#hordeUpgradeGrid').innerHTML = picks.map((k) => `
+      <button type="button" class="horde-up-card" data-weapon="${k}">
+        <span class="horde-up-icon">${icons[k]}</span>
+        <strong>${t(`w_${k}_t`)} (Nv.${hordeGame.weapons[k] + 1})</strong>
+        <small>${t(`w_${k}_d`)}</small>
+      </button>
+    `).join('');
+    $('#hordeUpgradeOverlay').hidden = false;
+    playSfx('level_up');
+  }
+
+  function endHordeMatch() {
+    if (!hordeGame || hordeGame.finishing) return;
+    hordeGame.finishing = true;
+    hordeGame.gems.forEach((g) => { g.magnetized = true; });
+
+    setTimeout(() => {
+      if (!hordeGame) return;
+      hordeGame.running = false;
+      const g = hordeGame;
+      const isRecord = g.score > state.hordeBestScore;
+      if (isRecord) state.hordeBestScore = g.score;
+
+      let bonusMsg = t('hordeEndNoBonus');
+      if (!state.hordeDailyClaimed) {
+        state.hordeDailyClaimed = true;
+        const xpGain = Math.min(200, 40 + Math.round(g.gemsCount * 2.2));
+        const bossDmg = Math.min(180, g.gemsCount * 3);
+        bonusMsg = t('hordeEndBonus', { xp: xpGain, dmg: bossDmg });
+        applyProgress({ xpDelta: xpGain, bossDmg, originEl: $('#hordeLauncher'), sfxName: 'dia_100', allowCrit: false });
+        pushToast(t('toastHordeBonus', { xp: xpGain, dmg: bossDmg }));
+      } else {
+        saveState();
+        render();
+      }
+
+      $('#hordeResultKicker').textContent = isRecord ? t('hordeEndRecord') : t('hordeEndFree');
+      $('#hordeResultTitle').textContent = t('hordeEndWin');
+      $('#hordeResultSummary').textContent = bonusMsg;
+      $('#hordeResultStats').innerHTML = [
+        `<span class="horde-hud-stat">${t('hordeStatScore', { n: g.score })}</span>`,
+        `<span class="horde-hud-stat">${t('hordeStatGems', { n: g.gemsCount })}</span>`,
+        `<span class="horde-hud-stat">${t('hordeStatSwallow', { n: g.swallowed })}</span>`
+      ].join('');
+      $('#hordeResultOverlay').hidden = false;
+      playSfx('conquista');
+    }, 450);
+  }
+
+  function spawnHordeEnemy(g) {
+    const W = hordeCanvas.width;
+    const H = hordeCanvas.height;
+    const side = Math.floor(Math.random() * 4);
+    const x = side === 0 ? -20 : side === 1 ? W + 20 : Math.random() * W;
+    const y = side === 2 ? -20 : side === 3 ? H + 20 : Math.random() * H;
+    const roll = Math.random();
+    const late = g.timeLeft < 10;
+    const r = roll < 0.62 ? 10 + Math.random() * 5 : roll < 0.9 ? 16 + Math.random() * 6 : 26 + Math.random() * 6;
+    const color = r < 15 ? '#22D3EE' : r < 23 ? '#F97316' : '#A855F7';
+    const hp = Math.round((r * 1.4) * (late ? 1.2 : 1));
+    g.enemies.push({ x, y, r, color, hp, maxHp: hp, speed: (late ? 1.55 : 1.15) + Math.random() * 0.6 });
+  }
+
+  function killHordeEnemy(g, idx, swallowed = false) {
+    const e = g.enemies[idx];
+    if (!e) return;
+    g.score += Math.round(e.r * (swallowed ? 3 : 2));
+    if (swallowed) g.swallowed += 1;
+    const gemDrops = e.r > 22 ? 3 : 1;
+    for (let k = 0; k < gemDrops; k++) {
+      g.gems.push({
+        x: e.x + (Math.random() - 0.5) * 14,
+        y: e.y + (Math.random() - 0.5) * 14,
+        c: e.r > 22 ? '#FACC15' : '#38BDF8',
+        magnetized: false
+      });
+    }
+    g.fx.push({ type: 'ring', x: e.x, y: e.y, r: e.r, maxR: e.r * 2.2, c: e.color, life: 1 });
+    g.enemies.splice(idx, 1);
+  }
+
+  function stepHordeLoop(now) {
+    if (!hordeGame || !hordeGame.running) return;
+    const g = hordeGame;
+    const dt = Math.min(0.05, (now - g.lastTs) / 1000);
+    g.lastTs = now;
+
+    if (!g.paused) {
+      if (!g.finishing) {
+        g.timeLeft = Math.max(0, g.timeLeft - dt);
+        if (g.timeLeft === 0) endHordeMatch();
+      }
+
+      const p = g.player;
+      const moveSpeed = p.speed * (1 + g.weapons.magnet * 0.18);
+      const dx = g.mouse.x - p.x;
+      const dy = g.mouse.y - p.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 4) {
+        p.x += (dx / dist) * Math.min(dist, moveSpeed);
+        p.y += (dy / dist) * Math.min(dist, moveSpeed);
+      }
+      p.x = Math.max(p.r, Math.min(hordeCanvas.width - p.r, p.x));
+      p.y = Math.max(p.r, Math.min(hordeCanvas.height - p.r, p.y));
+      p.invuln = Math.max(0, p.invuln - dt);
+
+      if (!g.finishing) {
+        g.timers.spawn -= dt;
+        if (g.timers.spawn <= 0) {
+          g.timers.spawn = g.timeLeft < 9 ? 0.16 : 0.34;
+          if (g.enemies.length < 48) spawnHordeEnemy(g);
+        }
+      }
+
+      p.orbitAngle += dt * (3.2 + g.weapons.orbitals * 0.6);
+      const bladeCount = 1 + g.weapons.orbitals * 2;
+      const orbitDist = p.r + 24;
+      const blades = Array.from({ length: bladeCount }, (_, i) => {
+        const a = p.orbitAngle + (i * Math.PI * 2) / bladeCount;
+        return { x: p.x + Math.cos(a) * orbitDist, y: p.y + Math.sin(a) * orbitDist };
+      });
+
+      if (g.weapons.lightning > 0 && !g.finishing) {
+        g.timers.lightning -= dt;
+        if (g.timers.lightning <= 0 && g.enemies.length > 0) {
+          g.timers.lightning = Math.max(0.45, 0.9 - g.weapons.lightning * 0.12);
+          const targets = [...g.enemies].sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y)).slice(0, 1 + g.weapons.lightning);
+          targets.forEach((target) => {
+            target.hp -= Math.round(28 * g.powerMult);
+            g.fx.push({ type: 'bolt', x1: p.x, y1: p.y, x2: target.x, y2: target.y, life: 1 });
+          });
+        }
+      }
+
+      if (g.weapons.nova > 0 && !g.finishing) {
+        g.timers.nova -= dt;
+        if (g.timers.nova <= 0) {
+          g.timers.nova = Math.max(0.95, 1.7 - g.weapons.nova * 0.2);
+          const novaR = 95 + g.weapons.nova * 25;
+          g.fx.push({ type: 'ring', x: p.x, y: p.y, r: p.r, maxR: novaR, c: '#EC4899', life: 1 });
+          g.enemies.forEach((e) => {
+            if (Math.hypot(e.x - p.x, e.y - p.y) <= novaR + e.r) e.hp -= Math.round(22 * g.powerMult);
+          });
+        }
+      }
+
+      for (let i = g.enemies.length - 1; i >= 0; i--) {
+        const e = g.enemies[i];
+        const ex = p.x - e.x;
+        const ey = p.y - e.y;
+        const ed = Math.max(1, Math.hypot(ex, ey));
+        e.x += (ex / ed) * e.speed;
+        e.y += (ey / ed) * e.speed;
+
+        for (const bl of blades) {
+          if (Math.hypot(bl.x - e.x, bl.y - e.y) < e.r + 10) e.hp -= Math.round(16 * g.powerMult * dt * 12);
+        }
+        if (e.hp <= 0) { killHordeEnemy(g, i, false); continue; }
+
+        if (ed < p.r + e.r) {
+          if (e.r < p.r * 0.85) {
+            p.r = Math.min(54, p.r + 0.55);
+            killHordeEnemy(g, i, true);
+          } else if (p.invuln <= 0) {
+            p.invuln = 0.75;
+            p.r = Math.max(16, p.r - 1.5);
+            e.x -= (ex / ed) * 26;
+            e.y -= (ey / ed) * 26;
+          }
+        }
+      }
+
+      const pullRadius = 90 + p.r + g.weapons.magnet * 90;
+      for (let i = g.gems.length - 1; i >= 0; i--) {
+        const gm = g.gems[i];
+        const gx = p.x - gm.x;
+        const gy = p.y - gm.y;
+        const gd = Math.hypot(gx, gy);
+        if (gd < pullRadius) gm.magnetized = true;
+        if (gm.magnetized) {
+          if (gd < p.r + 8) {
+            g.gemsCount += 1;
+            g.score += 15;
+            p.r = Math.min(54, p.r + 0.16);
+            playGemPickupTone();
+            g.gems.splice(i, 1);
+            if (!g.finishing && g.upgradesTaken < 2 && g.gemsCount >= g.nextUpgradeAt) {
+              g.upgradesTaken += 1;
+              g.nextUpgradeAt = 32;
+              showHordeUpgrades();
+            }
+            continue;
+          }
+          gm.x += (gx / gd) * 11;
+          gm.y += (gy / gd) * 11;
+        }
+      }
+
+      g.fx = g.fx.filter((f) => (f.life -= dt * 3.5) > 0);
+      updateHordeHud();
+    }
+
+    const tierColors = TIERS[getTierIndex(state.xp)].colors;
+    hCtx.clearRect(0, 0, hordeCanvas.width, hordeCanvas.height);
+    hCtx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+    hCtx.lineWidth = 1;
+    for (let x = 0; x < hordeCanvas.width; x += 44) { hCtx.beginPath(); hCtx.moveTo(x, 0); hCtx.lineTo(x, hordeCanvas.height); hCtx.stroke(); }
+    for (let y = 0; y < hordeCanvas.height; y += 44) { hCtx.beginPath(); hCtx.moveTo(0, y); hCtx.lineTo(hordeCanvas.width, y); hCtx.stroke(); }
+
+    for (const gm of g.gems) {
+      hCtx.save();
+      hCtx.fillStyle = gm.c;
+      hCtx.shadowColor = gm.c;
+      hCtx.shadowBlur = 10;
+      hCtx.beginPath();
+      hCtx.moveTo(gm.x, gm.y - 6);
+      hCtx.lineTo(gm.x + 5, gm.y);
+      hCtx.lineTo(gm.x, gm.y + 6);
+      hCtx.lineTo(gm.x - 5, gm.y);
+      hCtx.closePath();
+      hCtx.fill();
+      hCtx.restore();
+    }
+
+    for (const e of g.enemies) {
+      hCtx.save();
+      hCtx.fillStyle = e.color;
+      hCtx.shadowColor = e.color;
+      hCtx.shadowBlur = 10;
+      hCtx.beginPath();
+      hCtx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+      hCtx.fill();
+      if (e.r < g.player.r * 0.85) {
+        hCtx.strokeStyle = '#FFFFFF';
+        hCtx.lineWidth = 1.5;
+        hCtx.stroke();
+      }
+      hCtx.restore();
+    }
+
+    for (const f of g.fx) {
+      hCtx.save();
+      hCtx.globalAlpha = Math.max(0, f.life);
+      if (f.type === 'ring') {
+        const curR = f.r + (f.maxR - f.r) * (1 - f.life);
+        hCtx.strokeStyle = f.c;
+        hCtx.lineWidth = 3;
+        hCtx.beginPath();
+        hCtx.arc(f.x, f.y, curR, 0, Math.PI * 2);
+        hCtx.stroke();
+      } else if (f.type === 'bolt') {
+        hCtx.strokeStyle = '#FDE047';
+        hCtx.shadowColor = '#22D3EE';
+        hCtx.shadowBlur = 12;
+        hCtx.lineWidth = 3;
+        hCtx.beginPath();
+        hCtx.moveTo(f.x1, f.y1);
+        hCtx.lineTo((f.x1 + f.x2) / 2 + (Math.random() - 0.5) * 20, (f.y1 + f.y2) / 2 + (Math.random() - 0.5) * 20);
+        hCtx.lineTo(f.x2, f.y2);
+        hCtx.stroke();
+      }
+      hCtx.restore();
+    }
+
+    const bladeCount = 1 + g.weapons.orbitals * 2;
+    const orbitDist = g.player.r + 24;
+    for (let i = 0; i < bladeCount; i++) {
+      const a = g.player.orbitAngle + (i * Math.PI * 2) / bladeCount;
+      const bx = g.player.x + Math.cos(a) * orbitDist;
+      const by = g.player.y + Math.sin(a) * orbitDist;
+      hCtx.save();
+      hCtx.fillStyle = '#FDE047';
+      hCtx.shadowColor = '#22D3EE';
+      hCtx.shadowBlur = 12;
+      hCtx.font = 'bold 16px Bungee, sans-serif';
+      hCtx.textAlign = 'center';
+      hCtx.textBaseline = 'middle';
+      hCtx.fillText('✦', bx, by);
+      hCtx.restore();
+    }
+
+    const p = g.player;
+    hCtx.save();
+    if (p.invuln > 0 && Math.floor(now / 80) % 2 === 0) hCtx.globalAlpha = 0.45;
+    const grad = hCtx.createRadialGradient(p.x - p.r * 0.3, p.y - p.r * 0.3, 4, p.x, p.y, p.r);
+    grad.addColorStop(0, tierColors[2]);
+    grad.addColorStop(1, tierColors[0]);
+    hCtx.fillStyle = grad;
+    hCtx.shadowColor = tierColors[1];
+    hCtx.shadowBlur = 18;
+    hCtx.beginPath();
+    hCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    hCtx.fill();
+    hCtx.strokeStyle = '#FFFFFF';
+    hCtx.lineWidth = 2.5;
+    hCtx.stroke();
+    hCtx.fillStyle = '#0F172A';
+    hCtx.beginPath();
+    hCtx.arc(p.x - p.r * 0.25, p.y - p.r * 0.1, Math.max(2.5, p.r * 0.12), 0, Math.PI * 2);
+    hCtx.arc(p.x + p.r * 0.25, p.y - p.r * 0.1, Math.max(2.5, p.r * 0.12), 0, Math.PI * 2);
+    hCtx.fill();
+    hCtx.restore();
+
+    hordeRaf = requestAnimationFrame(stepHordeLoop);
+  }
+
+  function startHordeMatch() {
+    cancelAnimationFrame(hordeRaf);
+    $('#hordeUpgradeOverlay').hidden = true;
+    $('#hordeResultOverlay').hidden = true;
+    hordeGame = createHordeGame();
+    hordeModal.hidden = false;
+    updateHordeHud();
+    hordeRaf = requestAnimationFrame(stepHordeLoop);
+    playSfx('missao');
+  }
+
+  function closeHordeMatch() {
+    cancelAnimationFrame(hordeRaf);
+    if (hordeGame) hordeGame.running = false;
+    hordeGame = null;
+    hordeModal.hidden = true;
+  }
+
+  $('#startHordeBtn').addEventListener('click', startHordeMatch);
+  $('#hordeReplayBtn').addEventListener('click', startHordeMatch);
+  $('#hordeQuitBtn').addEventListener('click', closeHordeMatch);
+  $('#hordeDoneBtn').addEventListener('click', closeHordeMatch);
+
+  hordeCanvas.addEventListener('pointermove', (e) => {
+    if (!hordeGame) return;
+    const r = hordeCanvas.getBoundingClientRect();
+    hordeGame.mouse.x = ((e.clientX - r.left) / r.width) * hordeCanvas.width;
+    hordeGame.mouse.y = ((e.clientY - r.top) / r.height) * hordeCanvas.height;
+  });
+
+  $('#hordeUpgradeGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-weapon]');
+    if (!btn || !hordeGame) return;
+    const key = btn.dataset.weapon;
+    hordeGame.weapons[key] += 1;
+    if (key === 'magnet') hordeGame.gems.forEach((gm) => { gm.magnetized = true; });
+    $('#hordeUpgradeOverlay').hidden = true;
+    hordeGame.paused = false;
+    hordeGame.lastTs = performance.now();
+    playGemPickupTone();
+  });
 
   render();
 })();
