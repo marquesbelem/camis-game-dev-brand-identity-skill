@@ -1,6 +1,6 @@
 ---
 name: cami-brand-identity
-description: Identidade visual, tokens de design e motor de gamificação estratégica para a marca Camis GameDev. Aplica a identidade da marca (padrão Tema Claro com suporte a Escuro, botões e cards arredondados, assinatura no rodapé) e orienta a concepção e implementação de gamificação (objetivos, segmentos, arquétipos de Bartle/Hexad e mecânicas de retenção), totalmente agnóstica a linguagem, framework ou plataforma.
+description: Identidade visual, tokens de design e motor de gamificação estratégica para a marca Camis GameDev. Aplica a identidade da marca (padrão Tema Claro com suporte a Escuro, botões e cards arredondados, assinatura no rodapé) e orienta a concepção e implementação de gamificação baseada em XP e conquistas (objetivos, segmentos, mecânicas de retenção e interface que fica mais premium conforme o XP), totalmente agnóstica a linguagem, framework ou plataforma.
 ---
 
 # 🎯 System Prompt: Camis GameDev Identity & Gamification Engine
@@ -48,15 +48,8 @@ A gamificação é o núcleo que transforma o projeto em uma experiência memor�
    *(Ex.: aumentar retenção diária, motivar conclusão de tarefas, combater procrastinação, ensinar uma habilidade complexa, engajar comunidade, melhorar onboarding, fidelizar clientes).*
 2. **Qual é o segmento / nicho de atuação?**
    *(Ex.: Educação/EdTech, Produtividade, Saúde/Fitness, Finanças, E-commerce, Jogos/GameDev, RH/Treinamento).*
-3. **Quais arquétipos de jogadores/usuários guiarão as mecânicas?**
-   Apresente as opções baseadas nos modelos clássicos de Bartle e Hexad de Marczewski para que o usuário escolha:
-   * 🏆 **Conquistadores / Realizadores (Achievers):** Foco em maestria, superação de metas difíceis, marcos visuais, níveis e barras de progresso.
-   * 🧭 **Exploradores / Espíritos Livres (Explorers / Free Spirits):** Foco em autonomia, curiosidade, mapas não-lineares, personalização, easter eggs e conteúdos desbloqueáveis.
-   * 🤝 **Socializadores (Socializers):** Foco em senso de pertencimento, cooperação em equipe, conexões humanas, desafios em grupo e fóruns/redes integradas.
-   * ⚔️ **Competidores / Predadores (Killers):** Foco em competição direta, ligas, placares de líderes (leaderboards), duelos e status de superioridade.
-   * 🎁 **Jogadores (Players):** Foco em incentivos materiais e extrínsecos: moedas virtuais, recompensas físicas/digitais, sorteios e descontos.
-   * 💖 **Filantropos (Philanthropists):** Foco em propósito nobre, altruísmo, mentoria e doação de tempo sem esperar retorno individual.
-   * ⚡ **Disruptores (Disruptors):** Foco em quebra de paradigmas, co-criação, personalização radical e feedback aberto sobre o sistema.
+3. **Quais fontes de XP, conquistas e módulos de gameplay sustentarão a progressão?**
+   A skill **não usa arquétipos de jogador**. A progressão é guiada **somente por XP e conquistas**, para todos os usuários. Colete: (a) quais ações geram XP (com peso por impacto), (b) quais conquistas existirão, (c) se os limiares dos tiers seguirão a curva padrão ou customizada e (d) quais **módulos de gameplay do cotidiano (Seção 3.3)** entrarão no produto — recomendando por padrão o quarteto integrado: **Boss Fight + Combo**, **Meta 75%/100% + Crítico + 3 Cartas/Reroll**, **Mascote Vivo + Fogueira** e **Ímã de Gemas `.io` + Modo Horda *Survivors***. Aplique as seções 3.2 e 3.3.
 4. **Incluir efeitos sonoros de gamificação?** (Sim / Não)
    * Se **Não**: nenhum áudio no projeto.
    * Se **Sim**: pergunte qual kit (`assets/SFX/`): 🎮 **Retro 8-bit** (chiptune, coerente com a intro da marca) ou 🎧 **Suave** (senoidal, moderno). Aplique a seção 3.1.
@@ -150,6 +143,105 @@ Só se o usuário respondeu **Sim** no onboarding. Kits `retro` e `suave`, em WA
 * Rótulo do toggle e `aria-label` vêm do dicionário i18n (sem strings hardcoded). Tocar som nunca substitui o feedback visual.
 * Mapeie apenas os eventos das mecânicas realmente implementadas. Para regerar ou customizar: `python assets/SFX/gerar_sfx.py`.
 
+### ✨ 3.2 Progressão Visual por XP (Interface Premium Evolutiva)
+Sem arquétipos: **a interface funciona como um Troféu Vivo**. O XP acumulado e as conquistas desbloqueadas elevam progressivamente o acabamento visual do produto, transformando consistência em prestígio estético sem fricção. Implementação de referência: `demo/xp-visual-progression/index.html`.
+
+* **Filosofia do Piso Digno:** O Tier inicial (`Bronze`) já é limpo, arredondado, acessível e acolhedor — nunca deve parecer quebrado, feio ou punitivo. Os tiers seguintes somam **luxo tátil e profundidade luminosa** (lapidação metálica, *foil shimmer*, faixas aurora, iluminação ambiente e molduras vivas).
+* **Aplicação Automática (Auto-Equip):** Sem inventários complexos. O sistema equipa automaticamente o visual mais alto do tier atual somado ao cosmético mais raro desbloqueado em cada *slot* de conquista.
+* **Separação Tema Base × Tier:** A cor de destaque escolhida no onboarding (`--accent` dos Temas 1, 2 ou 3) continua governando **botões primários, links e anéis de foco**; já os tokens cromáticos do tier (**paleta de 3 paradas**: `--tier-primary`, `--tier-secondary`, `--tier-tertiary`, `--tier-spark` e `--tier-glow`) governam **molduras, barras de XP, insígnias, holofotes e atmosfera**.
+* **Sistema de Brilho em 3 Camadas (*Triple-Layer Glow*):** A partir do Tier 1, elementos de destaque combinam: (1) *Inner Specular Highlight* no topo do card, (2) *Rim Glow* colorido em borda gradiente de 3 paradas e (3) *Ambient Halo* difuso colorido atrás de avatares, barras e cards ativos — além de *spotlight* radial interativo no cursor e identidade cromática própria por peso de ação/slot.
+
+#### 3.2.1 Curva Matemática de XP, Subníveis e Pesos de Ação
+Os limiares são configuráveis via JSON/config e dicionário i18n. Curva padrão de **6 Tiers** + **Prestígio Infinito**:
+
+| Tier | Nome (PT / EN) | Faixa de XP | Níveis | Papel na Jornada |
+| :--- | :--- | :--- | :--- | :--- |
+| **0** | Bronze / Bronze | `0 – 99 XP` | 1–2 | Entrada imediata e acolhedora |
+| **1** | Prata / Silver | `100 – 299 XP` | 3–5 | Ganho rápido de onboarding |
+| **2** | Ouro / Gold | `300 – 699 XP` | 6–9 | Consolidação de hábito |
+| **3** | Platina / Platinum | `700 – 1.499 XP` | 10–14 | Engajamento intermediário |
+| **4** | Diamante / Diamond | `1.500 – 2.999 XP` | 15–21 | Maestria avançada |
+| **5** | Lendário / Legendary | `3.000+ XP` | 22+ | Endgame com **Estrelas de Prestígio (`★1, ★2...`)** a cada `+500 XP` extras |
+
+* **Fórmula paramétrica opcional** para recalibrar escalas por nicho: `XP_tier(i) = round(Base * (Fator^i - 1))` (ex.: `Base = 100`, `Fator = 2.0`).
+* **Subníveis internos:** Cada tier divide-se em **3 a 5 subníveis visíveis** (`•••◦`) para evitar vales longos sem recompensa entre marcos maiores.
+* **Tabela de pesos por alavancagem:**
+  * Micro-ação ou tentativa (falha segura): `5 – 10 XP`
+  * Hábito-âncora / tarefa diária: `20 – 35 XP`
+  * Sessão profunda / missão semanal: `60 – 140 XP`
+  * Marco / *Boss Fight*: `200 – 300 XP`
+  * Bônus de streak: `+15%` ou bônus fixo por dia consecutivo (quebrar streak **nunca** remove XP).
+* **Efeito do Gradiente de Meta:** A partir de `75%` do tier atual, a barra de XP ativa pulso sutil e faísca na ponta (*spark tip*); a partir de `90%`, o card de prévia do próximo tier destaca a borda convidando à conclusão.
+
+#### 3.2.2 Matriz dos 6 Tiers e Camadas Visuais Cumulativas
+Cada tier **soma** uma nova camada sem desligar as anteriores:
+
+| Tier | Camada Adicionada | Efeitos Visuais na UI |
+| :--- | :--- | :--- |
+| **0 · Bronze** | Base Cobre Solar | Card com borda 1px, sombra suave, atmosfera sutil, barra de XP sólida (cobre-âmbar), mascote Estágio 0, moldura simples e selo +. |
+| **1 · Prata** | Cromo Ciano-Lavanda & Barra Viva | Cards ganham borda em gradiente tricolor (1.5px), *inner-highlight* superior e *Triple-Layer Glow*; barra "plasma líquido" animada com ponto de luz na ponta; mascote Estágio 1 + selo COLCHETE [ ]. |
+| **2 · Ouro** | Ouro Solar *Foil Shimmer* & Badges Vítreos | Títulos grandes (>= 1.5rem) e insígnias de tier recebem gradiente ouro-coral com *shimmer*; badges em *glass pill* luminosos; flutuação do avatar com halo difuso; mascote Estágio 2 + selo ESTRELA ★. |
+| **3 · Platina** | Aurora Turquesa-Violeta & Superfícies Iridescentes | Cabeçalho do perfil/painel ganha faixa prismática animada (*aurora header*) e borda dupla translúcida; micro-partículas brilhantes ao ganhar XP; mascote Estágio 3 + selo X. |
+| **4 · Diamante** | Prisma Ciano-Índigo-Magenta & Feixe Cristalino | Fundo da página intensifica orbes radiais multicoloridos; cards exibem *cursor spotlight* + reflexo diagonal (*card sheen*); confete estrelado em marcos; mascote Estágio 4 + selo duplo. |
+| **5 · Lendário** | Supernova *Conic-Gradient* Viva & Prestígio | Moldura do avatar em *conic-gradient* completo (Amarelo, Ciano, Azul, Roxo, Rosa) + halo pulsante; constelação multicolorida no cabeçalho; borda iridescente viva no card herói; contador de Estrelas de Prestígio; mascote Estágio 5. |
+
+* **Cenário de Fundo Evolutivo (*Game-Stage Background*):** Além dos cards, o fundo da aplicação evolui como uma fase de jogo com grid em perspectiva 2.5D, cantoneiras estilo HUD, paralaxe suave no mouse e sprites flutuantes por tier: *blueprint grid* tático + blocos/símbolos `+` (`Bronze`) → *horizon grid* arcade em movimento + fragmentos de XP `[ ]` (`Prata`) → orbes/moedas solares e estrelas `★` (`Ouro`) → ondas *aurora synth-grid* e glifos girando (`Platina`) → nebulosa prismática com cometas cadentes (`Diamante`) → arena cósmica *endgame* com chuva estelar e coroas (`Lendário`).
+
+#### 3.2.3 Arquitetura de Avatares Evolutivos e Símbolos (`assets/SÍMBOLOS`)
+O avatar é composto automaticamente em **3 anéis**:
+1. **Mascote SVG Evolutivo (6 estágios morfológicos):** Evolui silhueta, expressão, acessórios (visor, asas/antenas geométricas, coroa) e brilho do Estágio 0 ao 5, com reações curtas a eventos (`idle`, `xp-gain`, `tier-up`).
+2. **Moldura Progressiva:** Anel simples no Bronze até *conic-gradient* rotativo no Lendário.
+3. **Insígnia Oficial da Marca:** Utiliza os símbolos reais de `assets/SÍMBOLOS` (`+`, `COLCHETE`, `ESTRELA`, `X`) com variações de cor contrastantes ao fundo ativo.
+4. **Mini-Avatares no Cursor/Toque (*RPG Companion Squad & Cursor Spawner*):** Pequenos mascotes dos tiers já desbloqueados que brotam dinamicamente na posição do ponteiro/clique (com frequência, variedade e leque arcade crescentes por tier) somados a um esquadrão de *companions* em miniatura que segue o cursor em cadeia (`1` a `4` mascotes conforme a progressão), sempre em camada `pointer-events: none`, com toggle visível para o usuário e desativação automática sob `prefers-reduced-motion: reduce`.
+
+#### 3.2.4 Conquistas como Multiplicadores Cosméticos Automáticos (4 Slots)
+Independentemente do tier de XP, conquistas ativam automaticamente **4 slots visuais** (a conquista mais rara de cada slot prevalece):
+1. **Slot Título Honorífico:** Tag/fita exibida junto ao nome ou nível do usuário.
+2. **Slot Aura do Avatar:** Anel orbital ou faíscas sutis ao redor da moldura (ligado a consistência e streaks).
+3. **Slot Selo de Canto (*Card Crest*):** Marca d'água decorativa nos cantos dos cards principais usando os símbolos da marca.
+4. **Slot Celebração Especial:** Partículas customizadas nos formatos `+`, `[ ]`, `★`, `X` e pílulas flutuantes `+XP` em estilo *foil*.
+
+* **Estado bloqueado vs. desbloqueado:** Itens bloqueados exibem silhueta em escala de cinza, barra `progresso / meta` e descrição do cosmético que será ativado; itens desbloqueados exibem cor plena, reflexo *foil* e indicador de "Ativo na UI".
+
+#### 3.2.5 Cerimônia de Tier-Up, Prévia de Meta e Microinterações
+* **Feedback imediato:** Pílula flutuante `+XX XP` sobre o botão/card acionado, reação do mascote e SFX `xp`/`missao` (se opt-in ativo).
+* **Widget obrigatório de Prévia do Próximo Tier:** Exibe miniatura da próxima evolução do mascote, XP restante e qual camada visual será ativada.
+* **Cerimônia de Subida de Tier:** Modal/overlay curto e acessível comparando *Antes → Depois*, listando a nova camada visual e disparando confete na paleta do novo tier + SFX `level_up` (dispensável por botão, clique fora ou `Esc`).
+
+#### 3.2.6 Contrato de Design Tokens Agnóstico & Guardrails de Acessibilidade
+* **Estado mínimo sugerido:** `{ xp, tierIndex, subLevel, prestigeStars, streakDays, activeLayers[], cosmeticSlots: { title, aura, crest, celebration } }`.
+* **Tokens mapeáveis (CSS Variables / Tailwind / Flutter `ThemeExtension` / Unity-Godot):** `--accent`, `--tier-primary`, `--tier-secondary`, `--tier-tertiary`, `--tier-spark`, `--tier-glow`, `--tier-glow-strong`.
+* **Guardrails inegociáveis:**
+  * **Monotonicidade:** XP nunca diminui e tiers nunca são perdidos.
+  * **Contraste WCAG AA:** Efeitos são estritamente decorativos; texto e controles mantêm contraste >= 4.5:1 em Light Mode (padrão) e Dark Mode.
+  * **`prefers-reduced-motion: reduce`:** Substitui animações contínuas, *shimmer* em movimento, rotação de moldura e confete por **equivalentes estáticos de alto padrão** (gradientes metálicos fixos, bordas duplas e brilhos estáticos preservados).
+  * **Identidade preservada:** Cantos arredondados (`16px–24px` e `9999px`) e rodapé oficial da Camis GameDev intactos em todos os tiers.
+
+### ⚔️ 3.3 Loops Ativos de Jogo para Problemas do Cotidiano (Everyday RPG — Zero Moedas)
+Além da elevação estética por XP (Seção 3.2), sistemas que resolvem problemas reais do cotidiano devem transformar a rotina em **gameplay ativo sem depender de moedas virtuais**:
+
+#### 3.3.1 Boss Fight Criável & Multiplicador de Combo
+* **Transformar metas grandes em Chefes:** O usuário converte qualquer problema real (ex.: *"Zerar caixa de entrada"*, *"Organizar finanças"*, *"Entregar módulo"*) em um **Boss** com nome, barra de HP estilo jogo de luta e subtarefas/etapas clicáveis.
+* **Feedback visceral de impacto:** Cada etapa concluída (e ações do dia) causa dano ao Boss com barra de **dano residual (*ghost HP bar*)**, tremor leve (*hit shake* desativado em `reduced-motion`) e números flutuantes `-XX HP`.
+* **Multiplicador de Combo:** Ações em sequência escalam o Combo (`1.0x` → `1.15x` → `1.3x` → `1.5x MAX`), amplificando XP e dano ao Boss sem punir pausas com perda de XP.
+* **Vitória no Boss:** Zerar o HP dispara bônus de XP, celebração e abertura automática do **Minijogo das 3 Cartas Douradas**.
+
+#### 3.3.2 Meta Diária (75%/100%), Crítico, Reroll e Minijogo das 3 Cartas Misteriosas
+* **Limiar Duplo do Dia (75% / 100%):**
+  * **`75%` (Ouro — Dia Garantido):** Salva/consolida o Streak do dia com celebração e SFX `dia_75`, evitando frustração por dias imperfeitos.
+  * **`100%` (Esmeralda — Dia Perfeito):** Concede `+1 Carga de Fogueira`, SFX `dia_100` e abre o **Minijogo das 3 Cartas Douradas**.
+* **Acerto Crítico (`CRÍTICO 2x!`, ~15%):** Chance surpresa em qualquer ação de dobrar o XP ganho e o dano ao Boss, com pílula dourada e SFX `moeda`.
+* **Missões Rápidas com Dado de Reroll (`🎲`):** 3 micro-desafios rotativos; o botão `🎲 Reroll` consome uma carga de dado para sortear outra missão caso a atual não faça sentido no dia.
+* **Minijogo das 3 Cartas Douradas (sem moedas):** O usuário escolhe 1 de 3 cartas viradas (revelando depois as outras 2 com opacidade reduzida para gerar curiosidade). Recompensas puras de gameplay: `⚡ Overdrive 2x XP` (próximas ações), `💥 Mega Golpe no Boss`, `🔥 Kit Fogueira + Dados` e `💎 Jackpot de XP`.
+
+#### 3.3.3 Mascote Vivo Contextual & Modo Fogueira Anti-Burnout
+* **Balão de fala contextual:** O mascote do usuário reage com falas curtas e empáticas a **Críticos**, **Combo alto**, **Boss com HP <= 30%**, **proximidade de Tier-Up**, **Overdrive ativo** e **clique direto no avatar** (*petting*).
+* **Modo Fogueira (`🔥 Descansar`):** Em dias de baixa energia, o usuário consome `1 Carga de Descanso` (ganha ao fechar metas ou nas Cartas) para **congelar/avançar o Streak sem culpa**, ganhar `+XP` leve de recuperação, ativar clima visual âmbar acolhedor e receber mensagem de apoio do mascote.
+
+#### 3.3.4 Satisfação Visceral (`.io` + *Vampire Survivors*: Ímã de Gemas & Modo Horda)
+* **Aspiração Magnética de Gemas na Tela Viva:** Concluir ações reais explode gemas físicas proporcionais ao peso da tarefa (mais ocasionais `🧲 Orbes Ímã` que puxam tudo da tela). Passar o mouse perto aspira as gemas com física de ímã e escala sonora ascendente (`dó-ré-mi...`), com *auto-collect* de segurança após `~4s` para nunca perder XP, gerando crescimento `.io` temporário e escudos/lâminas orbitais girando ao redor do companheiro de cursor.
+* **Modo Horda Curto (30–40s) com Sinergia Pró-Produtividade:** Arena jogável estilo *Vampire Survivors* + `.io` livre a qualquer hora (engolir bolhas menores para crescer + escolha relâmpago de armas automáticas como Lâminas Orbitais, Raio em Cadeia, Aura de Pulso e Super Ímã), porém **converte gemas em XP + Dano ao Boss apenas na 1ª partida do ciclo diário** (evitando *farming* infinito que distraia da vida real). Nas demais partidas, funciona como disputa de **Recorde** onde **tarefas reais concluídas no dia aumentam o tamanho inicial e o poder de arma na Arena**. Falha segura absoluta: encostar em inimigos maiores nunca reduz o XP real do usuário.
+
 ### 🎯 Matriz de Aplicação por Segmento
 * **Educação / Ensino Digital:** Trilhas em mapa de fases, quizzes interativos, streaks diários, vidas/corações, badges de maestria pedagógica.
 * **Produtividade & Hábitos:** RPG de tarefas (HP/XP/Ouro ao cumprir to-dos), avatares evolutivos, penalidades amigáveis (árvore que morre no Forest se perder foco).
@@ -182,11 +274,11 @@ Esta skill **NÃO é amarrada a nenhum framework específico**. Ela funciona com
 ## 📋 6. Checklist de Validação Final para Qualquer Entrega
 
 Ao gerar qualquer solução com a skill, verifique:
-1. [ ] As perguntas iniciais de **Identidade Visual (Tema e Modo)** e **Gamificação (Objetivo, Segmento e Arquétipos)** foram realizadas ou acordadas com o usuário?
+1. [ ] As perguntas iniciais de **Identidade Visual (Tema e Modo)** e **Gamificação (Objetivo, Segmento e Fontes de XP/Conquistas)** foram realizadas ou acordadas com o usuário?
 2. [ ] O **Tema Claro** é o padrão visual, com o **Tema Escuro** tratado como suporte/toggle opcional?
 3. [ ] Todos os botões, cards e contêineres possuem **cantos arredondados generosos**?
 4. [ ] O rodapé contém obrigatoriamente a assinatura `Desenvolvido por` / `Developed by` Camis GameDev (conforme o idioma) com link para `http://cmbelem.vercel.app/`?
-5. [ ] O sistema inclui ao menos 2 a 3 **mecânicas de gamificação coerentes com os arquétipos escolhidos** (ex.: XP, Streaks, Badges, Mapas)?
+5. [ ] O sistema inclui XP, conquistas, a **progressão visual por tiers (seção 3.2)** e os **loops ativos de gameplay escolhidos (seção 3.3)** (ex.: Boss Fight + Combo, Meta 75%/100%, Cartas/Reroll, Mascote Vivo + Fogueira)?
 6. [ ] O código e a solução respeitam a tecnologia solicitada pelo usuário, sem forçar ferramentas não requisitadas?
 7. [ ] O idioma (PT, EN ou PT+EN) foi definido, sem strings hardcoded, com paridade de chaves, alternador (se bilíngue) e rodapé traduzido?
 8. [ ] Se efeitos sonoros foram escolhidos: kit definido, toggle on/off persistido, desligado por padrão, tocando só após interação e com rótulos i18n?

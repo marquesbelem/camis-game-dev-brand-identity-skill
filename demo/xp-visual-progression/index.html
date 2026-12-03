@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-brand="unity">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camis GameDev · XP Visual Progression</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-tier="0" data-goal="normal">
+  <!-- Palco de Jogo Evolutivo (Cenário 2.5D + Sprites + Luz Volumétrica) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <div class="game-grid-horizon"></div>
+    <canvas id="bgCanvas" class="bg-canvas"></canvas>
+    <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- Cabeçalho global com controles da identidade Camis GameDev -->
+  <header class="topbar">
+    <div class="brand-cluster">
+      <img id="brandLogo" class="brand-logo" alt="Camis GameDev" src="">
+      <div class="brand-meta">
+        <span class="brand-kicker" data-i18n="brandKicker"></span>
+        <h1 class="brand-title" data-i18n="appTitle"></h1>
+      </div>
+    </div>
+
+    <nav class="controls" aria-label="Controles de interface">
+      <div class="segmented" role="group" aria-label="Tema da marca">
+        <button type="button" class="seg-btn" data-brand-opt="unity" data-i18n="brandUnity"></button>
+        <button type="button" class="seg-btn" data-brand-opt="roblox" data-i18n="brandRoblox"></button>
+        <button type="button" class="seg-btn" data-brand-opt="scratch" data-i18n="brandScratch"></button>
+      </div>
+
+      <button type="button" id="themeToggle" class="pill-btn" aria-pressed="false"></button>
+      <button type="button" id="langToggle" class="pill-btn" aria-label="Idioma / Language">PT | EN</button>
+      <button type="button" id="cursorFxToggle" class="pill-btn" aria-pressed="true"></button>
+
+      <div class="sfx-group">
+        <button type="button" id="sfxToggle" class="pill-btn" aria-pressed="false">🔇</button>
+        <select id="sfxKit" class="pill-select" aria-label="SFX Kit">
+          <option value="retro" data-i18n="kitRetro"></option>
+          <option value="suave" data-i18n="kitSuave"></option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Card Herói: Troféu Vivo -->
+    <section class="card hero-card" id="heroCard" aria-live="polite">
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="hero-constellation" aria-hidden="true"></div>
+      <img id="cardCrest" class="card-crest" alt="" aria-hidden="true">
+
+      <div class="hero-layout">
+        <!-- Anel do Avatar Evolutivo (clicável para interagir com o mascote) -->
+        <div class="avatar-stage" id="avatarStage">
+          <div class="avatar-aura" aria-hidden="true"></div>
+          <div class="avatar-frame" id="avatarFrame" role="button" tabindex="0" aria-label="Interagir com mascote">
+            <div class="avatar-mascot" id="avatarMascot"></div>
+          </div>
+          <img id="avatarSymbol" class="avatar-symbol" alt="" aria-hidden="true">
+          <span class="level-chip" id="levelChip"></span>
+        </div>
+
+        <!-- Dados de Tier, Balão do Mascote, Barra de XP e Meta Diária -->
+        <div class="hero-info">
+          <div class="mascot-bubble" id="mascotBubble" role="status"></div>
+
+          <div class="hero-badges">
+            <span class="tier-pill" id="tierBadge"></span>
+            <span class="honor-pill" id="honorPill" hidden></span>
+            <span class="prestige-pill" id="prestigePill" hidden></span>
+            <span class="streak-pill" id="streakPill"></span>
+            <span class="combo-pill" id="comboPill" hidden></span>
+            <span class="overdrive-pill" id="overdrivePill" hidden></span>
+            <span class="campfire-pill" id="campfirePill" hidden></span>
+          </div>
+
+          <h2 class="tier-heading" id="tierHeading"></h2>
+          <p class="tier-subtitle" id="tierSubtitle"></p>
+
+          <!-- Barra de XP com subníveis -->
+          <div class="xp-block">
+            <div class="xp-header">
+              <span class="xp-current" id="xpCurrent"></span>
+              <span class="xp-goal" id="xpGoal"></span>
+            </div>
+            <div class="xp-bar" role="progressbar" id="xpBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="xp-fill" id="xpFill">
+                <span class="xp-spark" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="sublevel-row">
+              <span class="sublevel-label" id="sublevelLabel"></span>
+              <div class="sublevel-dots" id="sublevelDots" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Barra de Meta Diária (75% Garantido / 100% 3 Cartas) + Modo Fogueira -->
+          <div class="daily-block" id="dailyBlock">
+            <div class="daily-head">
+              <span class="daily-label" id="dailyLabel"></span>
+              <span class="daily-status" id="dailyStatus"></span>
+            </div>
+            <div class="daily-track">
+              <div class="daily-fill" id="dailyFill"></div>
+              <span class="daily-mark mark-75" title="75%">75%</span>
+              <span class="daily-mark mark-100" title="100%">100%</span>
+            </div>
+            <div class="daily-actions">
+              <button type="button" id="campfireBtn" class="campfire-btn"></button>
+              <button type="button" id="newDayBtn" class="sandbox-pill" hidden></button>
+            </div>
+          </div>
+
+          <!-- Painel de Camadas Visuais Cumulativas -->
+          <div class="layers-strip" id="layersStrip"></div>
+        </div>
+
+        <!-- Card de Prévia do Próximo Tier -->
+        <aside class="next-preview" id="nextPreview">
+          <div class="next-thumb" id="nextThumb" aria-hidden="true"></div>
+          <div class="next-copy">
+            <span class="next-kicker" id="nextKicker"></span>
+            <strong class="next-title" id="nextTitle"></strong>
+            <span class="next-desc" id="nextDesc"></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Banner do Modo Horda (.io x Vampire Survivors) -->
+    <section class="card horde-launcher-card" id="hordeLauncher">
+      <div class="horde-launcher-main">
+        <div>
+          <span class="horde-kicker" data-i18n="hordeKicker"></span>
+          <h2 class="horde-launcher-title" data-i18n="hordeLauncherTitle"></h2>
+          <p class="muted" data-i18n="hordeLauncherSub"></p>
+          <div class="horde-buffs-row">
+            <span class="horde-buff-chip" id="hordeBuffSize"></span>
+            <span class="horde-buff-chip" id="hordeBuffPower"></span>
+            <span class="horde-buff-chip" id="hordeBestScore"></span>
+            <span class="horde-buff-chip daily" id="hordeDailyBadge"></span>
+          </div>
+        </div>
+        <button type="button" id="startHordeBtn" class="btn-horde" data-i18n="hordeStartBtn"></button>
+      </div>
+    </section>
+
+    <!-- Boss Fight do Cotidiano -->
+    <section class="card boss-section" id="bossSection">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="bossSectionTitle"></h2>
+          <p class="muted" data-i18n="bossSectionSub"></p>
+        </div>
+        <div class="boss-presets" id="bossPresets"></div>
+      </div>
+
+      <div class="boss-arena" id="bossArena">
+        <div class="boss-sprite" id="bossSprite" aria-hidden="true"></div>
+        <div class="boss-main">
+          <div class="boss-title-row">
+            <h3 class="boss-name" id="bossName"></h3>
+            <span class="boss-combo-tag" id="bossComboTag"></span>
+          </div>
+          <div class="boss-hp-bar" role="progressbar" id="bossHpBar" aria-valuemin="0" aria-valuemax="100"
+            aria-valuenow="100">
+            <div class="boss-hp-ghost" id="bossHpGhost"></div>
+            <div class="boss-hp-fill" id="bossHpFill"></div>
+          </div>
+          <div class="boss-hp-meta">
+            <span id="bossHpText"></span>
+            <span class="muted" id="bossRewardHint"></span>
+          </div>
+          <div class="boss-steps" id="bossSteps"></div>
+          <button type="button" id="nextBossBtn" class="btn-primary" hidden></button>
+        </div>
+      </div>
+
+      <details class="boss-creator" id="bossCreator">
+        <summary data-i18n="bossCreateToggle"></summary>
+        <form id="bossForm" class="boss-form">
+          <input type="text" id="customBossName" class="pill-input" maxlength="48" required>
+          <input type="text" id="customStep1" class="pill-input" maxlength="48" required>
+          <input type="text" id="customStep2" class="pill-input" maxlength="48" required>
+          <input type="text" id="customStep3" class="pill-input" maxlength="48" required>
+          <button type="submit" class="btn-primary" data-i18n="bossCreateSubmit"></button>
+        </form>
+      </details>
+    </section>
+
+    <!-- Simulador de Ações Ponderadas + Missões com Reroll + Sandbox -->
+    <section class="card sim-card">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="simTitle"></h2>
+          <p class="muted" data-i18n="simSub"></p>
+        </div>
+        <span class="slot-indicator" id="slotSummary"></span>
+      </div>
+
+      <div class="action-grid">
+        <button type="button" class="action-btn" data-xp="20" data-sfx="xp">
+          <span class="act-xp">+20 XP</span>
+          <strong data-i18n="actHabit"></strong>
+          <small data-i18n="actHabitDesc"></small>
+        </button>
+        <button type="button" class="action-btn" data-xp="60" data-sfx="xp">
+          <span class="act-xp">+60 XP</span>
+          <strong data-i18n="actFocus"></strong>
+          <small data-i18n="actFocusDesc"></small>
+        </button>
+        <button type="button" class="action-btn" data-xp="140" data-sfx="missao">
+          <span class="act-xp">+140 XP</span>
+          <strong data-i18n="actQuest"></strong>
+          <small data-i18n="actQuestDesc"></small>
+        </button>
+        <button type="button" class="action-btn boss" data-xp="300" data-sfx="missao">
+          <span class="act-xp">+300 XP</span>
+          <strong data-i18n="actBoss"></strong>
+          <small data-i18n="actBossDesc"></small>
+        </button>
+        <button type="button" class="action-btn streak" id="streakBtn">
+          <span class="act-xp" data-i18n="actStreakTag"></span>
+          <strong data-i18n="actStreak"></strong>
+          <small data-i18n="actStreakDesc"></small>
+        </button>
+      </div>
+
+      <div class="quests-wrap" id="questsWrap">
+        <div class="quests-head">
+          <strong data-i18n="questsTitle"></strong>
+          <span class="slot-indicator" id="rerollsBadge"></span>
+        </div>
+        <div class="quests-grid" id="questsGrid"></div>
+      </div>
+
+      <div class="sandbox-bar">
+        <div class="sandbox-head">
+          <span class="sandbox-label" data-i18n="sandboxTitle"></span>
+          <span class="muted" data-i18n="sandboxNote"></span>
+        </div>
+        <div class="sandbox-pills" id="sandboxPills"></div>
+      </div>
+    </section>
+
+    <!-- Trilha dos 6 Tiers -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="tiersTitle"></h2>
+          <p class="muted" data-i18n="tiersSub"></p>
+        </div>
+      </div>
+      <div class="tiers-grid" id="tiersGrid"></div>
+    </section>
+
+    <!-- Grade de 8 Conquistas (4 Slots Cosméticos Automáticos) -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="achsTitle"></h2>
+          <p class="muted" data-i18n="achsSub"></p>
+        </div>
+        <span class="ach-counter" id="achCounter"></span>
+      </div>
+      <div class="achs-grid" id="achsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <!-- Camadas de feedback, gemas magnéticas e cerimônia -->
+  <div id="floatingLayer" class="floating-layer" aria-hidden="true"></div>
+  <div id="toastStack" class="toast-stack" role="status" aria-live="polite"></div>
+  <canvas id="gemCanvas" class="gem-canvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Modal de Cerimônia de Tier-Up -->
+  <div id="tierModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <span class="modal-kicker" data-i18n="modalKicker"></span>
+      <h2 id="modalTitle" class="modal-title"></h2>
+      <div class="modal-compare">
+        <div class="compare-box">
+          <div class="compare-avatar" id="modalBeforeAvatar"></div>
+          <span id="modalBeforeName" class="muted"></span>
+        </div>
+        <span class="compare-arrow" aria-hidden="true">→</span>
+        <div class="compare-box after">
+          <div class="compare-avatar" id="modalAfterAvatar"></div>
+          <strong id="modalAfterName"></strong>
+        </div>
+      </div>
+      <p id="modalLayerCopy" class="modal-layer"></p>
+      <button type="button" id="modalClose" class="btn-primary" data-i18n="modalClose"></button>
+    </div>
+  </div>
+
+  <!-- Modal do Minijogo das 3 Cartas Douradas -->
+  <div id="cardsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cardsModalTitle" hidden>
+    <div class="modal-card cards-modal-card">
+      <span class="modal-kicker" data-i18n="cardsKicker"></span>
+      <h2 id="cardsModalTitle" class="modal-title" data-i18n="cardsTitle"></h2>
+      <p class="muted" id="cardsSubtitle" data-i18n="cardsSub"></p>
+      <div class="mystery-cards-grid" id="mysteryCardsGrid"></div>
+      <button type="button" id="cardsModalClose" class="btn-primary" data-i18n="cardsClose" hidden></button>
+    </div>
+  </div>
+
+  <!-- Modal da Arena Modo Horda (.io x Vampire Survivors - 35s) -->
+  <div id="hordeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hordeModalTitle" hidden>
+    <div class="modal-card horde-modal-card">
+      <div class="horde-hud">
+        <div class="horde-hud-left">
+          <h2 id="hordeModalTitle" class="horde-hud-title" data-i18n="hordeModalTitle"></h2>
+          <span class="horde-hud-stat" id="hordeScore"></span>
+          <span class="horde-hud-stat" id="hordeMass"></span>
+        </div>
+        <div class="horde-timer" id="hordeTimer">35.0s</div>
+        <div class="horde-hud-right">
+          <div class="horde-weapons-hud" id="hordeWeaponsHud"></div>
+          <button type="button" id="hordeQuitBtn" class="sandbox-pill" data-i18n="hordeQuit"></button>
+        </div>
+      </div>
+
+      <div class="horde-xp-track">
+        <div class="horde-xp-fill" id="hordeXpFill"></div>
+      </div>
+
+      <div class="horde-stage">
+        <canvas id="hordeCanvas" width="780" height="440"></canvas>
+
+        <!-- Escolha Relâmpago de Arma (Vampire Survivors) -->
+        <div id="hordeUpgradeOverlay" class="horde-overlay" hidden>
+          <span class="modal-kicker" data-i18n="hordeUpKicker"></span>
+          <h3 data-i18n="hordeUpTitle"></h3>
+          <div class="horde-upgrade-grid" id="hordeUpgradeGrid"></div>
+        </div>
+
+        <!-- Resultado de Fim de Partida -->
+        <div id="hordeResultOverlay" class="horde-overlay" hidden>
+          <span class="modal-kicker" id="hordeResultKicker"></span>
+          <h3 id="hordeResultTitle"></h3>
+          <p class="muted" id="hordeResultSummary"></p>
+          <div class="horde-result-stats" id="hordeResultStats"></div>
+          <div class="horde-result-actions">
+            <button type="button" id="hordeReplayBtn" class="btn-primary" data-i18n="hordeReplay"></button>
+            <button type="button" id="hordeDoneBtn" class="sandbox-pill" data-i18n="hordeDone"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mundo dos Mini-Avatares no Cursor (Party RPG + Spawner) -->
+  <div id="cursorWorld" class="cursor-world" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
