@@ -5,6 +5,7 @@
   const STORAGE_KEY = 'camis_xp_demo_v4';
   const PRESTIGE_STEP = 500;
   const SUBLEVELS_PER_TIER = 4;
+  const PIX_KEY = 'camisgamedev@gmail.com';
 
   // ========================================================================
   // CONFIGURAÇÃO DOS MINI-AVATARES NO MOUSE (tamanhos ficam no topo do styles.css)
@@ -227,6 +228,13 @@
       modalLayer: 'Nova camada ativada automaticamente: {layer}',
       modalClose: 'Continuar jornada',
       footerText: 'Desenvolvido por',
+      pixKicker: '💚 Apoio Opcional · Pix',
+      pixTitle: 'Curtiu o projeto? Apoie com Pix',
+      pixDesc: 'Contribuição 100% voluntária (sem XP ou vantagens) para impulsionar novos projetos abertos da Camis GameDev.',
+      pixCopyBtn: '📋 Copiar chave Pix',
+      pixCopiedBtn: '✓ Chave Pix copiada!',
+      toastPixCopied: '💚 Chave Pix copiada: camisgamedev@gmail.com',
+      m_pixThanks: 'Muito obrigado pelo carinho! Seu apoio fortalece novos projetos da Camis GameDev! 💚',
       cursorOn: '👾 Mini-Avatares: ON',
       cursorOff: '👾 Mini-Avatares: OFF',
       m_welcome: 'Pronto para transformar o dia em jogo? Clique em mim ou ataque o Boss!',
@@ -438,6 +446,13 @@
       modalLayer: 'New layer auto-equipped: {layer}',
       modalClose: 'Continue journey',
       footerText: 'Developed by',
+      pixKicker: '💚 Optional Tip · Pix (Brazil)',
+      pixTitle: 'Enjoying this project? Support via Pix (Brazil)',
+      pixDesc: '100% optional tip (zero XP or gameplay perks) to fuel new open projects by Camis GameDev.',
+      pixCopyBtn: '📋 Copy Pix key',
+      pixCopiedBtn: '✓ Pix key copied!',
+      toastPixCopied: '💚 Pix key copied: camisgamedev@gmail.com',
+      m_pixThanks: 'Thank you so much! Your support fuels new projects by Camis GameDev! 💚',
       cursorOn: '👾 Mini-Avatars: ON',
       cursorOff: '👾 Mini-Avatars: OFF',
       m_welcome: 'Ready to turn today into a game? Pet me or strike the Boss!',
@@ -550,6 +565,31 @@
 
   let state = loadState();
   let pendingCardsAfterTierModal = false;
+  let pixJustCopied = false;
+  let pixCopyTimer = null;
+
+  async function copyPixKey() {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(PIX_KEY);
+        return true;
+      } catch { /* fallback abaixo */ }
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = PIX_KEY;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
 
   const saveState = () => {
     try {
@@ -1147,6 +1187,12 @@
         </article>`;
     }).join('');
 
+    const copyPixBtn = $('#copyPixBtn');
+    if (copyPixBtn) {
+      copyPixBtn.textContent = pixJustCopied ? t('pixCopiedBtn') : t('pixCopyBtn');
+      copyPixBtn.classList.toggle('is-copied', pixJustCopied);
+    }
+
     $('#siteFooter').innerHTML = `${t('footerText')} <a href="http://cmbelem.vercel.app/" target="_blank" rel="noopener noreferrer">Camis GameDev</a>`;
   }
 
@@ -1494,6 +1540,29 @@
     if (e.key === 'Escape') {
       if (!$('#tierModal').hidden) closeTierModal();
       else if (!$('#cardsModal').hidden && !$('#cardsModalClose').hidden) closeCardsModal();
+    }
+  });
+
+  $('#copyPixBtn')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    await copyPixKey();
+    pixJustCopied = true;
+    clearTimeout(pixCopyTimer);
+    pixCopyTimer = setTimeout(() => {
+      pixJustCopied = false;
+      render();
+    }, 2400);
+
+    setMascotSpeech('m_pixThanks');
+    saveState();
+    render();
+    playSfx('moeda');
+    pushToast(t('toastPixCopied'));
+    spawnFloatingText('💚 Pix!', btn, true);
+    if (!reducedMotion()) {
+      const stage = $('#avatarStage');
+      stage.classList.add('react-xp');
+      setTimeout(() => stage.classList.remove('react-xp'), 260);
     }
   });
 

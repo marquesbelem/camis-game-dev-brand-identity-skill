@@ -24,6 +24,7 @@ flowchart LR
     B --> B2["Suporte a Tema Escuro (Dark Mode)"]
     B --> B3["Elementos Arredondados (Cards e Botões)"]
     B --> B4["Rodapé Obrigatório: cmbelem.vercel.app"]
+    B --> B5["Apoio via Pix Opcional (camisgamedev@gmail.com)"]
 
     C --> C1["Diagnóstico de Objetivo e Segmento"]
     C --> C2["Progressão Visual por XP e Conquistas"]
@@ -54,6 +55,12 @@ Todas as aplicações, landing pages e telas desenvolvidas incluem obrigatoriame
 ```text
 Desenvolvido por Camis GameDev (http://cmbelem.vercel.app/)
 ```
+
+### 💚 Seção de Apoiar com Pix (Opcional no Onboarding)
+Durante o onboarding, a skill pergunta se o projeto deve incluir uma seção de apoio voluntário via Pix (`camisgamedev@gmail.com`) — recomendada (`Sim`) para projetos autorais/gratuitos e dispensável (`Não`) para apps infantis ou corporativos:
+* **Card compacto próximo ao rodapé:** exibe a chave `camisgamedev@gmail.com` visível com botão de cópia em 1 clique (universal em Web, Mobile e Engines sem dependências externas).
+* **Ética & Toque de Marca:** zero XP ou vantagens (*zero pay-to-win*), com fala empática de agradecimento do mascote, feedback visual arredondado e SFX sutil (se o áudio já estiver ativo).
+* **Paridade PT / EN:** totalmente traduzido via dicionário i18n, contextualizando em inglês (*"Support via Pix (Brazil)"*).
 
 ### 🌍 Suporte a PT e EN
 O conteúdo dos projetos gerados pode ser **PT-BR, EN ou bilíngue (PT + EN com alternador)**. A skill pergunta o idioma no onboarding (que continua em PT), exige i18n com chaves de tradução (sem strings hardcoded), usa PT-BR como padrão/fallback e traduz o rodapé:
