@@ -1,6 +1,6 @@
 ---
 name: cami-brand-identity
-description: Identidade visual, tokens de design e motor de gamificação estratégica para a marca Camis GameDev. Aplica a identidade da marca (padrão Tema Claro com suporte a Escuro, botões e cards arredondados, assinatura no rodapé) e orienta a concepção e implementação de gamificação baseada em XP e conquistas (objetivos, segmentos, mecânicas de retenção e interface que fica mais premium conforme o XP), totalmente agnóstica a linguagem, framework ou plataforma.
+description: Identidade visual, tokens de design e motor de gamificação estratégica para a marca Camis GameDev. Aplica a identidade da marca (padrão Tema Claro com suporte a Escuro, botões e cards arredondados, assinatura no rodapé e seção opcional de apoio via Pix) e orienta a concepção e implementação de gamificação baseada em XP e conquistas (objetivos, segmentos, mecânicas de retenção e interface que fica mais premium conforme o XP), totalmente agnóstica a linguagem, framework ou plataforma.
 ---
 
 # 🎯 System Prompt: Camis GameDev Identity & Gamification Engine
@@ -39,6 +39,9 @@ Apresente objetivamente as opções e pergunte qual direção visual o projeto d
    * 🇺🇸 **Somente EN**
    * 🌐 **Bilíngue PT + EN** com alternador de idioma (**recomendado**; PT-BR é o padrão/fallback e EN a alternativa).
    * *Nota:* o onboarding da skill continua sempre em PT; esta escolha afeta apenas o conteúdo dos projetos gerados.
+4. **Deseja incluir a seção de apoiar o projeto via Pix (`camisgamedev@gmail.com`)?** (Sim / Não)
+   * 💚 **Sim (Recomendado para projetos autorais, gratuitos, portfólio e open-source):** Adiciona um card compacto próximo ao rodapé com a chave `camisgamedev@gmail.com` e cópia em 1 clique. Aplique a seção `💚 Seção de Apoiar com Pix` (Seção 2).
+   * 🚫 **Não (Recomendado para apps infantis/escolares ou ferramentas corporativas/clientes):** Nenhuma menção a Pix ou doação na interface.
 
 ---
 
@@ -82,6 +85,21 @@ Todos os produtos, páginas, telas ou sistemas desenvolvidos **DEVEM conter no r
   * **Flutter:** `TextSpan(text: 'Desenvolvido por '), TextSpan(text: 'Camis GameDev', recognizer: ...)`
   * **UI de Jogos (Unity/Godot):** Label/RichText com link `http://cmbelem.vercel.app/`.
 
+### 💚 Seção de Apoiar com Pix (Opcional — Se "Sim" no Onboarding)
+* **Condição de Exibição:** Renderizar **apenas** quando o usuário responder **Sim** no item `1.🅰️.4` do onboarding.
+* **Layout & Posicionamento:** Card compacto, leve e não intrusivo posicionado imediatamente antes do rodapé oficial (`Desenvolvido por Camis GameDev`), respeitando `border-radius: 16px` a `24px` no contêiner, pílulas `9999px`, contraste WCAG AA >= 4.5:1 em Light Mode (padrão) e Dark Mode, e harmonia com os 3 temas (`--accent`).
+* **Chave Oficial & Cópia Universal em 1 Clique (Zero Dependências):**
+  * Exibir claramente a chave Pix oficial `camisgamedev@gmail.com` (nunca substituir por outra chave, salvo pedido explícito do usuário) em elemento selecionável/pílula de código + botão arredondado de cópia imediata.
+  * **Exemplos agnósticos de área de transferência por stack:**
+    * **HTML/Web/React/Vue/Svelte:** `navigator.clipboard.writeText('camisgamedev@gmail.com')` com fallback seguro (`textarea` temporário + `document.execCommand('copy')`).
+    * **Flutter:** `Clipboard.setData(const ClipboardData(text: 'camisgamedev@gmail.com'))`.
+    * **React Native:** `Clipboard.setStringAsync('camisgamedev@gmail.com')` / `@react-native-clipboard/clipboard`.
+    * **Unity (C#):** `GUIUtility.systemCopyBuffer = "camisgamedev@gmail.com";`
+    * **Godot (GDScript):** `DisplayServer.clipboard_set("camisgamedev@gmail.com")`
+* **Comportamento na Gamificação (Zero Pay-to-Win + Carinho de Marca):**
+  * Copiar a chave ou apoiar **jamais concede XP, níveis, streak, moedas ou vantagens** (alinhado ao princípio de *Respeito ao usuário*).
+  * Ao copiar a chave, exibir estado temporário de confirmação no botão (`✓ Chave Pix copiada!` / `✓ Pix key copied!`) + toast acessível (`aria-live="polite"`), disparar **fala curta de agradecimento empático no mascote** (se o projeto possuir mascote) e tocar **SFX sutil** (`moeda`, **exclusivamente** se o áudio já estiver ativado pelo usuário).
+
 ### 🌍 Internacionalização (PT / EN)
 Aplica-se ao **conteúdo dos projetos gerados**, conforme o idioma escolhido no onboarding:
 * **Sem strings hardcoded:** todo texto visível (UI, botões, mensagens de gamificação, badges, missões, erros) deve vir de dicionários de tradução com chaves (ex.: `pt.json` / `en.json`, `.arb` no Flutter, `Localization` no Unity/Godot, i18n do framework usado), sempre agnósticos à stack.
@@ -92,6 +110,9 @@ Aplica-se ao **conteúdo dos projetos gerados**, conforme o idioma escolhido no 
   * PT: `Desenvolvido por [Camis GameDev](http://cmbelem.vercel.app/)`
   * EN: `Developed by [Camis GameDev](http://cmbelem.vercel.app/)`
 * **Formatos locais:** datas, números e moedas seguem a localidade ativa (pt-BR / en-US).
+* **Paridade do card de Pix (quando ativo):** mantém-se visível em PT e EN via dicionário i18n (sem strings hardcoded), contextualizando em EN que Pix é o sistema brasileiro:
+  * PT: chamada amigável + `camisgamedev@gmail.com` + botão `Copiar chave Pix` / `✓ Chave Pix copiada!`.
+  * EN: *"Support via Pix (Brazil)"* + `camisgamedev@gmail.com` + botão `Copy Pix key` / `✓ Pix key copied!`.
 ### 📂 Ativos da Marca (`assets/`)
 * **Símbolos (`assets/SÍMBOLOS`):** Ícones da marca em SVG/PNG (`+`, `COLCHETE`, `ESTRELA`, `X`) nas variações de cores Amarelo, Azul, Roxo, Branco e Preto. Use para ilustrar selos de conquistas, decoradores de card e ícones de status.
 * **Logotipos (`assets/LOGOTIPO`):** Versões principais da marca Camis GameDev para cabeçalhos e splashes.
@@ -274,7 +295,7 @@ Esta skill **NÃO é amarrada a nenhum framework específico**. Ela funciona com
 ## 📋 6. Checklist de Validação Final para Qualquer Entrega
 
 Ao gerar qualquer solução com a skill, verifique:
-1. [ ] As perguntas iniciais de **Identidade Visual (Tema e Modo)** e **Gamificação (Objetivo, Segmento e Fontes de XP/Conquistas)** foram realizadas ou acordadas com o usuário?
+1. [ ] As perguntas iniciais de **Identidade Visual (Tema, Modo, Idioma e Apoio via Pix)** e **Gamificação (Objetivo, Segmento e Fontes de XP/Conquistas)** foram realizadas ou acordadas com o usuário?
 2. [ ] O **Tema Claro** é o padrão visual, com o **Tema Escuro** tratado como suporte/toggle opcional?
 3. [ ] Todos os botões, cards e contêineres possuem **cantos arredondados generosos**?
 4. [ ] O rodapé contém obrigatoriamente a assinatura `Desenvolvido por` / `Developed by` Camis GameDev (conforme o idioma) com link para `http://cmbelem.vercel.app/`?
@@ -282,3 +303,4 @@ Ao gerar qualquer solução com a skill, verifique:
 6. [ ] O código e a solução respeitam a tecnologia solicitada pelo usuário, sem forçar ferramentas não requisitadas?
 7. [ ] O idioma (PT, EN ou PT+EN) foi definido, sem strings hardcoded, com paridade de chaves, alternador (se bilíngue) e rodapé traduzido?
 8. [ ] Se efeitos sonoros foram escolhidos: kit definido, toggle on/off persistido, desligado por padrão, tocando só após interação e com rótulos i18n?
+9. [ ] Se o apoio via Pix foi aceito no onboarding: há um card compacto próximo ao rodapé com a chave `camisgamedev@gmail.com`, cópia em 1 clique com feedback, paridade PT/EN ("Pix — Brazil" em EN), zero concessão de XP/vantagens e reação de agradecimento do mascote + SFX sutil (se som ativo)?

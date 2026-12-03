@@ -1663,6 +1663,83 @@ body[data-goal="imminent"] .next-preview {
   box-shadow: 0 6px 20px var(--accent-soft);
 }
 
+/* Card Compacto de Apoiar com Pix (próximo ao rodapé) */
+.pix-support-card {
+  padding: 18px 24px;
+}
+
+.pix-support-layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.pix-support-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: min(260px, 100%);
+  flex: 1;
+}
+
+.pix-kicker {
+  align-self: flex-start;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font: 700 0.74rem/1.1 "Ubuntu", sans-serif;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  color: #047857;
+}
+
+[data-theme="dark"] .pix-kicker {
+  color: #34D399;
+}
+
+.pix-title {
+  margin: 2px 0 0;
+  font-family: "Bungee", "Raleway", sans-serif;
+  font-size: clamp(1.02rem, 2vw, 1.2rem);
+  line-height: 1.25;
+}
+
+.pix-desc {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.pix-support-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pix-key-pill {
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  font: 700 0.88rem/1.1 "Ubuntu", monospace;
+  user-select: all;
+}
+
+.pix-copy-btn {
+  white-space: nowrap;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pix-copy-btn.is-copied {
+  background: linear-gradient(135deg, #059669, #10B981);
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
 .site-footer {
   margin-top: auto;
   padding: 24px 0 32px;
