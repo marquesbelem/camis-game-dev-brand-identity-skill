@@ -85,6 +85,7 @@
 
           <div class="hero-badges">
             <span class="tier-pill" id="tierBadge"></span>
+            <span class="xp-lock-pill" id="xpLockPill" hidden></span>
             <span class="honor-pill" id="honorPill" hidden></span>
             <span class="prestige-pill" id="prestigePill" hidden></span>
             <span class="streak-pill" id="streakPill"></span>
@@ -274,6 +275,7 @@
           <p class="muted" data-i18n="tiersSub"></p>
         </div>
       </div>
+      <div class="xp-lock-banner" id="xpLockBanner" hidden></div>
       <div class="tiers-grid" id="tiersGrid"></div>
     </section>
 
@@ -284,7 +286,10 @@
           <h2 class="tier-foil-title" data-i18n="achsTitle"></h2>
           <p class="muted" data-i18n="achsSub"></p>
         </div>
-        <span class="ach-counter" id="achCounter"></span>
+        <div class="ach-counters">
+          <span class="ach-active-pill" id="achActiveCounter"></span>
+          <span class="ach-counter" id="achCounter"></span>
+        </div>
       </div>
       <div class="achs-grid" id="achsGrid"></div>
     </section>

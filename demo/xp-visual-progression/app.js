@@ -172,13 +172,27 @@
       sandboxOpenCards: '🃏 Abrir 3 Cartas',
       sandboxReset: 'Reiniciar Demo',
       tiersTitle: 'Trilha dos 6 Tiers & Camadas Cumulativas',
-      tiersSub: 'Cada tier soma profundidade luminosa mantendo contraste AA em Claro e Escuro.',
+      tiersSub: 'Clique em qualquer tier desbloqueado para usar o visual dele (pausa o XP até selecionar seu último tier desbloqueado).',
       tierCurrent: 'Tier Atual',
       tierUnlocked: 'Desbloqueado',
       tierLocked: 'Bloqueado · {xp} XP',
+      tierEquippedLocked: '🔒 Visual Ativo',
+      tierSelectToUnlockXp: '🔓 Retomar XP',
+      tierUseLook: '👁️ Usar visual',
+      xpPausedBadge: '🔒 XP Pausado',
+      xpLockedGoalTxt: '🔒 XP pausado ({cur}) · Selecione {max}',
+      xpLockedBannerTxt: '🔒 Evolução de XP bloqueada no visual {cur}. Clique no card {max} para voltar a evoluir.',
+      resumeMaxTierBtn: '🔓 Ativar {tier}',
+      toastTierPinned: '🎨 Visual {tier} ativado! XP bloqueado até selecionar {maxTier}.',
+      toastTierResumed: '🔓 Tier {tier} selecionado! Evolução de XP liberada.',
+      toastXpBlocked: '🔒 XP bloqueado! Na Trilha dos 6 Tiers, selecione {maxTier} para voltar a ganhar XP.',
+      toastTierLockedNeedXp: '🔒 Alcance {xp} XP para desbloquear o tier {tier}.',
+      m_tierPinned: 'Visual {tier} ativado! Seu XP fica pausado até você selecionar {maxTier}.',
+      m_tierResumed: 'De volta ao tier {tier}! Evolução de XP liberada!',
       achsTitle: 'Conquistas & Multiplicadores Cosméticos',
-      achsSub: 'Conquistas equipam automaticamente Título, Aura, Selo de Canto e Partículas Especiais.',
+      achsSub: 'Toque em qualquer conquista desbloqueada para ativar ou desativar seu efeito na interface.',
       achCounterTxt: '{n}/{total} desbloqueadas',
+      achActiveCountTxt: '{n} efeito(s) ativo(s)',
       slot_title: 'Slot: Título Honorífico',
       slot_aura: 'Slot: Aura Orbital',
       slot_crest: 'Slot: Selo de Canto',
@@ -202,8 +216,13 @@
       title_firstStep: 'Iniciante Dedicado',
       title_missionHunter: 'Mestre de Quests',
       statusActive: 'Ativo na UI',
+      statusToggleOff: '✓ Ativo · Toque p/ desativar',
+      statusToggleOn: '○ Desativado · Toque p/ ativar',
       toastTierUp: 'Subiu para o Tier {tier}!',
       toastAch: 'Conquista desbloqueada: {name}',
+      toastAchEnabled: '✨ Efeito ativado: {name}',
+      toastAchDisabled: '💤 Efeito desativado: {name}',
+      toastAchStillLocked: '🔒 Conquista bloqueada: {desc}',
       toastCrit: '💥 ACERTO CRÍTICO 2x!',
       toastDaily75: '🔥 75% do dia! Streak garantido sem culpa.',
       toastDaily100: '🏆 100% do dia! +1 Carga de Fogueira e 3 Cartas!',
@@ -397,13 +416,27 @@
       sandboxOpenCards: '🃏 Open 3 Cards',
       sandboxReset: 'Reset Demo',
       tiersTitle: '6-Tier Track & Cumulative Layers',
-      tiersSub: 'Each tier adds luminous depth while keeping AA contrast in Light & Dark.',
+      tiersSub: 'Click any unlocked tier to equip its look (pauses XP until you select your highest unlocked tier).',
       tierCurrent: 'Current Tier',
       tierUnlocked: 'Unlocked',
       tierLocked: 'Locked · {xp} XP',
+      tierEquippedLocked: '🔒 Active Look',
+      tierSelectToUnlockXp: '🔓 Resume XP',
+      tierUseLook: '👁️ Equip look',
+      xpPausedBadge: '🔒 XP Paused',
+      xpLockedGoalTxt: '🔒 XP paused ({cur}) · Select {max}',
+      xpLockedBannerTxt: '🔒 XP progression is locked on the {cur} look. Click the {max} card to resume leveling.',
+      resumeMaxTierBtn: '🔓 Select {tier}',
+      toastTierPinned: '🎨 {tier} look active! XP locked until you select {maxTier}.',
+      toastTierResumed: '🔓 {tier} tier selected! XP progression unlocked.',
+      toastXpBlocked: '🔒 XP locked! In the 6-Tier Track, select {maxTier} to earn XP again.',
+      toastTierLockedNeedXp: '🔒 Reach {xp} XP to unlock {tier} tier.',
+      m_tierPinned: '{tier} look active! Your XP stays paused until you select {maxTier}.',
+      m_tierResumed: 'Back to {tier} tier! XP progression unlocked!',
       achsTitle: 'Achievements & Cosmetic Multipliers',
-      achsSub: 'Achievements auto-equip Title, Aura, Card Crest and Special Particles.',
+      achsSub: 'Tap any unlocked achievement to toggle its cosmetic effect on or off in the UI.',
       achCounterTxt: '{n}/{total} unlocked',
+      achActiveCountTxt: '{n} active effect(s)',
       slot_title: 'Slot: Honor Title',
       slot_aura: 'Slot: Orbital Aura',
       slot_crest: 'Slot: Card Crest',
@@ -427,8 +460,13 @@
       title_firstStep: 'Dedicated Starter',
       title_missionHunter: 'Quest Master',
       statusActive: 'Active in UI',
+      statusToggleOff: '✓ Active · Tap to disable',
+      statusToggleOn: '○ Disabled · Tap to enable',
       toastTierUp: 'Reached {tier} Tier!',
       toastAch: 'Achievement unlocked: {name}',
+      toastAchEnabled: '✨ Effect enabled: {name}',
+      toastAchDisabled: '💤 Effect disabled: {name}',
+      toastAchStillLocked: '🔒 Locked achievement: {desc}',
       toastCrit: '💥 CRITICAL HIT 2x!',
       toastDaily75: '🔥 75% reached! Daily Streak secured.',
       toastDaily100: '🏆 100% reached! +1 Campfire Charge & 3 Cards!',
@@ -562,18 +600,49 @@
     boss: makePresetBoss(0),
     quests: pickInitialQuests(),
     hordeBestScore: 0,
-    hordeDailyClaimed: false
+    hordeDailyClaimed: false,
+    pinnedTierIndex: null,
+    equippedSlotOverrides: {},
+    disabledCelebrations: []
   });
+
+  const VALID_ACH_IDS = new Set(ACHIEVEMENTS.map((a) => a.id));
 
   const loadState = () => {
     try {
       const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       const base = defaultState();
+      const loadedXp = Math.max(0, Number(parsed.xp) || 0);
+      const maxTier = TIERS.reduce((acc, tr, idx) => (loadedXp >= tr.xp ? idx : acc), 0);
+      const pinned =
+        typeof parsed.pinnedTierIndex === 'number' &&
+        Number.isInteger(parsed.pinnedTierIndex) &&
+        parsed.pinnedTierIndex >= 0 &&
+        parsed.pinnedTierIndex < maxTier
+          ? parsed.pinnedTierIndex
+          : null;
+
+      const cleanOverrides = {};
+      if (parsed.equippedSlotOverrides && typeof parsed.equippedSlotOverrides === 'object') {
+        ['title', 'aura', 'crest'].forEach((slot) => {
+          const val = parsed.equippedSlotOverrides[slot];
+          if (val === null) cleanOverrides[slot] = null;
+          else if (typeof val === 'string' && VALID_ACH_IDS.has(val)) cleanOverrides[slot] = val;
+        });
+      }
+      const cleanDisabledCelebrations = Array.isArray(parsed.disabledCelebrations)
+        ? parsed.disabledCelebrations.filter((id) => typeof id === 'string' && VALID_ACH_IDS.has(id))
+        : [];
+
       return {
         ...base,
         ...parsed,
+        xp: loadedXp,
         boss: parsed.boss?.steps ? parsed.boss : base.boss,
-        quests: Array.isArray(parsed.quests) && parsed.quests.length === 3 ? parsed.quests : base.quests
+        quests: Array.isArray(parsed.quests) && parsed.quests.length === 3 ? parsed.quests : base.quests,
+        pinnedTierIndex: pinned,
+        equippedSlotOverrides: cleanOverrides,
+        disabledCelebrations: cleanDisabledCelebrations
       };
     } catch {
       return defaultState();
@@ -625,6 +694,9 @@
   };
 
   const getTierIndex = (xp) => TIERS.reduce((acc, tier, idx) => (xp >= tier.xp ? idx : acc), 0);
+  const getUnlockedTierIndex = () => getTierIndex(state.xp);
+  const isXpLocked = () => state.pinnedTierIndex !== null && state.pinnedTierIndex < getUnlockedTierIndex();
+  const getActiveTierIndex = () => (isXpLocked() ? state.pinnedTierIndex : getUnlockedTierIndex());
   const getPrestigeStars = (xp) => (xp >= 3000 ? Math.floor((xp - 3000) / PRESTIGE_STEP) : 0);
   const getGlobalLevel = (xp) => 1 + Math.floor(xp / 65);
   const getComboMult = (count) => (count >= 4 ? 1.5 : count === 3 ? 1.3 : count === 2 ? 1.15 : 1);
@@ -741,12 +813,100 @@
   function getActiveCosmetics() {
     const unlocked = ACHIEVEMENTS.filter((a) => state[a.metric] >= a.goal);
     const bestBySlot = {};
-    for (const ach of unlocked) {
-      if (!bestBySlot[ach.slot] || ach.rank > bestBySlot[ach.slot].rank) {
-        bestBySlot[ach.slot] = ach;
+    const activeIds = new Set();
+
+    ['title', 'aura', 'crest'].forEach((slot) => {
+      const slotUnlocked = unlocked.filter((a) => a.slot === slot);
+      if (slotUnlocked.length === 0) return;
+      const override = state.equippedSlotOverrides?.[slot];
+      if (override === null) return;
+
+      let chosen = typeof override === 'string' ? slotUnlocked.find((a) => a.id === override) : null;
+      if (!chosen) {
+        chosen = slotUnlocked.reduce((best, cur) => (cur.rank > best.rank ? cur : best));
       }
+      bestBySlot[slot] = chosen;
+      activeIds.add(chosen.id);
+    });
+
+    const disabledSet = new Set(state.disabledCelebrations || []);
+    unlocked
+      .filter((a) => a.slot === 'celebration' && !disabledSet.has(a.id))
+      .forEach((ach) => {
+        activeIds.add(ach.id);
+        if (!bestBySlot.celebration || ach.rank > bestBySlot.celebration.rank) {
+          bestBySlot.celebration = ach;
+        }
+      });
+
+    return { unlocked, bestBySlot, activeIds };
+  }
+
+  let lastLockNoticeAt = 0;
+  function notifyXpLocked() {
+    const now = Date.now();
+    if (now - lastLockNoticeAt < 4000) return;
+    lastLockNoticeAt = now;
+    const maxTier = TIERS[getUnlockedTierIndex()];
+    pushToast(t('toastXpBlocked', { maxTier: t(`tier_${maxTier.id}`) }));
+  }
+
+  function selectTier(targetIdx) {
+    const maxIdx = getUnlockedTierIndex();
+    const targetTier = TIERS[targetIdx];
+    if (!targetTier) return;
+    if (targetIdx > maxIdx) {
+      playSfx('clique');
+      pushToast(t('toastTierLockedNeedXp', { xp: targetTier.xp, tier: t(`tier_${targetTier.id}`) }));
+      return;
     }
-    return { unlocked, bestBySlot };
+    const maxTier = TIERS[maxIdx];
+    if (targetIdx === maxIdx) {
+      const wasLocked = isXpLocked();
+      state.pinnedTierIndex = null;
+      if (wasLocked) {
+        setMascotSpeech('m_tierResumed', { tier: t(`tier_${maxTier.id}`) });
+        playSfx('toggle_on');
+        pushToast(t('toastTierResumed', { tier: t(`tier_${maxTier.id}`) }));
+      } else {
+        playSfx('clique');
+      }
+    } else {
+      state.pinnedTierIndex = targetIdx;
+      setMascotSpeech('m_tierPinned', { tier: t(`tier_${targetTier.id}`), maxTier: t(`tier_${maxTier.id}`) });
+      playSfx('toggle_off');
+      pushToast(t('toastTierPinned', { tier: t(`tier_${targetTier.id}`), maxTier: t(`tier_${maxTier.id}`) }));
+    }
+    saveState();
+    render();
+  }
+
+  function toggleAchievement(achId) {
+    const ach = ACHIEVEMENTS.find((a) => a.id === achId);
+    if (!ach) return;
+    if (state[ach.metric] < ach.goal) {
+      playSfx('clique');
+      pushToast(t('toastAchStillLocked', { desc: t(`ach_${ach.id}_d`) }));
+      return;
+    }
+    const achName = t(`ach_${ach.id}`);
+    if (ach.slot === 'celebration') {
+      const list = state.disabledCelebrations || [];
+      const isDisabled = list.includes(ach.id);
+      state.disabledCelebrations = isDisabled ? list.filter((id) => id !== ach.id) : [...list, ach.id];
+      playSfx(isDisabled ? 'toggle_on' : 'toggle_off');
+      pushToast(t(isDisabled ? 'toastAchEnabled' : 'toastAchDisabled', { name: achName }));
+    } else {
+      const currentlyActive = getActiveCosmetics().activeIds.has(ach.id);
+      state.equippedSlotOverrides = {
+        ...(state.equippedSlotOverrides || {}),
+        [ach.slot]: currentlyActive ? null : ach.id
+      };
+      playSfx(currentlyActive ? 'toggle_off' : 'toggle_on');
+      pushToast(t(currentlyActive ? 'toastAchDisabled' : 'toastAchEnabled', { name: achName }));
+    }
+    saveState();
+    render();
   }
 
   function spawnFloatingText(text, originEl, isFoil = false) {
@@ -924,11 +1084,12 @@
     if (state.boss.hp === 0 && !state.boss.defeated) {
       state.boss.defeated = true;
       state.bosses += 1;
-      state.xp += 200;
+      if (!isXpLocked()) state.xp += 200;
+      else notifyXpLocked();
       setMascotSpeech('m_bossWin');
       playSfx('dia_100');
       pushToast(t('toastBossWin'));
-      burstConfetti(getTierIndex(state.xp), true, true);
+      burstConfetti(getActiveTierIndex(), getActiveCosmetics().activeIds.has('goldenAscent'), true);
       saveState();
       render();
       setTimeout(() => openMysteryCardsModal(), 350);
@@ -959,11 +1120,13 @@
   }
 
   function render() {
-    const tierIdx = getTierIndex(state.xp);
+    const unlockedTierIdx = getUnlockedTierIndex();
+    const xpLocked = isXpLocked();
+    const tierIdx = getActiveTierIndex();
     const tier = TIERS[tierIdx];
     const nextTier = TIERS[tierIdx + 1];
     const stars = getPrestigeStars(state.xp);
-    const { unlocked, bestBySlot } = getActiveCosmetics();
+    const { unlocked, bestBySlot, activeIds } = getActiveCosmetics();
 
     document.documentElement.lang = state.lang === 'pt' ? 'pt-BR' : 'en';
     document.documentElement.dataset.theme = state.dark ? 'dark' : 'light';
@@ -972,6 +1135,7 @@
     document.body.dataset.hero = state.heroMode || 'compact';
     document.body.dataset.fxScope = state.fxScope || 'global-t0';
     document.body.dataset.campfire = String(Boolean(state.campfireActive));
+    document.body.dataset.cursorFx = String(Boolean(state.cursorFx));
     $('#heroCard').classList.toggle('is-expanded', Boolean(state.heroExpanded));
     document.body.style.setProperty('--tier-primary', tier.colors[0]);
     document.body.style.setProperty('--tier-secondary', tier.colors[1]);
@@ -1060,6 +1224,9 @@
     $('#campfirePill').textContent = t('campfireBadge');
 
     $('#tierBadge').textContent = `Tier ${tierIdx} · ${t(`tier_${tier.id}`)}`;
+    const lockPill = $('#xpLockPill');
+    lockPill.hidden = !xpLocked;
+    if (xpLocked) lockPill.textContent = t('xpPausedBadge');
     $('#streakPill').textContent = `🔥 ${t('streakWord')}: ${state.streak}${t('daysUnit')}`;
     $('#tierHeading').textContent = t(`tier_${tier.id}`);
     $('#tierSubtitle').textContent = t(`sub_${tier.id}`);
@@ -1072,9 +1239,12 @@
 
     document.body.dataset.goal = pct >= 90 ? 'imminent' : pct >= 75 ? 'near' : 'normal';
     $('#xpCurrent').textContent = `${state.xp.toLocaleString()} XP`;
-    $('#xpGoal').textContent = nextTier
-      ? t('xpNextTxt', { n: nextTier.xp - state.xp, tier: t(`tier_${nextTier.id}`) })
-      : t('xpPrestigeTxt', { n: PRESTIGE_STEP - progressInSpan });
+    $('#xpGoal').textContent = xpLocked
+      ? t('xpLockedGoalTxt', { cur: t(`tier_${tier.id}`), max: t(`tier_${TIERS[unlockedTierIdx].id}`) })
+      : nextTier
+        ? t('xpNextTxt', { n: nextTier.xp - state.xp, tier: t(`tier_${nextTier.id}`) })
+        : t('xpPrestigeTxt', { n: PRESTIGE_STEP - progressInSpan });
+    $('#xpBar').classList.toggle('is-locked', xpLocked);
     $('#xpFill').style.width = `${pct.toFixed(1)}%`;
     $('#xpBar').setAttribute('aria-valuenow', String(Math.round(pct)));
     $('#sublevelLabel').textContent = t('sublevelTxt', { s: subIdx, total: SUBLEVELS_PER_TIER, pct: Math.round(pct) });
@@ -1170,6 +1340,7 @@
     }).join('');
 
     $('#slotSummary').textContent = t('slotsCount', { n: Object.keys(bestBySlot).length });
+    $('#achActiveCounter').textContent = t('achActiveCountTxt', { n: activeIds.size });
     $('#achCounter').textContent = t('achCounterTxt', { n: unlocked.length, total: ACHIEVEMENTS.length });
 
     // Sandbox
@@ -1180,37 +1351,75 @@
       `<button type="button" class="sandbox-pill danger" id="resetDemoBtn">${t('sandboxReset')}</button>`
     ].join('');
 
-    // Trilha dos 6 Tiers
+    // Banner de trava + Trilha dos 6 Tiers clicável
+    const lockBanner = $('#xpLockBanner');
+    lockBanner.hidden = !xpLocked;
+    if (xpLocked) {
+      const maxTierName = t(`tier_${TIERS[unlockedTierIdx].id}`);
+      lockBanner.innerHTML = `
+        <span>${t('xpLockedBannerTxt', { cur: t(`tier_${tier.id}`), max: maxTierName })}</span>
+        <button type="button" class="xp-lock-resume-btn" id="resumeMaxTierBtn">${t('resumeMaxTierBtn', { tier: maxTierName })}</button>
+      `;
+    } else {
+      lockBanner.innerHTML = '';
+    }
+
     $('#tiersGrid').innerHTML = TIERS.map((tr, i) => {
-      const cls = i === tierIdx ? 'unlocked current' : i < tierIdx ? 'unlocked' : 'locked';
-      const status = i === tierIdx ? t('tierCurrent') : i < tierIdx ? t('tierUnlocked') : t('tierLocked', { xp: tr.xp });
+      const unlockedTile = i <= unlockedTierIdx;
+      const isCur = i === tierIdx;
+      const isResumeTarget = xpLocked && i === unlockedTierIdx;
+      const cls = isCur && xpLocked
+        ? 'unlocked current pinned-active'
+        : isCur
+          ? 'unlocked current'
+          : isResumeTarget
+            ? 'unlocked resume-target'
+            : unlockedTile
+              ? 'unlocked'
+              : 'locked';
+      const status = isCur && xpLocked
+        ? t('tierEquippedLocked')
+        : isCur
+          ? t('tierCurrent')
+          : isResumeTarget
+            ? t('tierSelectToUnlockXp')
+            : unlockedTile
+              ? t('tierUseLook')
+              : t('tierLocked', { xp: tr.xp });
       const tileVars = `--tile-c1:${tr.colors[1]};--tile-c2:${tr.colors[2]};--tile-glow:${tr.glow}`;
       return `
-        <article class="tier-tile subcard ${cls}" style="${tileVars}">
+        <button type="button" class="tier-tile subcard ${cls}" data-select-tier="${i}" aria-pressed="${String(isCur)}" style="${tileVars}">
           <div class="tier-tile-avatar">${mascotSVG(i)}</div>
           <strong>${t(`tier_${tr.id}`)}</strong>
           <span class="tier-tile-xp">${tr.xp} XP</span>
           <span class="muted">${t(`layer_${i}`)}</span>
           <span class="muted">${status}</span>
-        </article>`;
+        </button>`;
     }).join('');
 
-    // Conquistas
+    // Conquistas clicáveis (ativar/desativar individualmente quando desbloqueadas)
     $('#achsGrid').innerHTML = ACHIEVEMENTS.map((a) => {
       const val = Math.min(a.goal, state[a.metric]);
       const isUnlocked = val >= a.goal;
+      const isActive = isUnlocked && activeIds.has(a.id);
       const fillPct = Math.round((val / a.goal) * 100);
+      const stateCls = isActive ? 'unlocked is-active' : isUnlocked ? 'unlocked is-inactive' : 'locked';
+      const statusTxt = isActive
+        ? t('statusToggleOff')
+        : isUnlocked
+          ? t('statusToggleOn')
+          : `${val} / ${a.goal}`;
       return `
-        <article class="ach-card subcard ${isUnlocked ? 'unlocked' : 'locked'}" data-slot="${a.slot}">
+        <button type="button" class="ach-card subcard ${stateCls}" data-slot="${a.slot}" data-ach-id="${a.id}" ${isUnlocked ? `aria-pressed="${String(isActive)}"` : ''}>
           <img class="ach-icon" src="${assetUrl(`SÍMBOLOS/${a.icon}`)}" alt="">
           <div class="ach-body">
             <span class="ach-slot">${t(`slot_${a.slot}`)}</span>
             <h3>${t(`ach_${a.id}`)}</h3>
             <p>${t(`ach_${a.id}_d`)}</p>
             <div class="ach-mini-bar"><span style="width:${fillPct}%"></span></div>
-            <span class="ach-status">${isUnlocked ? `✓ ${t('statusActive')}` : `${val} / ${a.goal}`}</span>
+            <span class="ach-status">${statusTxt}</span>
           </div>
-        </article>`;
+        </button>`;
     }).join('');
 
     const copyPixBtn = $('#copyPixBtn');
@@ -1233,6 +1442,10 @@
     skipBossDmg = false,
     allowCrit = true
   }) {
+    if (isXpLocked()) {
+      notifyXpLocked();
+      return;
+    }
     const prevTier = getTierIndex(state.xp);
     const prevUnlocked = new Set(ACHIEVEMENTS.filter((a) => state[a.metric] >= a.goal).map((a) => a.id));
 
@@ -1294,13 +1507,23 @@
       if (nt && (nt.xp - state.xp) <= 60) setMascotSpeech('m_nearTier');
     }
 
+    const newlyUnlocked = [];
+    ACHIEVEMENTS.forEach((a) => {
+      if (!prevUnlocked.has(a.id) && state[a.metric] >= a.goal) {
+        newlyUnlocked.push(a);
+        if (a.slot !== 'celebration' && typeof state.equippedSlotOverrides?.[a.slot] === 'string') {
+          delete state.equippedSlotOverrides[a.slot];
+        }
+      }
+    });
+
     saveState();
     render();
 
     const nextTier = getTierIndex(state.xp);
-    const { bestBySlot } = getActiveCosmetics();
-    const foilPills = isCrit || hasOverdrive || bestBySlot.celebration?.rank >= 2;
-    const symbolConfetti = Boolean(bestBySlot.celebration);
+    const { activeIds } = getActiveCosmetics();
+    const foilPills = isCrit || hasOverdrive || activeIds.has('legendSovereign');
+    const symbolConfetti = activeIds.has('goldenAscent');
 
     if (finalXp > 0) {
       const label = isCrit ? `💥 +${finalXp} XP (2x!)` : `+${finalXp} XP`;
@@ -1323,11 +1546,9 @@
       if (finalXp >= 140) burstConfetti(nextTier, symbolConfetti, false);
     }
 
-    ACHIEVEMENTS.forEach((a) => {
-      if (!prevUnlocked.has(a.id) && state[a.metric] >= a.goal) {
-        if (!leveledUp) playSfx('conquista');
-        pushToast(t('toastAch', { name: t(`ach_${a.id}`) }));
-      }
+    newlyUnlocked.forEach((a) => {
+      if (!leveledUp) playSfx('conquista');
+      pushToast(t('toastAch', { name: t(`ach_${a.id}`) }));
     });
   }
 
@@ -1357,6 +1578,10 @@
       return;
     }
     if (state.campfireCharges <= 0) return;
+    if (isXpLocked()) {
+      notifyXpLocked();
+      return;
+    }
     state.campfireCharges -= 1;
     state.campfireActive = true;
     state.comboCount = 0;
@@ -1458,6 +1683,24 @@
     playSfx('clique');
   });
 
+  $('#tiersGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-select-tier]');
+    if (!btn) return;
+    selectTier(Number(btn.dataset.selectTier));
+  });
+
+  $('#xpLockBanner').addEventListener('click', (e) => {
+    if (e.target.closest('#resumeMaxTierBtn')) {
+      selectTier(getUnlockedTierIndex());
+    }
+  });
+
+  $('#achsGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-ach-id]');
+    if (!btn) return;
+    toggleAchievement(btn.dataset.achId);
+  });
+
   // Sandbox & Controles Globais
   $('#sandboxPills').addEventListener('click', (e) => {
     const jumpBtn = e.target.closest('[data-jump-xp]');
@@ -1465,12 +1708,13 @@
       const targetXp = Number(jumpBtn.dataset.jumpXp);
       const prevTier = getTierIndex(state.xp);
       state.xp = targetXp;
+      state.pinnedTierIndex = null;
       saveState();
       render();
       const nextTier = getTierIndex(state.xp);
       if (nextTier > prevTier) {
         playSfx('level_up');
-        burstConfetti(nextTier, Boolean(getActiveCosmetics().bestBySlot.celebration), true);
+        burstConfetti(nextTier, getActiveCosmetics().activeIds.has('goldenAscent'), true);
         openTierModal(prevTier, nextTier);
       } else {
         playSfx('clique');
@@ -1539,8 +1783,17 @@
     state.cursorFx = !state.cursorFx;
     saveState();
     render();
-    if (!state.cursorFx) $('#cursorWorld').innerHTML = '';
-    else initParty();
+    if (!state.cursorFx) {
+      $('#cursorWorld').innerHTML = '';
+      party = [];
+      fieldGems = [];
+      gemSparks = [];
+      orbitalTimer = 0;
+      ioBoost = 0;
+      document.documentElement.style.setProperty('--io-scale', '1');
+    } else {
+      initParty();
+    }
     playSfx('clique');
   });
 
@@ -1615,7 +1868,7 @@
 
   // Cursor Spotlight interativo em TODOS os cards e subcards (delegação global)
   window.addEventListener('pointermove', (e) => {
-    if (reducedMotion()) return;
+    if (!state.cursorFx || reducedMotion()) return;
     let el = e.target;
     while (el && el !== document.body) {
       if (el.classList?.contains('card') || el.classList?.contains('subcard')) {
@@ -1674,7 +1927,7 @@
   }));
 
   function drawStageLoop() {
-    const tierIdx = getTierIndex(state.xp);
+    const tierIdx = getActiveTierIndex();
     const tier = TIERS[tierIdx];
     const w = bgCanvas.width;
     const h = bgCanvas.height;
@@ -1762,7 +2015,7 @@
       party = [];
       return;
     }
-    const tierIdx = getTierIndex(state.xp);
+    const tierIdx = getActiveTierIndex();
     const count = tierIdx <= 1 ? 1 : tierIdx <= 3 ? 2 : tierIdx === 4 ? 3 : 4;
     if (count === lastPartyCount && tierIdx === lastPartyTier && party.length === count) return;
     lastPartyCount = count;
@@ -1784,7 +2037,7 @@
     const activeSpawns = cursorWorld.querySelectorAll('.cursor-spawn');
     if (activeSpawns.length >= AVATAR_CONFIG.maxActiveSpawns) activeSpawns[0].remove();
 
-    const tierIdx = getTierIndex(state.xp);
+    const tierIdx = getActiveTierIndex();
     const stage = Math.random() < 0.55 ? tierIdx : Math.floor(Math.random() * (tierIdx + 1));
     const el = document.createElement('div');
     el.className = 'cursor-spawn';
@@ -1804,13 +2057,14 @@
   }
 
   window.addEventListener('pointermove', (e) => {
+    if (!state.cursorFx || reducedMotion()) return;
     pointer.x = e.clientX;
     pointer.y = e.clientY;
     pointer.dist += Math.hypot(e.clientX - pointer.lastX, e.clientY - pointer.lastY);
     pointer.lastX = e.clientX;
     pointer.lastY = e.clientY;
 
-    const tierIdx = getTierIndex(state.xp);
+    const tierIdx = getActiveTierIndex();
     if (pointer.dist >= AVATAR_CONFIG.spawnDistanceByTier[tierIdx]) {
       pointer.dist = 0;
       spawnMiniAvatarAt(e.clientX, e.clientY, false);
@@ -1819,7 +2073,7 @@
 
   window.addEventListener('pointerdown', (e) => {
     if (!state.cursorFx || reducedMotion()) return;
-    const burstCount = AVATAR_CONFIG.clickBurstBase + getTierIndex(state.xp);
+    const burstCount = AVATAR_CONFIG.clickBurstBase + getActiveTierIndex();
     for (let i = 0; i < burstCount; i++) spawnMiniAvatarAt(e.clientX, e.clientY, true);
   }, { passive: true });
 
@@ -1864,7 +2118,7 @@
   let orbitalAngle = 0;
 
   function spawnFieldGems(originEl, count = 12) {
-    if (reducedMotion()) return;
+    if (!state.cursorFx || reducedMotion()) return;
     const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
@@ -1887,7 +2141,7 @@
 
   function updateGemLoop() {
     gemCtx.clearRect(0, 0, gemCanvas.width, gemCanvas.height);
-    const tierIdx = getTierIndex(state.xp);
+    const tierIdx = getActiveTierIndex();
     const leader = party[0] || { x: pointer.x, y: pointer.y };
 
     if (!reducedMotion() && $('#hordeModal').hidden) {
@@ -1957,7 +2211,7 @@
 
       ioBoost = Math.max(0, ioBoost - 0.0018);
       document.documentElement.style.setProperty('--io-scale', (1 + ioBoost).toFixed(3));
-      if (orbitalTimer > 0 && state.cursorFx && party.length > 0) {
+      if (orbitalTimer > 0 && state.cursorFx && party.length > 0 && getActiveCosmetics().activeIds.has('goldenAscent')) {
         orbitalTimer = Math.max(0, orbitalTimer - 0.016);
         orbitalAngle += 0.075;
         const orbCount = Math.min(4, 1 + Math.floor(tierIdx / 2) + (ioBoost > 0.2 ? 1 : 0));
@@ -2065,7 +2319,11 @@
       if (isRecord) state.hordeBestScore = g.score;
 
       let bonusMsg = t('hordeEndNoBonus');
-      if (!state.hordeDailyClaimed) {
+      if (isXpLocked()) {
+        notifyXpLocked();
+        saveState();
+        render();
+      } else if (!state.hordeDailyClaimed) {
         state.hordeDailyClaimed = true;
         const xpGain = Math.min(200, 40 + Math.round(g.gemsCount * 2.2));
         const bossDmg = Math.min(180, g.gemsCount * 3);
@@ -2243,7 +2501,7 @@
       updateHordeHud();
     }
 
-    const tierColors = TIERS[getTierIndex(state.xp)].colors;
+    const tierColors = TIERS[getActiveTierIndex()].colors;
     hCtx.clearRect(0, 0, hordeCanvas.width, hordeCanvas.height);
     hCtx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
     hCtx.lineWidth = 1;
