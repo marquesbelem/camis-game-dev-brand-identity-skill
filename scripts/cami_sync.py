@@ -1,0 +1,602 @@
+#!/usr/bin/env python3
+"""Helper script for Camis GameDev Brand & Gamification skill (/cami-init & /cami-update).
+
+Pure Python 3 standard library. Performs strictly local Git & filesystem inspection
+to minimize LLM token usage during project initialization and incremental updates.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+PRE_MODULARIZATION_COMMIT = "da390827b17bf2a47a4cdb10aabf0b55d90bd870"
+SKILL_DIR = Path(__file__).resolve().parent.parent
+MANIFEST_REL_PATH = Path(".agents") / "cami-brand.json"
+
+MODULE_SPECS: list[tuple[str, str]] = [
+    ("references/visual-core.md", "always"),
+    ("references/i18n.md", "always"),
+    ("references/xp-tiers.md", "always"),
+    ("references/checklist.md", "always"),
+    ("references/pix.md", "pixSupport"),
+    ("references/sfx.md", "sfx"),
+    ("references/loop-boss-combo.md", "gameplayModules.bossCombo"),
+    ("references/loop-daily-cards.md", "gameplayModules.dailyGoalCards"),
+    ("references/loop-mascot-campfire.md", "gameplayModules.mascotCampfire"),
+    ("references/loop-io-horde.md", "gameplayModules.ioHorde"),
+]
+
+ONBOARDING_KEY_RE = re.compile(r"<!--\s*@onboarding-key:\s*([A-Za-z0-9_.]+)")
+SUBPROJECT_RE = re.compile(r"^-Subproject commit ([0-9a-f]{40})", re.MULTILINE)
+
+
+def run_git(repo_dir: Path, *args: str) -> tuple[int, str, str]:
+    """Run a local git command and return (returncode, stdout, stderr)."""
+    proc = subprocess.run(
+        ["git", "-C", str(repo_dir), *args],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    return proc.returncode, proc.stdout.strip(), proc.stderr.strip()
+
+
+def get_current_skill_commit() -> str | None:
+    rc, out, _ = run_git(SKILL_DIR, "rev-parse", "HEAD")
+    return out if rc == 0 and out else None
+
+
+def get_split_commit() -> str | None:
+    rc, out, _ = run_git(
+        SKILL_DIR, "log", "--reverse", "--format=%H", "--", "references/visual-core.md"
+    )
+    if rc == 0 and out:
+        return out.splitlines()[0].strip()
+    return None
+
+
+def is_ancestor(ancestor: str, descendant: str) -> bool:
+    rc, _, _ = run_git(SKILL_DIR, "merge-base", "--is-ancestor", ancestor, descendant)
+    return rc == 0
+
+
+def commit_exists(sha: str) -> bool:
+    rc, _, _ = run_git(SKILL_DIR, "cat-file", "-e", f"{sha}^{{commit}}")
+    return rc == 0
+
+
+def utc_now_iso() -> str:
+    return (
+        datetime.datetime.now(datetime.timezone.utc)
+        .replace(microsecond=0)
+        .isoformat()
+        .replace("+00:00", "Z")
+    )
+
+
+def get_nested_key(data: dict[str, Any], dotted_key: str) -> tuple[bool, Any]:
+    cur: Any = data
+    for part in dotted_key.split("."):
+        if not isinstance(cur, dict) or part not in cur:
+            return False, None
+        cur = cur[part]
+    return True, cur
+
+
+def set_nested_key(data: dict[str, Any], dotted_key: str, value: Any) -> None:
+    parts = dotted_key.split(".")
+    cur = data
+    for part in parts[:-1]:
+        nxt = cur.get(part)
+        if not isinstance(nxt, dict):
+            nxt = {}
+            cur[part] = nxt
+        cur = nxt
+    cur[parts[-1]] = value
+
+
+def is_module_active(rule: str, decisions: dict[str, Any]) -> bool:
+    if rule == "always":
+        return True
+    if rule == "pixSupport":
+        return decisions.get("pixSupport") is True
+    if rule == "sfx":
+        return decisions.get("sfx") not in (None, "none", "", False)
+    if rule.startswith("gameplayModules."):
+        found, val = get_nested_key(decisions, rule)
+        return found and val is True
+    return True
+
+
+def evaluate_modules(decisions: dict[str, Any]) -> tuple[list[str], list[str]]:
+    active: list[str] = []
+    inactive: list[str] = []
+    for path, rule in MODULE_SPECS:
+        if is_module_active(rule, decisions):
+            active.append(path)
+        else:
+            inactive.append(path)
+    return active, inactive
+
+
+def extract_onboarding_keys() -> list[str]:
+    onboarding_file = SKILL_DIR / "references" / "onboarding.md"
+    if not onboarding_file.exists():
+        return []
+    text = onboarding_file.read_text(encoding="utf-8", errors="replace")
+    return ONBOARDING_KEY_RE.findall(text)
+
+
+def compute_new_onboarding_keys(decisions: dict[str, Any]) -> list[str]:
+    canonical = extract_onboarding_keys()
+    missing: list[str] = []
+    for key in canonical:
+        found, _ = get_nested_key(decisions, key)
+        if not found:
+            missing.append(key)
+    return missing
+
+
+def detect_stack(project_root: Path) -> str:
+    if (project_root / "pubspec.yaml").exists():
+        return "flutter"
+    if (project_root / "project.godot").exists():
+        return "godot"
+    if (project_root / "ProjectSettings" / "ProjectVersion.txt").exists():
+        return "unity"
+
+    pkg_file = project_root / "package.json"
+    if pkg_file.exists():
+        try:
+            pkg = json.loads(pkg_file.read_text(encoding="utf-8", errors="replace"))
+        except json.JSONDecodeError:
+            pkg = {}
+        deps = {
+            **pkg.get("dependencies", {}),
+            **pkg.get("devDependencies", {}),
+        }
+        parts: list[str] = []
+        if "next" in deps:
+            parts.append("nextjs")
+        elif "react-native" in deps:
+            parts.append("react-native")
+        elif "react" in deps:
+            parts.append("react")
+        elif "nuxt" in deps:
+            parts.append("nuxt")
+        elif "vue" in deps:
+            parts.append("vue")
+        elif "svelte" in deps:
+            parts.append("svelte")
+        elif "@angular/core" in deps:
+            parts.append("angular")
+        else:
+            parts.append("node-js")
+
+        if "tailwindcss" in deps:
+            parts.append("tailwind")
+        return "-".join(parts)
+
+    if (project_root / "pyproject.toml").exists() or (project_root / "requirements.txt").exists():
+        return "python"
+    if (project_root / "Cargo.toml").exists():
+        return "rust"
+    if (project_root / "index.html").exists():
+        return "html-css-js"
+    return "unknown"
+
+
+def detect_previous_submodule_commit(project_root: Path) -> str | None:
+    rc, _, _ = run_git(project_root, "rev-parse", "--is-inside-work-tree")
+    if rc != 0:
+        return None
+
+    candidate_paths = [
+        ".agents/plugins/cami-brand-identity",
+        ".agent/skills/cami-brand-identity",
+    ]
+    for sub_path in candidate_paths:
+        # 1. Check staged/unstaged diff in parent repo
+        for diff_args in (["diff", "--cached", "--", sub_path], ["diff", "--", sub_path]):
+            rc_d, out_d, _ = run_git(project_root, *diff_args)
+            if rc_d == 0 and out_d:
+                m = SUBPROJECT_RE.search(out_d)
+                if m:
+                    return m.group(1)
+
+        # 2. Check recent parent commits that touched the submodule pointer
+        rc_l, out_l, _ = run_git(project_root, "log", "-p", "-n", "3", "--", sub_path)
+        if rc_l == 0 and out_l:
+            m = SUBPROJECT_RE.search(out_l)
+            if m:
+                return m.group(1)
+    return None
+
+
+def compute_relative_skill_path(project_root: Path) -> str:
+    try:
+        rel = os.path.relpath(SKILL_DIR, project_root)
+        return rel.replace("\\", "/")
+    except ValueError:
+        return str(SKILL_DIR).replace("\\", "/")
+
+
+def load_manifest(project_root: Path) -> dict[str, Any] | None:
+    manifest_path = project_root / MANIFEST_REL_PATH
+    if not manifest_path.exists():
+        return None
+    return json.loads(manifest_path.read_text(encoding="utf-8", errors="replace"))
+
+
+def write_manifest(project_root: Path, data: dict[str, Any]) -> Path:
+    manifest_path = project_root / MANIFEST_REL_PATH
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return manifest_path
+
+
+def filter_changed_assets(changed_files: list[str], decisions: dict[str, Any]) -> list[str]:
+    sfx_kit = decisions.get("sfx")
+    relevant: list[str] = []
+    for path in changed_files:
+        if not path.startswith("assets/"):
+            continue
+        if path.startswith("assets/SFX/"):
+            if sfx_kit in ("retro", "suave") and path.startswith(f"assets/SFX/{sfx_kit}/"):
+                relevant.append(path)
+            continue
+        if (
+            path.startswith("assets/SÍMBOLOS/")
+            or path.startswith("assets/LOGOTIPO/")
+            or path.startswith("assets/FONT/")
+            or path == "assets/logo.svg"
+        ):
+            relevant.append(path)
+    return relevant
+
+
+def get_git_diff_u2(base_commit: str, target_commit: str, rel_file: str) -> str:
+    rc, out, _ = run_git(
+        SKILL_DIR, "diff", "-U2", f"{base_commit}..{target_commit}", "--", rel_file
+    )
+    return out if rc == 0 else ""
+
+
+def get_changed_files(base_commit: str, target_commit: str) -> list[str]:
+    rc, out, _ = run_git(
+        SKILL_DIR, "diff", "--name-only", f"{base_commit}..{target_commit}"
+    )
+    if rc != 0 or not out:
+        return []
+    return [line.strip() for line in out.splitlines() if line.strip()]
+
+
+def cmd_inspect(args: argparse.Namespace) -> int:
+    project_root = Path(args.project_root).resolve()
+    manifest = load_manifest(project_root)
+    payload: dict[str, Any] = {
+        "skillDir": str(SKILL_DIR),
+        "skillPathRelative": compute_relative_skill_path(project_root),
+        "currentSkillCommit": get_current_skill_commit(),
+        "manifestExists": manifest is not None,
+        "manifestPath": MANIFEST_REL_PATH.as_posix(),
+        "manifest": manifest,
+        "detectedStack": detect_stack(project_root),
+        "detectedPreviousCommit": None if manifest else detect_previous_submodule_commit(project_root),
+    }
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_list_active_refs(args: argparse.Namespace) -> int:
+    if args.decisions_json:
+        decisions = json.loads(args.decisions_json)
+    elif args.project_root:
+        manifest = load_manifest(Path(args.project_root).resolve())
+        if not manifest:
+            print(json.dumps({"error": "Manifest not found."}, ensure_ascii=False))
+            return 1
+        decisions = manifest.get("decisions", {})
+    else:
+        print(json.dumps({"error": "Provide --project-root or --decisions-json."}))
+        return 1
+
+    active, inactive = evaluate_modules(decisions)
+    print(
+        json.dumps(
+            {
+                "activeReferences": active,
+                "skippedInactiveModules": inactive,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
+    return 0
+
+
+def cmd_plan_update(args: argparse.Namespace) -> int:
+    project_root = Path(args.project_root).resolve()
+    current_commit = get_current_skill_commit()
+    manifest = load_manifest(project_root)
+
+    if manifest is None:
+        payload = {
+            "status": "MISSING_MANIFEST",
+            "manifestPath": MANIFEST_REL_PATH.as_posix(),
+            "currentSkillCommit": current_commit,
+            "detectedPreviousCommit": detect_previous_submodule_commit(project_root),
+            "detectedStack": detect_stack(project_root),
+            "canonicalOnboardingKeys": extract_onboarding_keys(),
+        }
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+
+    prev_commit = manifest.get("appliedCommit")
+    decisions = manifest.get("decisions", {})
+    mapped_files = manifest.get("mappedFiles", {})
+    active_refs, inactive_refs = evaluate_modules(decisions)
+
+    if current_commit and prev_commit == current_commit:
+        print(
+            json.dumps(
+                {
+                    "status": "UP_TO_DATE",
+                    "previousCommit": prev_commit,
+                    "currentSkillCommit": current_commit,
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
+        return 0
+
+    if not current_commit or not prev_commit or not commit_exists(prev_commit):
+        print(
+            json.dumps(
+                {
+                    "status": "NEEDS_UPDATE",
+                    "reason": "PREVIOUS_COMMIT_UNAVAILABLE_IN_LOCAL_GIT",
+                    "previousCommit": prev_commit,
+                    "currentSkillCommit": current_commit,
+                    "decisions": decisions,
+                    "mappedFiles": mapped_files,
+                    "newOnboardingKeys": compute_new_onboarding_keys(decisions),
+                    "activeReferencesToCheck": active_refs,
+                    "activeDiffs": {},
+                    "changedAssets": [],
+                    "skippedInactiveModules": inactive_refs,
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
+        return 0
+
+    split_commit = get_split_commit()
+    active_diffs: dict[str, str] = {}
+    all_changed_files: list[str] = []
+
+    if (
+        prev_commit != split_commit
+        and (
+            prev_commit == PRE_MODULARIZATION_COMMIT
+            or is_ancestor(prev_commit, PRE_MODULARIZATION_COMMIT)
+        )
+    ):
+        # Project was on monolithic SKILL.md prior to modularization.
+        if prev_commit != PRE_MODULARIZATION_COMMIT:
+            legacy_diff = get_git_diff_u2(prev_commit, PRE_MODULARIZATION_COMMIT, "SKILL.md")
+            if legacy_diff:
+                active_diffs["SKILL.md (legacy-pre-modularization)"] = legacy_diff
+            all_changed_files.extend(get_changed_files(prev_commit, PRE_MODULARIZATION_COMMIT))
+
+        # Now add only post-split diffs on active reference modules.
+        if split_commit and split_commit != current_commit:
+            post_changed = set(get_changed_files(split_commit, current_commit))
+            all_changed_files.extend(post_changed)
+            for ref in active_refs:
+                if ref in post_changed:
+                    diff_txt = get_git_diff_u2(split_commit, current_commit, ref)
+                    if diff_txt:
+                        active_diffs[ref] = diff_txt
+    else:
+        changed_set = set(get_changed_files(prev_commit, current_commit))
+        all_changed_files.extend(changed_set)
+        for ref in active_refs:
+            if ref in changed_set:
+                diff_txt = get_git_diff_u2(prev_commit, current_commit, ref)
+                if diff_txt:
+                    active_diffs[ref] = diff_txt
+
+    new_keys = compute_new_onboarding_keys(decisions)
+    changed_assets = filter_changed_assets(sorted(set(all_changed_files)), decisions)
+
+    if not active_diffs and not new_keys and not changed_assets:
+        if not args.no_auto_advance:
+            manifest["appliedCommit"] = current_commit
+            manifest["appliedAt"] = utc_now_iso()
+            write_manifest(project_root, manifest)
+        print(
+            json.dumps(
+                {
+                    "status": "NOOP_SYNCED",
+                    "previousCommit": prev_commit,
+                    "currentSkillCommit": current_commit,
+                    "autoAdvancedManifest": not args.no_auto_advance,
+                    "skippedInactiveModules": inactive_refs,
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
+        return 0
+
+    print(
+        json.dumps(
+            {
+                "status": "NEEDS_UPDATE",
+                "previousCommit": prev_commit,
+                "currentSkillCommit": current_commit,
+                "decisions": decisions,
+                "mappedFiles": mapped_files,
+                "newOnboardingKeys": new_keys,
+                "activeDiffs": active_diffs,
+                "changedAssets": changed_assets,
+                "skippedInactiveModules": inactive_refs,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
+    return 0
+
+
+def cmd_save_manifest(args: argparse.Namespace) -> int:
+    project_root = Path(args.project_root).resolve()
+    if args.json:
+        raw_data = json.loads(args.json)
+    elif args.from_file:
+        raw_data = json.loads(
+            Path(args.from_file).read_text(encoding="utf-8", errors="replace")
+        )
+    else:
+        print(json.dumps({"error": "Provide --json or --from-file."}))
+        return 1
+
+    commit = args.commit or raw_data.get("appliedCommit") or get_current_skill_commit()
+    manifest: dict[str, Any] = {
+        "schemaVersion": 1,
+        "skillPath": raw_data.get("skillPath") or compute_relative_skill_path(project_root),
+        "appliedCommit": commit,
+        "appliedAt": utc_now_iso(),
+        "stack": raw_data.get("stack") or detect_stack(project_root),
+        "decisions": raw_data.get("decisions", {}),
+        "mappedFiles": raw_data.get("mappedFiles", {}),
+    }
+    saved_path = write_manifest(project_root, manifest)
+    print(
+        json.dumps(
+            {
+                "saved": True,
+                "manifestPath": str(saved_path),
+                "appliedCommit": commit,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
+    return 0
+
+
+def parse_json_value(raw: str) -> Any:
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        return raw
+
+
+def cmd_mark_synced(args: argparse.Namespace) -> int:
+    project_root = Path(args.project_root).resolve()
+    manifest = load_manifest(project_root)
+    if manifest is None:
+        print(json.dumps({"error": "Manifest not found. Run save-manifest first."}))
+        return 1
+
+    decisions = manifest.setdefault("decisions", {})
+    for item in args.set_decision or []:
+        if "=" not in item:
+            continue
+        k, v = item.split("=", 1)
+        set_nested_key(decisions, k.strip(), parse_json_value(v.strip()))
+
+    mapped = manifest.setdefault("mappedFiles", {})
+    for item in args.map_file or []:
+        if "=" not in item:
+            continue
+        role, path = item.split("=", 1)
+        mapped[role.strip()] = path.strip()
+
+    old_commit = manifest.get("appliedCommit")
+    new_commit = get_current_skill_commit()
+    manifest["appliedCommit"] = new_commit
+    manifest["appliedAt"] = utc_now_iso()
+    saved_path = write_manifest(project_root, manifest)
+
+    print(
+        json.dumps(
+            {
+                "synced": True,
+                "manifestPath": str(saved_path),
+                "previousCommit": old_commit,
+                "appliedCommit": new_commit,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Camis GameDev skill synchronization helper."
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_inspect = sub.add_parser("inspect", help="Inspect project & skill state.")
+    p_inspect.add_argument("--project-root", required=True)
+    p_inspect.set_defaults(func=cmd_inspect)
+
+    p_refs = sub.add_parser("list-active-refs", help="List active reference files.")
+    p_refs.add_argument("--project-root")
+    p_refs.add_argument("--decisions-json")
+    p_refs.set_defaults(func=cmd_list_active_refs)
+
+    p_plan = sub.add_parser("plan-update", help="Compute minimal diff for update.")
+    p_plan.add_argument("--project-root", required=True)
+    p_plan.add_argument("--no-auto-advance", action="store_true")
+    p_plan.set_defaults(func=cmd_plan_update)
+
+    p_save = sub.add_parser("save-manifest", help="Write .agents/cami-brand.json.")
+    p_save.add_argument("--project-root", required=True)
+    p_save.add_argument("--json")
+    p_save.add_argument("--from-file")
+    p_save.add_argument("--commit")
+    p_save.set_defaults(func=cmd_save_manifest)
+
+    p_mark = sub.add_parser("mark-synced", help="Advance appliedCommit to HEAD.")
+    p_mark.add_argument("--project-root", required=True)
+    p_mark.add_argument("--set-decision", action="append")
+    p_mark.add_argument("--map-file", action="append")
+    p_mark.set_defaults(func=cmd_mark_synced)
+
+    return parser
+
+
+def main() -> int:
+    parser = build_parser()
+    args = parser.parse_args()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

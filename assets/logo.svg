@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="camisBg" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="55%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="camisStroke" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#FDE047" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle principal com ~10% de margem interna -->
+  <rect x="12" y="12" width="104" height="104" rx="26" fill="url(#camisBg)" stroke="url(#camisStroke)" stroke-width="3" />
+
+  <!-- Símbolo + (topo esquerdo) -->
+  <path d="M40 31V49M31 40H49" stroke="#F8FAFC" stroke-width="5.5" stroke-linecap="round" />
+
+  <!-- Símbolo [ ] (topo direito) -->
+  <path d="M78 32H73V48H78M90 32H95V48H90" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Símbolo ★ (base esquerda) -->
+  <path d="M40 72L43.2 81.2L53 81.5L45.2 87.4L48 96.8L40 91.2L32 96.8L34.8 87.4L27 81.5L36.8 81.2L40 72Z" fill="#FDE047" />
+
+  <!-- Símbolo X (base direita) -->
+  <path d="M77 77L95 95M95 77L77 95" stroke="#F8FAFC" stroke-width="5.5" stroke-linecap="round" />
+</svg>

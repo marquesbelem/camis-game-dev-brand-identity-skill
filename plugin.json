@@ -1,0 +1,20 @@
+{
+  "name": "cami-brand-identity",
+  "displayName": "Camis GameDev · Brand & Gamification",
+  "description": "Identidade visual, design tokens e motor de gamificação estratégica da Camis GameDev, com /cami-init (setup completo) e /cami-update (atualização incremental econômica em tokens).",
+  "version": "2.0.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Camis GameDev",
+    "url": "https://cmbelem.vercel.app/"
+  },
+  "homepage": "https://marquesbelem.github.io/cami-brand-identity-skill/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marquesbelem/cami-brand-identity-skill.git"
+  },
+  "suggestedPrompts": [
+    "/cami-init Aplique a identidade visual e gamificação da Camis GameDev neste projeto",
+    "/cami-update Atualize este projeto apenas com o que há de novo na skill da Camis GameDev"
+  ]
+}

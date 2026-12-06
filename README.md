@@ -149,8 +149,27 @@ A skill pode ser utilizada para construir soluções em qualquer linguagem ou te
 ```text
 📁 cami-brand-identity-skill/
 ├── 📄 README.md              <- Documentação completa e guia de uso
-├── 📄 SKILL.md               <- Motor e System Prompt executável pela IA
+├── 📄 SKILL.md               <- Índice universal e roteador modular (Progressive Disclosure)
+├── 📄 plugin.json            <- Manifesto do plugin Antigravity (/cami-init e /cami-update)
+├── 📁 skills/                <- Slash commands dedicados
+│   ├── 📁 cami-init/         <- /cami-init: onboarding em 2 etapas + aplicação completa
+│   └── 📁 cami-update/       <- /cami-update: atualização incremental econômica em tokens
+├── 📁 references/            <- Módulos independentes carregados sob demanda
+│   ├── 📄 onboarding.md      <- Perguntas estruturadas + @onboarding-key canônicas
+│   ├── 📄 visual-core.md     <- 3 temas, Light/Dark, cantos arredondados, rodapé e tom de voz
+│   ├── 📄 i18n.md            <- Internacionalização PT / EN sem hardcode
+│   ├── 📄 pix.md             <- Seção opcional de apoio via Pix
+│   ├── 📄 sfx.md             <- Kits de áudio retro/suave e opt-in
+│   ├── 📄 xp-tiers.md        <- Motor de XP, 6 Tiers, Foil Shimmer, Avatares e 4 Slots
+│   ├── 📄 loop-boss-combo.md <- Everyday RPG: Boss Fight & Combo
+│   ├── 📄 loop-daily-cards.md<- Everyday RPG: Meta 75%/100%, Crítico, Reroll & 3 Cartas
+│   ├── 📄 loop-mascot-campfire.md <- Everyday RPG: Mascote Vivo & Modo Fogueira
+│   ├── 📄 loop-io-horde.md   <- Everyday RPG: Ímã de Gemas .io & Modo Horda Survivors
+│   └── 📄 checklist.md       <- Validação final da entrega e do manifesto
+├── 📁 scripts/
+│   └── 📄 cami_sync.py       <- Helper local (Python stdlib) para diff seletivo e manifesto
 ├── 📁 assets/                <- Identidade visual oficial da Camis GameDev
+│   ├── 📄 logo.svg           <- Ícone vetorial do plugin
 │   ├── 📁 LOGOTIPO/          <- Variações oficiais da logo
 │   ├── 📁 SÍMBOLOS/          <- Ícones e selos (+, colchetes, estrelas, x)
 │   ├── 📁 FONT/              <- Tipografia da marca
@@ -172,24 +191,35 @@ A skill pode ser utilizada para construir soluções em qualquer linguagem ou te
 ## 🚀 Como Utilizar nos seus Projetos Pessoais
 
 ### Opção 1: Como Submódulo Git (Recomendado)
-Para vincular a skill a qualquer novo projeto e receber atualizações automáticas:
+Para vincular o plugin a qualquer projeto na pasta padrão do Antigravity e receber atualizações controladas por você via Git:
 ```bash
-git submodule add https://github.com/marquesbelem/cami-brand-identity-skill.git .agent/skills/cami-brand-identity
+git submodule add https://github.com/marquesbelem/cami-brand-identity-skill.git .agents/plugins/cami-brand-identity
 ```
 
-### Opção 2: Clonando na pasta de Skills do Agente
+### Opção 2: Clonando na pasta de Plugins do Projeto
 ```bash
 # Na raiz do seu projeto:
-mkdir -p .agent/skills
-git clone https://github.com/marquesbelem/cami-brand-identity-skill.git .agent/skills/cami-brand-identity
+mkdir -p .agents/plugins
+git clone https://github.com/marquesbelem/cami-brand-identity-skill.git .agents/plugins/cami-brand-identity
 ```
 
-### Ativação Automática no seu Projeto
-Crie ou edite o arquivo `.agent/rules` (ou `.rules`) do seu projeto e adicione:
-```text
-Sempre que solicitado o desenvolvimento de interfaces, sistemas, mecânicas ou componentes para projetos pessoais da "Camis GameDev", siga estritamente as diretrizes de identidade visual e gamificação definidas em:
-.agent/skills/cami-brand-identity/SKILL.md
-```
+> 💡 **Custo Zero de Tokens em Conversas Comuns:** Este plugin **não instala regras `always_on`**. Ele consome **0 tokens** nas suas tarefas normais de programação e só entra em contexto quando você invoca explicitamente `/cami-init` ou `/cami-update`.
+
+### ⚡ Comandos Slash (`/cami-init` e `/cami-update`) & Economia de Tokens
+
+1. **Aplicando do zero em um projeto novo (`/cami-init`):**
+   * Digite `/cami-init` no chat do projeto.
+   * O agente detecta sua stack, conduz o onboarding em **2 etapas agrupadas**, carrega **somente** os módulos de `references/` que você ativou e grava o manifesto versionado **`.agents/cami-brand.json`** (contendo o commit aplicado, suas escolhas e o mapa `mappedFiles` dos arquivos da marca/gamificação).
+2. **Atualizando com o que há de novo (`/cami-update`):**
+   * Primeiro atualize sua cópia/submódulo local via Git quando desejar:
+     ```bash
+     git submodule update --remote .agents/plugins/cami-brand-identity
+     ```
+   * Em seguida digite `/cami-update` no chat.
+   * O script `scripts/cami_sync.py` compara localmente o commit salvo em `.agents/cami-brand.json` contra o `HEAD` local do submódulo:
+     * Se apenas módulos que o projeto **não usa** mudaram (ex.: mudou `sfx.md` e seu projeto não usa áudio), o manifesto avança automaticamente sem ler diffs nem gastar tokens no código.
+     * Se módulos ativos mudaram, a IA recebe **apenas o `git diff` dos módulos ativos** e edita diretamente os arquivos listados em `mappedFiles` sem varrer o repositório.
+     * **Projetos antigos (sem `.agents/cami-brand.json`):** o `/cami-update` entra automaticamente no **Modo Bootstrap Inteligente**, detectando o commit anterior do submódulo (quando disponível no Git) e inferindo as escolhas já implementadas para confirmar em 1 resumo curto antes de aplicar só o delta faltante.
 
 ### Exemplos de Prompts para o Agente
 > *"Estou criando um app de organização diária em Flutter. Utilize a skill da Camis GameDev para definir o onboarding de gamificação e o visual no Tema 1."*
