@@ -256,8 +256,20 @@
       m_pixThanks: 'Muito obrigado pelo carinho! Seu apoio fortalece novos projetos da Camis GameDev! 💚',
       cursorOn: '👾 Mini-Avatares: ON',
       cursorOff: '👾 Mini-Avatares: OFF',
+      topbarOptSticky: '📌 Topo: Fixo (Sticky)',
+      topbarOptStatic: '📄 Topo: Estático',
       heroOptCompact: '🪶 Card: Simplificado',
       heroOptFull: '🛡️ Card: Completo',
+      heroOptNone: '🚫 Sem Card',
+      topbarAvatarAria: 'Abrir Hub do Jogador (Nível {lvl} · {tier})',
+      topbarAvatarSummary: 'Nv. {lvl} · {tier}',
+      topbarLvlShort: 'Nv. {lvl}',
+      avatarModalKicker: 'Hub do Jogador',
+      avatarModalTitle: 'Avatar, Tiers & Conquistas',
+      avatarModalCloseAria: 'Fechar Hub do Jogador',
+      hubTabOverview: 'Resumo / Avatar',
+      hubTabTiers: '6 Tiers',
+      hubTabAchs: 'Conquistas ({n}/{total})',
       fxOptGlobalT0: '✨ UI: Global (Tier 0+)',
       fxOptMilestone: '🏆 UI: Marcos (T2/T4)',
       fxOptAvatar: '🎯 UI: Só Avatar',
@@ -500,8 +512,20 @@
       m_pixThanks: 'Thank you so much! Your support fuels new projects by Camis GameDev! 💚',
       cursorOn: '👾 Mini-Avatars: ON',
       cursorOff: '👾 Mini-Avatars: OFF',
+      topbarOptSticky: '📌 Topbar: Sticky',
+      topbarOptStatic: '📄 Topbar: Static',
       heroOptCompact: '🪶 Card: Compact',
       heroOptFull: '🛡️ Card: Full Hero',
+      heroOptNone: '🚫 No Card',
+      topbarAvatarAria: 'Open Player Hub (Level {lvl} · {tier})',
+      topbarAvatarSummary: 'Lv. {lvl} · {tier}',
+      topbarLvlShort: 'Lv. {lvl}',
+      avatarModalKicker: 'Player Hub',
+      avatarModalTitle: 'Avatar, Tiers & Achievements',
+      avatarModalCloseAria: 'Close Player Hub',
+      hubTabOverview: 'Summary / Avatar',
+      hubTabTiers: '6 Tiers',
+      hubTabAchs: 'Achievements ({n}/{total})',
       fxOptGlobalT0: '✨ UI: Global (Tier 0+)',
       fxOptMilestone: '🏆 UI: Milestones (T2/T4)',
       fxOptAvatar: '🎯 UI: Avatar Only',
@@ -583,6 +607,7 @@
     sfx: false,
     sfxKit: 'retro',
     cursorFx: true,
+    topbarMode: 'sticky',
     heroMode: 'compact',
     heroExpanded: false,
     fxScope: 'global-t0',
@@ -634,10 +659,15 @@
         ? parsed.disabledCelebrations.filter((id) => typeof id === 'string' && VALID_ACH_IDS.has(id))
         : [];
 
+      const validTopbar = parsed.topbarMode === 'static' ? 'static' : 'sticky';
+      const validHero = ['compact', 'full', 'none'].includes(parsed.heroMode) ? parsed.heroMode : 'compact';
+
       return {
         ...base,
         ...parsed,
         xp: loadedXp,
+        topbarMode: validTopbar,
+        heroMode: validHero,
         boss: parsed.boss?.steps ? parsed.boss : base.boss,
         quests: Array.isArray(parsed.quests) && parsed.quests.length === 3 ? parsed.quests : base.quests,
         pinnedTierIndex: pinned,
@@ -653,6 +683,7 @@
   let pendingCardsAfterTierModal = false;
   let pixJustCopied = false;
   let pixCopyTimer = null;
+  let activeHubTab = 'overview';
 
   async function copyPixKey() {
     if (navigator.clipboard?.writeText) {
@@ -701,6 +732,53 @@
   const getGlobalLevel = (xp) => 1 + Math.floor(xp / 65);
   const getComboMult = (count) => (count >= 4 ? 1.5 : count === 3 ? 1.3 : count === 2 ? 1.15 : 1);
   const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function getVisibleAvatarOrigin() {
+    if (!$('#avatarModal').hidden) return $('#heroCard');
+    if (state.heroMode !== 'none' && $('#topbarAvatarBtn')) return $('#topbarAvatarBtn');
+    if (!$('#cardsModal').hidden) return $('#cardsModal');
+    return $('#topbar');
+  }
+
+  function pulseAvatarFeedback() {
+    if (reducedMotion()) return;
+    [$('#avatarStage'), $('#topbarAvatarBtn')].forEach((el) => {
+      if (!el) return;
+      el.classList.remove('react-xp');
+      void el.offsetWidth;
+      el.classList.add('react-xp');
+      setTimeout(() => el.classList.remove('react-xp'), 340);
+    });
+  }
+
+  function setActiveHubTab(tab) {
+    activeHubTab = ['overview', 'tiers', 'achievements'].includes(tab) ? tab : 'overview';
+    const map = {
+      overview: { btn: $('#hubTabBtnOverview'), panel: $('#hubPanelOverview') },
+      tiers: { btn: $('#hubTabBtnTiers'), panel: $('#hubPanelTiers') },
+      achievements: { btn: $('#hubTabBtnAchs'), panel: $('#hubPanelAchs') }
+    };
+    Object.entries(map).forEach(([key, pair]) => {
+      const selected = key === activeHubTab;
+      pair.btn.setAttribute('aria-selected', String(selected));
+      pair.panel.hidden = !selected;
+    });
+  }
+
+  function openAvatarModal(tab = activeHubTab) {
+    if (state.heroMode === 'none') return;
+    setActiveHubTab(tab);
+    $('#avatarModal').hidden = false;
+    $('#topbarAvatarBtn').setAttribute('aria-expanded', 'true');
+    $('#avatarModalClose').focus();
+  }
+
+  function closeAvatarModal(restoreFocus = true) {
+    if ($('#avatarModal').hidden) return;
+    $('#avatarModal').hidden = true;
+    $('#topbarAvatarBtn').setAttribute('aria-expanded', 'false');
+    if (restoreFocus && state.heroMode !== 'none') $('#topbarAvatarBtn').focus();
+  }
 
   function setMascotSpeech(key, vars = {}) {
     state.mascotMsgKey = key;
@@ -1064,9 +1142,9 @@
     } else if (reward.id === 'supplies') {
       state.campfireCharges = Math.min(5, state.campfireCharges + 1);
       state.rerolls += 2;
-      applyProgress({ xpDelta: 50, originEl: $('#heroCard'), sfxName: 'conquista', skipBossDmg: true });
+      applyProgress({ xpDelta: 50, originEl: getVisibleAvatarOrigin(), sfxName: 'conquista', skipBossDmg: true });
     } else if (reward.id === 'jackpot') {
-      applyProgress({ xpDelta: 180, originEl: $('#heroCard'), sfxName: 'conquista', skipBossDmg: true });
+      applyProgress({ xpDelta: 180, originEl: getVisibleAvatarOrigin(), sfxName: 'conquista', skipBossDmg: true });
     }
   }
 
@@ -1132,6 +1210,7 @@
     document.documentElement.dataset.theme = state.dark ? 'dark' : 'light';
     document.documentElement.dataset.brand = state.brand;
     document.body.dataset.tier = String(tierIdx);
+    document.body.dataset.topbar = state.topbarMode || 'sticky';
     document.body.dataset.hero = state.heroMode || 'compact';
     document.body.dataset.fxScope = state.fxScope || 'global-t0';
     document.body.dataset.campfire = String(Boolean(state.campfireActive));
@@ -1162,6 +1241,7 @@
     $('#cursorFxToggle').textContent = state.cursorFx ? t('cursorOn') : t('cursorOff');
     $('#cursorFxToggle').setAttribute('aria-pressed', String(state.cursorFx));
     $('#cursorWorld').hidden = !state.cursorFx;
+    $('#topbarModeSelect').value = state.topbarMode || 'sticky';
     $('#heroModeSelect').value = state.heroMode || 'compact';
     $('#fxScopeSelect').value = state.fxScope || 'global-t0';
     $('#heroDetailsToggle').textContent = state.heroExpanded ? t('heroCollapseBtn') : t('heroExpandBtn');
@@ -1238,6 +1318,32 @@
     const subIdx = Math.min(SUBLEVELS_PER_TIER, Math.floor((pct / 100) * SUBLEVELS_PER_TIER) + 1);
 
     document.body.dataset.goal = pct >= 90 ? 'imminent' : pct >= 75 ? 'near' : 'normal';
+    const globalLvl = getGlobalLevel(state.xp);
+    const tierName = t(`tier_${tier.id}`);
+
+    // Mini-Avatar HUD na Barra Superior + Controle de Visibilidade (Sem Card)
+    const topbarAvatarBtn = $('#topbarAvatarBtn');
+    if (state.heroMode === 'none') {
+      topbarAvatarBtn.hidden = true;
+      closeAvatarModal(false);
+    } else {
+      topbarAvatarBtn.hidden = false;
+      topbarAvatarBtn.setAttribute('aria-label', t('topbarAvatarAria', { lvl: globalLvl, tier: tierName }));
+      $('#topbarAvatarMascot').innerHTML = mascotSVG(tierIdx);
+      $('#topbarAvatarRing').classList.toggle('has-aura', Boolean(bestBySlot.aura));
+      $('#topbarLockDot').hidden = !xpLocked;
+      $('#topbarAvatarLabel').textContent = t('topbarAvatarSummary', { lvl: globalLvl, tier: tierName });
+      $('#topbarLevelMobile').textContent = t('topbarLvlShort', { lvl: globalLvl });
+      $('#topbarXpFill').style.width = `${pct.toFixed(1)}%`;
+      $('#topbarXpFill').classList.toggle('is-locked', xpLocked);
+    }
+
+    $('#avatarModalClose').setAttribute('aria-label', t('avatarModalCloseAria'));
+    $('#hubTabBtnOverview').textContent = t('hubTabOverview');
+    $('#hubTabBtnTiers').textContent = xpLocked ? `🔒 ${t('hubTabTiers')}` : t('hubTabTiers');
+    $('#hubTabBtnAchs').textContent = t('hubTabAchs', { n: unlocked.length, total: ACHIEVEMENTS.length });
+    setActiveHubTab(activeHubTab);
+
     $('#xpCurrent').textContent = `${state.xp.toLocaleString()} XP`;
     $('#xpGoal').textContent = xpLocked
       ? t('xpLockedGoalTxt', { cur: t(`tier_${tier.id}`), max: t(`tier_${TIERS[unlockedTierIdx].id}`) })
@@ -1529,9 +1635,7 @@
       const label = isCrit ? `💥 +${finalXp} XP (2x!)` : `+${finalXp} XP`;
       spawnFloatingText(label, originEl, foilPills);
       spawnFieldGems(originEl, Math.min(28, Math.max(8, Math.round(finalXp / 6))));
-      const stage = $('#avatarStage');
-      stage.classList.add('react-xp');
-      setTimeout(() => stage.classList.remove('react-xp'), 260);
+      pulseAvatarFeedback();
     }
 
     let leveledUp = false;
@@ -1559,9 +1663,7 @@
     saveState();
     render();
     playSfx('clique');
-    const stage = $('#avatarStage');
-    stage.classList.add('react-xp');
-    setTimeout(() => stage.classList.remove('react-xp'), 260);
+    pulseAvatarFeedback();
   };
   $('#avatarFrame').addEventListener('click', petMascot);
   $('#avatarFrame').addEventListener('keydown', (e) => {
@@ -1735,7 +1837,7 @@
     }
 
     if (e.target.id === 'resetDemoBtn') {
-      const preserved = { lang: state.lang, dark: state.dark, brand: state.brand, sfx: state.sfx, sfxKit: state.sfxKit, cursorFx: state.cursorFx, heroMode: state.heroMode, fxScope: state.fxScope };
+      const preserved = { lang: state.lang, dark: state.dark, brand: state.brand, sfx: state.sfx, sfxKit: state.sfxKit, cursorFx: state.cursorFx, topbarMode: state.topbarMode, heroMode: state.heroMode, fxScope: state.fxScope };
       state = { ...defaultState(), ...preserved };
       saveState();
       render();
@@ -1797,8 +1899,41 @@
     playSfx('clique');
   });
 
+  $('#topbarModeSelect').addEventListener('change', (e) => {
+    state.topbarMode = e.target.value;
+    saveState();
+    render();
+    playSfx('clique');
+  });
+
+  $('#topbarAvatarBtn').addEventListener('click', () => {
+    if ($('#avatarModal').hidden) openAvatarModal();
+    else closeAvatarModal();
+    playSfx('clique');
+  });
+
+  $('#avatarModalClose').addEventListener('click', () => {
+    closeAvatarModal();
+    playSfx('clique');
+  });
+
+  $('#avatarModal').addEventListener('click', (e) => {
+    if (e.target.id === 'avatarModal') {
+      closeAvatarModal();
+      playSfx('clique');
+    }
+  });
+
+  $('.avatar-hub-tabs').addEventListener('click', (e) => {
+    const tabBtn = e.target.closest('[data-hub-tab]');
+    if (!tabBtn) return;
+    setActiveHubTab(tabBtn.dataset.hubTab);
+    playSfx('clique');
+  });
+
   $('#heroModeSelect').addEventListener('change', (e) => {
     state.heroMode = e.target.value;
+    if (state.heroMode === 'none') closeAvatarModal(false);
     saveState();
     render();
     playSfx('clique');
@@ -1840,6 +1975,8 @@
     if (e.key === 'Escape') {
       if (!$('#tierModal').hidden) closeTierModal();
       else if (!$('#cardsModal').hidden && !$('#cardsModalClose').hidden) closeCardsModal();
+      else if (!$('#hordeModal').hidden) closeHordeModal();
+      else if (!$('#avatarModal').hidden) closeAvatarModal();
     }
   });
 
@@ -1859,11 +1996,7 @@
     playSfx('moeda');
     pushToast(t('toastPixCopied'));
     spawnFloatingText('💚 Pix!', btn, true);
-    if (!reducedMotion()) {
-      const stage = $('#avatarStage');
-      stage.classList.add('react-xp');
-      setTimeout(() => stage.classList.remove('react-xp'), 260);
-    }
+    pulseAvatarFeedback();
   });
 
   // Cursor Spotlight interativo em TODOS os cards e subcards (delegação global)

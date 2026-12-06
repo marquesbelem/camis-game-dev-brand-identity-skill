@@ -2,11 +2,11 @@
 
 Ao gerar ou atualizar qualquer solução com a skill, verifique:
 
-1. [ ] **[Sempre]** As perguntas iniciais de **Identidade Visual (Tema, Modo, Idioma e Apoio via Pix)** e **Gamificação (Objetivo, Segmento, Fontes de XP/Conquistas, Formato do Card do Avatar e Alcance Visual na UI)** foram realizadas ou acordadas com o usuário?
+1. [ ] **[Sempre]** As perguntas iniciais de **Identidade Visual (Tema, Modo, Idioma, Apoio via Pix e Comportamento da Barra Superior `topbarMode`)** e **Gamificação (Objetivo, Segmento, Fontes de XP/Conquistas, Formato do Card do Avatar em Popup e Alcance Visual na UI)** foram realizadas ou acordadas com o usuário?
 2. [ ] **[Sempre]** O **Tema Claro** é o padrão visual, com o **Tema Escuro** tratado como suporte/toggle opcional?
 3. [ ] **[Sempre]** Todos os botões, cards e contêineres possuem **cantos arredondados generosos**?
 4. [ ] **[Sempre]** O rodapé contém obrigatoriamente a assinatura `Desenvolvido por` / `Developed by` Camis GameDev (conforme o idioma) com link para `http://cmbelem.vercel.app/`?
-5. [ ] **[Sempre]** O sistema inclui XP, conquistas (com toggle individual de ativar/desativar nas desbloqueadas), a **progressão visual por tiers (`references/xp-tiers.md`)** com seleção de tier anterior bloqueando XP até retornar ao último desbloqueado, o **formato escolhido do Card do Avatar (Simplificado ou Completo)** e os **loops ativos de gameplay escolhidos** (respeitando a modularidade caso algum módulo como Boss Fight seja omitido)?
+5. [ ] **[Sempre]** A barra superior respeita `topbarMode` (`sticky` com blur ou `static`). Quando `avatarCardFormat` é `simplified` ou `full-hero`, o **mini-avatar HUD** aparece no canto direito da barra superior, pulsa ao ganhar XP e abre o **Hub do Jogador (Card do Avatar + abas de 6 Tiers e Conquistas)** em **popup modal centralizado** (`✕`, `Esc`, clique fora), mantendo apenas os `gameplayModules` escolhidos, toggle individual nas conquistas desbloqueadas e trava de XP ao selecionar tier anterior; quando `avatarCardFormat == "none"`, nem o mini-avatar nem o popup são renderizados?
 6. [ ] **[Se `tierVisualScope != "avatar-only"`]** Títulos display usam *Foil Shimmer* com contraste adequado em Light/Dark e **todos os cards principais e subcards** recebem bordas/glow por tier e hover *Cursor Spotlight + Card Sheen* via delegação global de pointer (desativando varreduras em `prefers-reduced-motion: reduce` e ocultando o *spotlight* e o rastro de gemas ao desativar `cursorFx`)?
 7. [ ] **[Sempre]** O código e a solução respeitam a tecnologia solicitada pelo usuário, sem forçar ferramentas não requisitadas?
 8. [ ] **[Sempre]** O idioma (PT, EN ou PT+EN) foi definido, sem strings hardcoded, com paridade de chaves, alternador (se bilíngue) e rodapé traduzido?

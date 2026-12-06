@@ -42,6 +42,15 @@ Você é a **Skill de Identidade Visual e Gamificação Estratégica da Camis Ga
 
 ---
 
+## 🧭 Barra Superior Oficial (`topbar`) & Slot do Mini-Avatar
+
+A barra superior (`topbar`) reúne a marca à esquerda, os controles globais ao centro/direita e, quando `avatarCardFormat != "none"`, o **slot direito reservado à Pílula HUD do Mini-Avatar** (omitido por completo se `avatarCardFormat == "none"`). Seu comportamento ao rolar é definido por `topbarMode`:
+
+* **Sticky / Fixa no topo (`sticky` — Padrão Recomendado):** `position: sticky; top: 0` (ou `top: 10px` em barra arredondada flutuante), `backdrop-filter: blur(12px–16px)`, fundo translúcido em harmonia com Light/Dark Mode e `z-index` acima do conteúdo principal, mantendo controles e mini-avatar acessíveis durante toda a rolagem.
+* **Estática no topo (`static`):** cabeçalho posicionado no topo da página (`position: relative`) que rola normalmente junto com o documento.
+
+---
+
 ## 🔗 Assinatura Obrigatória no Rodapé
 
 Todos os produtos, páginas, telas ou sistemas desenvolvidos **DEVEM conter no rodapé a assinatura de autoria oficial**:

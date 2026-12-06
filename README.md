@@ -25,9 +25,10 @@ flowchart LR
     B --> B3["Elementos Arredondados (Cards e Botões)"]
     B --> B4["Rodapé Obrigatório: cmbelem.vercel.app"]
     B --> B5["Apoio via Pix Opcional (camisgamedev@gmail.com)"]
+    B --> B6["Barra Superior: Sticky ou Estática"]
 
     C --> C1["Diagnóstico de Objetivo, Segmento & Modularidade"]
-    C --> C2["Card do Avatar: Simplificado ou Completo"]
+    C --> C2["Mini-Avatar na Barra + Hub em Popup (Simplificado, Completo ou Sem Card)"]
     C --> C3["Foil Shimmer & Hover Spotlight/Sheen Global"]
     C --> C4["Mecânicas Práticas (XP, Streaks, Badges, Horda)"]
 
@@ -94,9 +95,9 @@ Antes de escrever qualquer linha de código ou layout, a skill realiza as seguin
 
 3️⃣ Quais fontes de XP, conquistas e módulos de gameplay sustentarão a progressão?
 
-4️⃣ Qual formato de Card do Avatar adotar? (Simplificado ou Herói Completo)
+4️⃣ Qual formato de Card do Avatar / Hub do Jogador adotar? (Popup Simplificado, Popup Completo ou Sem Card — aberto pelo mini-avatar na barra superior)
 
-5️⃣ Qual alcance visual dos Tiers na UI? (Global desde Tier 0 | Global por Marcos T2/T4 | Só no Avatar)
+5️⃣ Qual comportamento da Barra Superior (Sticky ou Estática) e alcance visual dos Tiers na UI? (Global desde Tier 0 | Global por Marcos T2/T4 | Só no Avatar)
 ```
 
 ### ✨ Progressão Visual por XP (sem arquétipos)
@@ -112,7 +113,7 @@ A gamificação é guiada **somente por XP e conquistas** — a interface funcio
 | **4 · Diamante** | `1.500 – 2.999 XP` | Orbes de luz ambiente no fundo e feixe *sheen* nos cards | Estágio 4 + Selo Duplo |
 | **5 · Lendário** | `3.000+ XP` | Moldura *conic-gradient* viva, constelação e **Estrelas de Prestígio** (`+500 XP`) | Estágio 5 + Coroa |
 
-* **Formatos do Card do Avatar:** Escolha no onboarding entre **Card Simplificado** (faixa horizontal enxuta com miniatura inline do próximo tier e gaveta recolhida — ideal para apps com conteúdo principal próprio) ou **Card Herói Completo** (dashboard RPG expandido).
+* **Mini-Avatar HUD na Barra Superior & Hub do Jogador em Popup:** Quando ativo (`Simplificado` ou `Completo`), um **mini-avatar padrão** no canto direito da barra superior (com moldura do tier, nível e micro-barra de XP que pulsa ao ganhar XP) abre um **popup modal centralizado** reunindo o **Card do Avatar + abas de 6 Tiers e Conquistas**, deixando a tela principal livre para o conteúdo do app. Caso o usuário escolha **Sem Card (`none`)**, nem o mini-avatar nem o popup são exibidos. A barra superior também é configurável entre **Sticky (com blur)** ou **Estática**.
 * **Alcance Visual Global na UI (Foil Shimmer + Hover em Cards & Subcards):** Opcionalmente aplicado a todo o projeto — de forma **progressiva desde o Tier 0** ou **desbloqueado por marcos (T2 Ouro / T4 Diamante)** — propagando tipografia *Foil Shimmer* (com contraste dedicado para Claro/Escuro), bordas/glow evolutivos e *Hover Cursor Spotlight + Card Sheen* para **todos os cards principais e subcards**.
 * **Subníveis & Prestígio Infinito:** Cada tier possui subníveis visíveis (`•••◦`) e o endgame em *Lendário* continua concedendo Estrelas de Prestígio (`★1, ★2...`).
 * **4 Slots Cosméticos com Toggle Individual (Conquistas):** Título Honorífico, Aura do Avatar, Selo de Canto (*Card Crest*) e Celebração Especial — equipados automaticamente ao desbloquear, podendo **ativar e desativar cada conquista desbloqueada diretamente na seção de conquistas** com persistência automática e efeito imediato na interface.
@@ -153,7 +154,8 @@ A skill pode ser utilizada para construir soluções em qualquer linguagem ou te
 ├── 📄 plugin.json            <- Manifesto do plugin Antigravity (/cami-init e /cami-update)
 ├── 📁 skills/                <- Slash commands dedicados
 │   ├── 📁 cami-init/         <- /cami-init: onboarding em 2 etapas + aplicação completa
-│   └── 📁 cami-update/       <- /cami-update: atualização incremental econômica em tokens
+│   ├── 📁 cami-update/       <- /cami-update: atualização incremental econômica em tokens
+│   └── 📁 cami-update-topbar/ <- /cami-update-topbar: atualiza barra superior + mini-avatar em popup
 ├── 📁 references/            <- Módulos independentes carregados sob demanda
 │   ├── 📄 onboarding.md      <- Perguntas estruturadas + @onboarding-key canônicas
 │   ├── 📄 visual-core.md     <- 3 temas, Light/Dark, cantos arredondados, rodapé e tom de voz
