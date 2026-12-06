@@ -1,6 +1,6 @@
 ---
 name: cami-brand-identity
-description: Identidade visual, tokens de design e motor de gamificação estratégica para a marca Camis GameDev. Aplica a identidade da marca (padrão Tema Claro com suporte a Escuro, botões e cards arredondados, assinatura no rodapé e seção opcional de apoio via Pix) e orienta a concepção e implementação de gamificação baseada em XP e conquistas (objetivos, segmentos, Card do Avatar Simplificado ou Completo, tipografia Foil Shimmer e hover spotlight/sheen por tier em todo o projeto), totalmente agnóstica a linguagem, framework ou plataforma.
+description: Identidade visual, tokens de design e motor de gamificação estratégica para a marca Camis GameDev. Aplica a identidade da marca (padrão Tema Claro com suporte a Escuro, botões e cards arredondados, barra superior Sticky/Estática com mini-avatar HUD, assinatura no rodapé e seção opcional de apoio via Pix) e orienta a concepção e implementação de gamificação baseada em XP e conquistas (objetivos, segmentos, Hub do Jogador em popup modal com Card do Avatar Simplificado, Completo ou Sem Card, tipografia Foil Shimmer e hover spotlight/sheen por tier em todo o projeto), totalmente agnóstica a linguagem, framework ou plataforma.
 ---
 
 # 🎯 Camis GameDev Identity & Gamification Engine
@@ -13,6 +13,7 @@ Skill oficial de **Identidade Visual e Gamificação Estratégica da Camis GameD
 
 * **Aplicar do zero em um projeto (`/cami-init`):** Siga [`skills/cami-init/SKILL.md`](./skills/cami-init/SKILL.md). Conduz o onboarding em 2 etapas agrupadas, carrega apenas os módulos escolhidos e registra `.agents/cami-brand.json`.
 * **Atualizar projeto existente (`/cami-update`):** Siga [`skills/cami-update/SKILL.md`](./skills/cami-update/SKILL.md). Compara localmente o commit salvo em `.agents/cami-brand.json` contra o `HEAD` atual desta skill via [`scripts/cami_sync.py`](./scripts/cami_sync.py), ignora módulos inativos, lê apenas o `git diff` relevante e edita diretamente os arquivos mapeados (com **Modo Bootstrap Inteligente** caso o projeto antigo ainda não tenha `.agents/cami-brand.json`).
+* **Atualizar apenas a Barra Superior & Mini-Avatar (`/cami-update-topbar` ou `/cami-update topbar`):** Siga [`skills/cami-update-topbar/SKILL.md`](./skills/cami-update-topbar/SKILL.md). Pergunta entre barra superior `sticky` ou `static`, adiciona/atualiza o mini-avatar HUD na barra superior (quando ativo) e garante o Card do Avatar / Hub do Jogador em popup modal centralizado sem tocar no restante do projeto.
 
 ---
 

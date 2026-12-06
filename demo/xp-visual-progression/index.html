@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 
-<body data-tier="0" data-goal="normal">
+<body data-tier="0" data-goal="normal" data-topbar="sticky" data-hero="compact">
   <!-- Palco de Jogo Evolutivo (Cenário 2.5D + Sprites + Luz Volumétrica) -->
   <div class="ambient-bg" aria-hidden="true">
     <span class="orb orb-1"></span>
@@ -20,7 +20,7 @@
   </div>
 
   <!-- Cabeçalho global com controles da identidade Camis GameDev -->
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="brand-cluster">
       <img id="brandLogo" class="brand-logo" alt="Camis GameDev" src="">
       <div class="brand-meta">
@@ -40,9 +40,15 @@
       <button type="button" id="langToggle" class="pill-btn" aria-label="Idioma / Language">PT | EN</button>
       <button type="button" id="cursorFxToggle" class="pill-btn" aria-pressed="true"></button>
 
+      <select id="topbarModeSelect" class="pill-select" aria-label="Modo da Barra Superior">
+        <option value="sticky" data-i18n="topbarOptSticky"></option>
+        <option value="static" data-i18n="topbarOptStatic"></option>
+      </select>
+
       <select id="heroModeSelect" class="pill-select" aria-label="Card do Avatar">
         <option value="compact" data-i18n="heroOptCompact"></option>
         <option value="full" data-i18n="heroOptFull"></option>
+        <option value="none" data-i18n="heroOptNone"></option>
       </select>
 
       <select id="fxScopeSelect" class="pill-select" aria-label="Alcance Visual UI">
@@ -59,97 +65,24 @@
         </select>
       </div>
     </nav>
+
+    <!-- Mini-Avatar Padrão (Pílula HUD) para abrir o Hub do Jogador em Popup -->
+    <button type="button" id="topbarAvatarBtn" class="topbar-avatar-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="avatarModal">
+      <span class="topbar-avatar-ring" id="topbarAvatarRing">
+        <span class="topbar-avatar-mascot" id="topbarAvatarMascot" aria-hidden="true"></span>
+        <span class="topbar-lock-dot" id="topbarLockDot" hidden aria-hidden="true">🔒</span>
+      </span>
+      <span class="topbar-avatar-meta">
+        <span class="topbar-avatar-label" id="topbarAvatarLabel"></span>
+        <span class="topbar-xp-track" aria-hidden="true">
+          <span class="topbar-xp-fill" id="topbarXpFill"></span>
+        </span>
+      </span>
+      <span class="topbar-level-mobile" id="topbarLevelMobile"></span>
+    </button>
   </header>
 
   <main class="container">
-    <!-- Card Herói: Troféu Vivo -->
-    <section class="card hero-card" id="heroCard" aria-live="polite">
-      <div class="hero-aurora" aria-hidden="true"></div>
-      <div class="hero-constellation" aria-hidden="true"></div>
-      <img id="cardCrest" class="card-crest" alt="" aria-hidden="true">
-
-      <div class="hero-layout">
-        <!-- Anel do Avatar Evolutivo (clicável para interagir com o mascote) -->
-        <div class="avatar-stage" id="avatarStage">
-          <div class="avatar-aura" aria-hidden="true"></div>
-          <div class="avatar-frame" id="avatarFrame" role="button" tabindex="0" aria-label="Interagir com mascote">
-            <div class="avatar-mascot" id="avatarMascot"></div>
-          </div>
-          <img id="avatarSymbol" class="avatar-symbol" alt="" aria-hidden="true">
-          <span class="level-chip" id="levelChip"></span>
-        </div>
-
-        <!-- Dados de Tier, Balão do Mascote, Barra de XP e Meta Diária -->
-        <div class="hero-info">
-          <div class="mascot-bubble" id="mascotBubble" role="status"></div>
-
-          <div class="hero-badges">
-            <span class="tier-pill" id="tierBadge"></span>
-            <span class="xp-lock-pill" id="xpLockPill" hidden></span>
-            <span class="honor-pill" id="honorPill" hidden></span>
-            <span class="prestige-pill" id="prestigePill" hidden></span>
-            <span class="streak-pill" id="streakPill"></span>
-            <span class="combo-pill" id="comboPill" hidden></span>
-            <span class="overdrive-pill" id="overdrivePill" hidden></span>
-            <span class="campfire-pill" id="campfirePill" hidden></span>
-          </div>
-
-          <h2 class="tier-heading tier-foil-title" id="tierHeading"></h2>
-          <p class="tier-subtitle" id="tierSubtitle"></p>
-
-          <!-- Barra de XP com subníveis -->
-          <div class="xp-block">
-            <div class="xp-header">
-              <span class="xp-current" id="xpCurrent"></span>
-              <span class="xp-goal-wrap">
-                <span class="xp-goal" id="xpGoal"></span>
-                <span class="compact-next-thumb" id="compactNextThumb" aria-hidden="true"></span>
-              </span>
-            </div>
-            <div class="xp-bar" role="progressbar" id="xpBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <div class="xp-fill" id="xpFill">
-                <span class="xp-spark" aria-hidden="true"></span>
-              </div>
-            </div>
-            <div class="sublevel-row">
-              <span class="sublevel-label" id="sublevelLabel"></span>
-              <div class="sublevel-dots" id="sublevelDots" aria-hidden="true"></div>
-            </div>
-          </div>
-
-          <!-- Barra de Meta Diária (75% Garantido / 100% 3 Cartas) + Modo Fogueira -->
-          <div class="daily-block" id="dailyBlock">
-            <div class="daily-head">
-              <span class="daily-label" id="dailyLabel"></span>
-              <span class="daily-status" id="dailyStatus"></span>
-            </div>
-            <div class="daily-track">
-              <div class="daily-fill" id="dailyFill"></div>
-              <span class="daily-mark mark-75" title="75%">75%</span>
-              <span class="daily-mark mark-100" title="100%">100%</span>
-            </div>
-            <div class="daily-actions">
-              <button type="button" id="campfireBtn" class="campfire-btn"></button>
-              <button type="button" id="newDayBtn" class="sandbox-pill" hidden></button>
-              <button type="button" id="heroDetailsToggle" class="sandbox-pill hero-details-toggle" aria-expanded="false"></button>
-            </div>
-          </div>
-
-          <!-- Painel de Camadas Visuais Cumulativas -->
-          <div class="layers-strip" id="layersStrip"></div>
-        </div>
-
-        <!-- Card de Prévia do Próximo Tier -->
-        <aside class="next-preview subcard" id="nextPreview">
-          <div class="next-thumb" id="nextThumb" aria-hidden="true"></div>
-          <div class="next-copy">
-            <span class="next-kicker" id="nextKicker"></span>
-            <strong class="next-title" id="nextTitle"></strong>
-            <span class="next-desc" id="nextDesc"></span>
-          </div>
-        </aside>
-      </div>
-    </section>
 
     <!-- Banner do Modo Horda (.io x Vampire Survivors) -->
     <section class="card horde-launcher-card" id="hordeLauncher">
@@ -267,33 +200,6 @@
       </div>
     </section>
 
-    <!-- Trilha dos 6 Tiers -->
-    <section class="card">
-      <div class="section-head">
-        <div>
-          <h2 class="tier-foil-title" data-i18n="tiersTitle"></h2>
-          <p class="muted" data-i18n="tiersSub"></p>
-        </div>
-      </div>
-      <div class="xp-lock-banner" id="xpLockBanner" hidden></div>
-      <div class="tiers-grid" id="tiersGrid"></div>
-    </section>
-
-    <!-- Grade de 8 Conquistas (4 Slots Cosméticos Automáticos) -->
-    <section class="card">
-      <div class="section-head">
-        <div>
-          <h2 class="tier-foil-title" data-i18n="achsTitle"></h2>
-          <p class="muted" data-i18n="achsSub"></p>
-        </div>
-        <div class="ach-counters">
-          <span class="ach-active-pill" id="achActiveCounter"></span>
-          <span class="ach-counter" id="achCounter"></span>
-        </div>
-      </div>
-      <div class="achs-grid" id="achsGrid"></div>
-    </section>
-
     <!-- Card Compacto de Apoiar com Pix (Opcional do Onboarding — Ativo na Demo Autoral) -->
     <section class="card pix-support-card" id="pixSupportCard" aria-labelledby="pixTitle">
       <div class="pix-support-layout">
@@ -317,6 +223,146 @@
   <div id="toastStack" class="toast-stack" role="status" aria-live="polite"></div>
   <canvas id="gemCanvas" class="gem-canvas" aria-hidden="true"></canvas>
   <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Popup Modal Centralizado: Hub do Jogador (Card do Avatar + 6 Tiers + Conquistas) -->
+  <div id="avatarModal" class="modal-backdrop avatar-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="avatarModalTitle" hidden>
+    <div class="modal-card avatar-modal-shell">
+      <div class="avatar-modal-head">
+        <div class="avatar-modal-title-wrap">
+          <span class="modal-kicker" data-i18n="avatarModalKicker"></span>
+          <h2 id="avatarModalTitle" class="avatar-modal-title tier-foil-title" data-i18n="avatarModalTitle"></h2>
+        </div>
+
+        <div class="avatar-hub-tabs" role="tablist" aria-label="Hub do Jogador">
+          <button type="button" role="tab" class="avatar-hub-tab" id="hubTabBtnOverview" data-hub-tab="overview" aria-selected="true" aria-controls="hubPanelOverview"></button>
+          <button type="button" role="tab" class="avatar-hub-tab" id="hubTabBtnTiers" data-hub-tab="tiers" aria-selected="false" aria-controls="hubPanelTiers"></button>
+          <button type="button" role="tab" class="avatar-hub-tab" id="hubTabBtnAchs" data-hub-tab="achievements" aria-selected="false" aria-controls="hubPanelAchs"></button>
+        </div>
+
+        <button type="button" id="avatarModalClose" class="pill-btn avatar-modal-close" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="avatar-modal-body">
+        <!-- Aba 1: Resumo / Card do Avatar -->
+        <div id="hubPanelOverview" class="avatar-hub-panel" role="tabpanel" aria-labelledby="hubTabBtnOverview">
+          <section class="card hero-card" id="heroCard" aria-live="polite">
+            <div class="hero-aurora" aria-hidden="true"></div>
+            <div class="hero-constellation" aria-hidden="true"></div>
+            <img id="cardCrest" class="card-crest" alt="" aria-hidden="true">
+
+            <div class="hero-layout">
+              <!-- Anel do Avatar Evolutivo (clicável para interagir com o mascote) -->
+              <div class="avatar-stage" id="avatarStage">
+                <div class="avatar-aura" aria-hidden="true"></div>
+                <div class="avatar-frame" id="avatarFrame" role="button" tabindex="0" aria-label="Interagir com mascote">
+                  <div class="avatar-mascot" id="avatarMascot"></div>
+                </div>
+                <img id="avatarSymbol" class="avatar-symbol" alt="" aria-hidden="true">
+                <span class="level-chip" id="levelChip"></span>
+              </div>
+
+              <!-- Dados de Tier, Balão do Mascote, Barra de XP e Meta Diária -->
+              <div class="hero-info">
+                <div class="mascot-bubble" id="mascotBubble" role="status"></div>
+
+                <div class="hero-badges">
+                  <span class="tier-pill" id="tierBadge"></span>
+                  <span class="xp-lock-pill" id="xpLockPill" hidden></span>
+                  <span class="honor-pill" id="honorPill" hidden></span>
+                  <span class="prestige-pill" id="prestigePill" hidden></span>
+                  <span class="streak-pill" id="streakPill"></span>
+                  <span class="combo-pill" id="comboPill" hidden></span>
+                  <span class="overdrive-pill" id="overdrivePill" hidden></span>
+                  <span class="campfire-pill" id="campfirePill" hidden></span>
+                </div>
+
+                <h2 class="tier-heading tier-foil-title" id="tierHeading"></h2>
+                <p class="tier-subtitle" id="tierSubtitle"></p>
+
+                <!-- Barra de XP com subníveis -->
+                <div class="xp-block">
+                  <div class="xp-header">
+                    <span class="xp-current" id="xpCurrent"></span>
+                    <span class="xp-goal-wrap">
+                      <span class="xp-goal" id="xpGoal"></span>
+                      <span class="compact-next-thumb" id="compactNextThumb" aria-hidden="true"></span>
+                    </span>
+                  </div>
+                  <div class="xp-bar" role="progressbar" id="xpBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="xp-fill" id="xpFill">
+                      <span class="xp-spark" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                  <div class="sublevel-row">
+                    <span class="sublevel-label" id="sublevelLabel"></span>
+                    <div class="sublevel-dots" id="sublevelDots" aria-hidden="true"></div>
+                  </div>
+                </div>
+
+                <!-- Barra de Meta Diária (75% Garantido / 100% 3 Cartas) + Modo Fogueira -->
+                <div class="daily-block" id="dailyBlock">
+                  <div class="daily-head">
+                    <span class="daily-label" id="dailyLabel"></span>
+                    <span class="daily-status" id="dailyStatus"></span>
+                  </div>
+                  <div class="daily-track">
+                    <div class="daily-fill" id="dailyFill"></div>
+                    <span class="daily-mark mark-75" title="75%">75%</span>
+                    <span class="daily-mark mark-100" title="100%">100%</span>
+                  </div>
+                  <div class="daily-actions">
+                    <button type="button" id="campfireBtn" class="campfire-btn"></button>
+                    <button type="button" id="newDayBtn" class="sandbox-pill" hidden></button>
+                    <button type="button" id="heroDetailsToggle" class="sandbox-pill hero-details-toggle" aria-expanded="false"></button>
+                  </div>
+                </div>
+
+                <!-- Painel de Camadas Visuais Cumulativas -->
+                <div class="layers-strip" id="layersStrip"></div>
+              </div>
+
+              <!-- Card de Prévia do Próximo Tier -->
+              <aside class="next-preview subcard" id="nextPreview">
+                <div class="next-thumb" id="nextThumb" aria-hidden="true"></div>
+                <div class="next-copy">
+                  <span class="next-kicker" id="nextKicker"></span>
+                  <strong class="next-title" id="nextTitle"></strong>
+                  <span class="next-desc" id="nextDesc"></span>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </div>
+
+        <!-- Aba 2: Trilha dos 6 Tiers -->
+        <div id="hubPanelTiers" class="avatar-hub-panel" role="tabpanel" aria-labelledby="hubTabBtnTiers" hidden>
+          <div class="section-head">
+            <div>
+              <h3 class="tier-foil-title" data-i18n="tiersTitle"></h3>
+              <p class="muted" data-i18n="tiersSub"></p>
+            </div>
+          </div>
+          <div class="xp-lock-banner" id="xpLockBanner" hidden></div>
+          <div class="tiers-grid" id="tiersGrid"></div>
+        </div>
+
+        <!-- Aba 3: Conquistas & 4 Slots Cosméticos -->
+        <div id="hubPanelAchs" class="avatar-hub-panel" role="tabpanel" aria-labelledby="hubTabBtnAchs" hidden>
+          <div class="section-head">
+            <div>
+              <h3 class="tier-foil-title" data-i18n="achsTitle"></h3>
+              <p class="muted" data-i18n="achsSub"></p>
+            </div>
+            <div class="ach-counters">
+              <span class="ach-active-pill" id="achActiveCounter"></span>
+              <span class="ach-counter" id="achCounter"></span>
+            </div>
+          </div>
+          <div class="achs-grid" id="achsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal de Cerimônia de Tier-Up -->
   <div id="tierModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>

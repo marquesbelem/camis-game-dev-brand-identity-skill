@@ -85,6 +85,8 @@
   /* Trilha dos 6 Tiers */
   --modal-avatar-size: 84px;
   /* Modal de subida de tier */
+  --topbar-avatar-size: 38px;
+  /* Mini-avatar HUD na barra superior */
 }
 
 [data-theme="dark"] {
@@ -372,9 +374,183 @@ body[data-tier="5"] .hud-corners span {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   padding: 20px 0 14px;
   flex-wrap: wrap;
+}
+
+body[data-topbar="sticky"] .topbar {
+  position: sticky;
+  top: 10px;
+  z-index: 25;
+  padding: 12px 18px;
+  margin: 10px auto 12px;
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+body[data-topbar="static"] .topbar {
+  position: relative;
+  z-index: 2;
+  padding: 20px 0 14px;
+}
+
+/* Pílula HUD do Mini-Avatar na Barra Superior */
+.topbar-avatar-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px 5px 6px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid color-mix(in srgb, var(--tier-secondary) 55%, var(--line));
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  box-shadow: 0 4px 16px var(--tier-glow);
+  transition: transform 0.18s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.topbar-avatar-btn[hidden],
+body[data-hero="none"] .topbar-avatar-btn {
+  display: none;
+}
+
+.topbar-avatar-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px var(--tier-glow-strong);
+  border-color: var(--tier-secondary);
+}
+
+.topbar-avatar-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.topbar-avatar-btn.react-xp {
+  animation: topbarAvatarPulse 0.36s ease;
+}
+
+@keyframes topbarAvatarPulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.07); box-shadow: 0 0 22px var(--tier-glow-strong); }
+  100% { transform: scale(1); }
+}
+
+.topbar-avatar-ring {
+  position: relative;
+  width: var(--topbar-avatar-size);
+  height: var(--topbar-avatar-size);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--surface-alt), var(--surface-alt)) padding-box,
+    linear-gradient(135deg, var(--tier-primary), var(--tier-secondary), var(--tier-tertiary)) border-box;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tier-glow) 60%, transparent);
+}
+
+body[data-tier="5"] .topbar-avatar-ring {
+  background:
+    linear-gradient(var(--surface-alt), var(--surface-alt)) padding-box,
+    conic-gradient(from 0deg, #F59E0B, #22D3EE, #3B82F6, #A855F7, #EC4899, #F59E0B) border-box;
+}
+
+.topbar-avatar-ring.has-aura {
+  box-shadow: 0 0 14px var(--tier-glow-strong);
+}
+
+.topbar-avatar-mascot {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+}
+
+.topbar-avatar-mascot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.topbar-lock-dot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 9px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.topbar-lock-dot[hidden] {
+  display: none;
+}
+
+.topbar-avatar-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.topbar-avatar-label {
+  font: 700 0.78rem/1 "Ubuntu", sans-serif;
+  white-space: nowrap;
+}
+
+.topbar-xp-track {
+  width: 84px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.topbar-xp-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--tier-primary), var(--tier-secondary), var(--tier-spark));
+  transition: width 0.35s ease;
+}
+
+.topbar-xp-fill.is-locked {
+  filter: grayscale(0.75);
+  opacity: 0.65;
+}
+
+.topbar-level-mobile {
+  display: none;
+  font: 700 0.78rem/1 "Ubuntu", sans-serif;
+}
+
+@media (max-width: 640px) {
+  .topbar-avatar-btn {
+    padding: 4px 10px 4px 5px;
+    gap: 6px;
+  }
+
+  .topbar-avatar-meta {
+    display: none;
+  }
+
+  .topbar-level-mobile {
+    display: inline-block;
+  }
 }
 
 .brand-cluster {
@@ -1797,7 +1973,7 @@ body[data-goal="imminent"] .next-preview {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 40;
+  z-index: 62;
 }
 
 .float-xp {
@@ -1838,7 +2014,7 @@ body[data-goal="imminent"] .next-preview {
   top: 18px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 45;
+  z-index: 65;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1871,10 +2047,11 @@ body[data-goal="imminent"] .next-preview {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 54;
   background: rgba(2, 6, 23, 0.68);
   backdrop-filter: blur(8px);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 20px;
 }
@@ -1893,6 +2070,138 @@ body[data-goal="imminent"] .next-preview {
   padding: 28px;
   text-align: center;
   box-shadow: 0 22px 60px var(--tier-glow-strong);
+}
+
+#tierModal {
+  z-index: 58;
+}
+
+/* Popup Modal Centralizado do Hub do Jogador */
+.avatar-modal-backdrop {
+  z-index: 48;
+}
+
+.modal-card.avatar-modal-shell {
+  width: min(1100px, 94vw);
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  max-height: min(88vh, 840px);
+  overflow: hidden;
+}
+
+body[data-hero="full"] .modal-card.avatar-modal-shell {
+  width: min(1200px, 95vw);
+}
+
+.avatar-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 92%, var(--surface-alt));
+}
+
+.avatar-modal-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.avatar-modal-title {
+  margin: 0;
+  font-family: "Bungee", "Raleway", sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.15;
+}
+
+.avatar-hub-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
+
+.avatar-hub-tab {
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  font: 700 0.8rem/1 "Ubuntu", sans-serif;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.avatar-hub-tab[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 0 4px 12px var(--accent-soft);
+}
+
+.avatar-hub-tab:focus-visible,
+.avatar-modal-close:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.avatar-modal-close {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.avatar-modal-body {
+  padding: 24px 28px 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.avatar-hub-panel[hidden] {
+  display: none;
+}
+
+.avatar-modal-body .hero-card {
+  margin-bottom: 0;
+}
+
+.avatar-modal-body .section-head {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 640px) {
+  .avatar-modal-head {
+    padding: 14px 16px;
+  }
+
+  .avatar-hub-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .avatar-hub-tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px 8px;
+    font-size: 0.76rem;
+  }
+
+  .avatar-modal-body {
+    padding: 14px 16px 18px;
+  }
 }
 
 .modal-kicker {
@@ -2071,7 +2380,7 @@ body[data-goal="imminent"] .next-preview {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 42;
+  z-index: 62;
   overflow: hidden;
 }
 
@@ -2647,7 +2956,7 @@ body[data-campfire="true"] .orb-2 {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 43;
+  z-index: 62;
 }
 
 .horde-launcher-card {

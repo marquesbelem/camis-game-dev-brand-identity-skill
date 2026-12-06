@@ -2,6 +2,7 @@
 <!-- @onboarding-key: colorMode | values: light-only, light-and-dark -->
 <!-- @onboarding-key: language | values: bilingual, pt-BR, en -->
 <!-- @onboarding-key: pixSupport | values: true, false -->
+<!-- @onboarding-key: topbarMode | values: sticky, static -->
 <!-- @onboarding-key: goal | values: string -->
 <!-- @onboarding-key: segment | values: string -->
 <!-- @onboarding-key: xpCurve | values: standard, fast-50, custom -->
@@ -9,7 +10,7 @@
 <!-- @onboarding-key: gameplayModules.dailyGoalCards | values: true, false -->
 <!-- @onboarding-key: gameplayModules.mascotCampfire | values: true, false -->
 <!-- @onboarding-key: gameplayModules.ioHorde | values: true, false -->
-<!-- @onboarding-key: avatarCardFormat | values: simplified, full-hero -->
+<!-- @onboarding-key: avatarCardFormat | values: simplified, full-hero, none -->
 <!-- @onboarding-key: tierVisualScope | values: global-progressive-t0, global-milestones-t2-t4, avatar-only -->
 <!-- @onboarding-key: sfx | values: none, retro, suave -->
 
@@ -53,6 +54,10 @@ Apresente objetivamente as opções e pergunte qual direção visual o projeto d
    * 💚 **Sim (`true` — Recomendado para projetos autorais, gratuitos, portfólio e open-source):** Adiciona um card compacto próximo ao rodapé com a chave `camisgamedev@gmail.com` e cópia em 1 clique. Aplique `references/pix.md`.
    * 🚫 **Não (`false` — Recomendado para apps infantis/escolares ou ferramentas corporativas/clientes):** Nenhuma menção a Pix ou doação na interface.
 
+5. **Qual comportamento terá a Barra Superior (`topbar`)?** (`topbarMode`)
+   * 📌 **Fixa / Sticky no topo (`sticky` — Recomendado):** permanece visível no topo ao rolar com *blur* suave, mantendo a marca, os controles e o mini-avatar sempre acessíveis.
+   * 📄 **Estática no topo (`static`):** posicionada no topo da página e rola normalmente junto com o conteúdo.
+
 ---
 
 ## Etapa 2 · 🅱️ Diagnóstico de Gamificação (O Diferencial do Produto)
@@ -76,9 +81,11 @@ A gamificação é o núcleo que transforma o projeto em uma experiência memor�
      * `gameplayModules.mascotCampfire`: **Mascote Vivo + Fogueira** (`references/loop-mascot-campfire.md`)
      * `gameplayModules.ioHorde`: **Ímã de Gemas `.io` + Modo Horda *Survivors*** (`references/loop-io-horde.md`)
 
-4. **Qual formato terá o Card do Avatar / Progresso?** (`avatarCardFormat`)
-   * 🪶 **Card Simplificado (`simplified` — Recomendado para apps com conteúdo principal próprio — comparadores, SaaS, EdTechs, ferramentas):** faixa horizontal enxuta com avatar médio clicável, `Tier · Nível` em *foil shimmer*, XP, fala curta de 1 linha, barra única de XP com miniatura inline do próximo estágio, pílulas compactas (Streak / Meta % / Fogueira) e gaveta recolhida por padrão (`Missões & Tiers ▾`).
-   * 🛡️ **Card Herói Completo (`full-hero`):** dashboard RPG expandido com avatar grande, card separado de prévia do próximo tier, barras detalhadas de subníveis e meta diária sempre visíveis — ideal quando o próprio RPG é a tela principal.
+4. **Qual formato terá o Card do Avatar / Hub do Jogador?** (`avatarCardFormat`)
+   Por padrão, quando ativo, o Card do Avatar **abre em um popup modal centralizado** a partir do **mini-avatar padrão no canto direito da barra superior**, concentrando o **Hub do Jogador** (Card do Avatar + abas de `6 Tiers` e `Conquistas` com rolagem interna suave) e deixando a tela principal livre para o conteúdo do app:
+   * 🪶 **Card Simplificado em Popup (`simplified` — Recomendado para apps com conteúdo principal próprio — comparadores, SaaS, EdTechs, ferramentas):** abre o popup com o Card do Avatar enxuto (gaveta de detalhes recolhida por padrão) + abas para `6 Tiers` e `Conquistas`, exibindo apenas os módulos escolhidos.
+   * 🛡️ **Card Herói Completo em Popup (`full-hero`):** abre o popup com o Card Herói expandido (avatar grande, card lateral de prévia do próximo tier, subníveis e meta diária visíveis) + abas abertas para `6 Tiers` e `Conquistas`.
+   * 🚫 **Sem Card / Sem Gamificação (`none`):** desativa o Card do Avatar — nem o mini-avatar na barra superior nem o popup são renderizados.
 
 5. **Qual será o alcance visual do Tier na interface do projeto?** (`tierVisualScope`)
    * ✨ **Global Completo · Progressivo desde o Tier 0 (`global-progressive-t0` — Recomendado):** *Foil Shimmer* em títulos (`h1`, `h2`, `h3`, display), bordas/glow evolutivos por Tier e **Hover Interativo (*Cursor Spotlight* radial + *Card Sheen* diagonal)** em **todos os cards principais e subcards** já a partir do Bronze (Tier 0), escalando até o Supernova Lendário (Tier 5).

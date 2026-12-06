@@ -29,7 +29,7 @@ MANIFEST_REL_PATH = Path(".agents") / "cami-brand.json"
 MODULE_SPECS: list[tuple[str, str]] = [
     ("references/visual-core.md", "always"),
     ("references/i18n.md", "always"),
-    ("references/xp-tiers.md", "always"),
+    ("references/xp-tiers.md", "xpTiers"),
     ("references/checklist.md", "always"),
     ("references/pix.md", "pixSupport"),
     ("references/sfx.md", "sfx"),
@@ -112,6 +112,12 @@ def set_nested_key(data: dict[str, Any], dotted_key: str, value: Any) -> None:
 
 def is_module_active(rule: str, decisions: dict[str, Any]) -> bool:
     if rule == "always":
+        return True
+    if rule == "xpTiers":
+        if decisions.get("avatarCardFormat") == "none" and decisions.get("tierVisualScope") in (None, "none"):
+            gm = decisions.get("gameplayModules")
+            has_gameplay = isinstance(gm, dict) and any(v is True for v in gm.values())
+            return has_gameplay
         return True
     if rule == "pixSupport":
         return decisions.get("pixSupport") is True
@@ -470,6 +476,59 @@ def cmd_plan_update(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_plan_topbar(args: argparse.Namespace) -> int:
+    project_root = Path(args.project_root).resolve()
+    manifest = load_manifest(project_root)
+    current_commit = get_current_skill_commit()
+    detected_stack = detect_stack(project_root)
+
+    if manifest is None:
+        print(
+            json.dumps(
+                {
+                    "manifestExists": False,
+                    "manifestPath": MANIFEST_REL_PATH.as_posix(),
+                    "skillPathRelative": compute_relative_skill_path(project_root),
+                    "currentSkillCommit": current_commit,
+                    "appliedCommit": None,
+                    "detectedStack": detected_stack,
+                    "currentTopbarMode": None,
+                    "avatarCardFormat": None,
+                    "gameplayModules": {},
+                    "relevantMappedFiles": {},
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
+        return 0
+
+    decisions = manifest.get("decisions", {})
+    mapped_files = manifest.get("mappedFiles", {})
+    relevant_keys = {"topbar", "layout", "avatarCard", "gamificationEngine", "tokens", "i18n"}
+    relevant_mapped = {k: v for k, v in mapped_files.items() if k in relevant_keys}
+
+    print(
+        json.dumps(
+            {
+                "manifestExists": True,
+                "manifestPath": MANIFEST_REL_PATH.as_posix(),
+                "skillPathRelative": compute_relative_skill_path(project_root),
+                "currentSkillCommit": current_commit,
+                "appliedCommit": manifest.get("appliedCommit"),
+                "detectedStack": manifest.get("stack") or detected_stack,
+                "currentTopbarMode": decisions.get("topbarMode"),
+                "avatarCardFormat": decisions.get("avatarCardFormat", "simplified"),
+                "gameplayModules": decisions.get("gameplayModules", {}),
+                "relevantMappedFiles": relevant_mapped,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
+    return 0
+
+
 def cmd_save_manifest(args: argparse.Namespace) -> int:
     project_root = Path(args.project_root).resolve()
     if args.json:
@@ -537,8 +596,11 @@ def cmd_mark_synced(args: argparse.Namespace) -> int:
 
     old_commit = manifest.get("appliedCommit")
     new_commit = get_current_skill_commit()
-    manifest["appliedCommit"] = new_commit
-    manifest["appliedAt"] = utc_now_iso()
+    if args.keep_commit and old_commit:
+        manifest["topbarUpdatedAt"] = utc_now_iso()
+    else:
+        manifest["appliedCommit"] = new_commit
+        manifest["appliedAt"] = utc_now_iso()
     saved_path = write_manifest(project_root, manifest)
 
     print(
@@ -547,7 +609,8 @@ def cmd_mark_synced(args: argparse.Namespace) -> int:
                 "synced": True,
                 "manifestPath": str(saved_path),
                 "previousCommit": old_commit,
-                "appliedCommit": new_commit,
+                "appliedCommit": manifest.get("appliedCommit"),
+                "keptCommit": bool(args.keep_commit and old_commit),
             },
             indent=2,
             ensure_ascii=False,
@@ -576,6 +639,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_plan.add_argument("--no-auto-advance", action="store_true")
     p_plan.set_defaults(func=cmd_plan_update)
 
+    p_topbar = sub.add_parser("plan-topbar", help="Inspect topbar & mini-avatar state without full diff.")
+    p_topbar.add_argument("--project-root", required=True)
+    p_topbar.set_defaults(func=cmd_plan_topbar)
+
     p_save = sub.add_parser("save-manifest", help="Write .agents/cami-brand.json.")
     p_save.add_argument("--project-root", required=True)
     p_save.add_argument("--json")
@@ -587,6 +654,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_mark.add_argument("--project-root", required=True)
     p_mark.add_argument("--set-decision", action="append")
     p_mark.add_argument("--map-file", action="append")
+    p_mark.add_argument("--keep-commit", action="store_true")
     p_mark.set_defaults(func=cmd_mark_synced)
 
     return parser

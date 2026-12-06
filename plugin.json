@@ -1,8 +1,8 @@
 {
   "name": "cami-brand-identity",
   "displayName": "Camis GameDev · Brand & Gamification",
-  "description": "Identidade visual, design tokens e motor de gamificação estratégica da Camis GameDev, com /cami-init (setup completo) e /cami-update (atualização incremental econômica em tokens).",
-  "version": "2.0.0",
+  "description": "Identidade visual, design tokens e motor de gamificação estratégica da Camis GameDev, com /cami-init (setup completo), /cami-update (atualização incremental econômica em tokens) e /cami-update-topbar (barra superior Sticky/Estática + mini-avatar em popup).",
+  "version": "2.1.0",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Camis GameDev",
@@ -15,6 +15,7 @@
   },
   "suggestedPrompts": [
     "/cami-init Aplique a identidade visual e gamificação da Camis GameDev neste projeto",
-    "/cami-update Atualize este projeto apenas com o que há de novo na skill da Camis GameDev"
+    "/cami-update Atualize este projeto apenas com o que há de novo na skill da Camis GameDev",
+    "/cami-update-topbar Atualize apenas a barra superior (Sticky ou Estática) e o mini-avatar em popup deste projeto"
   ]
 }

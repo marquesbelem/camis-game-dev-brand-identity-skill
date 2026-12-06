@@ -28,18 +28,19 @@ Use este comando para aplicar a identidade visual e o motor de gamificação da 
 Leia **exclusivamente** [`../../references/onboarding.md`](../../references/onboarding.md) neste momento. Não leia os demais arquivos de `references/` antes de fechar as escolhas.
 
 1. **Turno 1 — Bloco A (Identidade Visual & Tema):**
-   Pergunte de forma objetiva e agrupada as 4 decisões visuais (destacando as recomendações):
+   Pergunte de forma objetiva e agrupada as 5 decisões visuais (destacando as recomendações):
    * `theme`: Tema 1 (`unity-dark-blue`), Tema 2 (`roblox-crimson`) ou Tema 3 (`scratch-orange`)
    * `colorMode`: Apenas Claro (`light-only` — padrão) ou Claro + toggle Escuro (`light-and-dark`)
    * `language`: Bilíngue PT + EN (`bilingual` — recomendado), Somente PT-BR (`pt-BR`) ou Somente EN (`en`)
    * `pixSupport`: Incluir seção de apoio via Pix `camisgamedev@gmail.com` (`true` / `false`)
+   * `topbarMode`: Barra superior Fixa/Sticky com *blur* (`sticky` — recomendado) ou Estática no topo (`static`)
 
 2. **Turno 2 — Bloco B (Gamificação):**
    Apresente **sugestões pré-preenchidas** compatíveis com a stack e domínio detectados no Passo 1 para que o usuário aprove ou ajuste em um único turno:
    * `goal` e `segment`
    * Fontes de XP, conquistas e `xpCurve` (`standard`, `fast-50` ou `custom`)
    * `gameplayModules` (`bossCombo`, `dailyGoalCards`, `mascotCampfire`, `ioHorde`)
-   * `avatarCardFormat` (`simplified` — recomendado para apps com conteúdo próprio — ou `full-hero`)
+   * `avatarCardFormat` (`simplified` — recomendado, abre em popup via mini-avatar na barra superior com Card + 6 Tiers + Conquistas —, `full-hero` em popup, ou `none` para ocultar mini-avatar e popup)
    * `tierVisualScope` (`global-progressive-t0` — recomendado —, `global-milestones-t2-t4` ou `avatar-only`)
    * `sfx` (`none`, `retro` ou `suave`)
 
@@ -68,7 +69,7 @@ Leia **exclusivamente** [`../../references/onboarding.md`](../../references/onbo
 ## Passo 5: Validação e Gravação do Manifesto
 
 1. Leia [`../../references/checklist.md`](../../references/checklist.md) e valide todos os itens aplicáveis às escolhas do projeto.
-2. Salve `.agents/cami-brand.json` preenchendo `decisions` e `mappedFiles` (mapeando os arquivos principais criados/editados, como `tokens`, `layout`, `footer`, `i18n`, `pix`, `gamificationEngine`, `avatarCard`, `sfx`):
+2. Salve `.agents/cami-brand.json` preenchendo `decisions` e `mappedFiles` (mapeando os arquivos principais criados/editados, como `tokens`, `topbar`, `layout`, `footer`, `i18n`, `pix`, `gamificationEngine`, `avatarCard`, `sfx`):
    ```bash
    python "<skill_root>/scripts/cami_sync.py" save-manifest --project-root . --json '<PAYLOAD_JSON>'
    ```
