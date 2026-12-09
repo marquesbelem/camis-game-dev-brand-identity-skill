@@ -62,14 +62,14 @@ Leia **exclusivamente** [`../../references/onboarding.md`](../../references/onbo
 ## Passo 4: Implementação na Stack do Projeto
 
 1. Implemente a identidade visual (tema, Light Mode padrão + Dark se escolhido, cantos arredondados `16px–24px` e `9999px`, rodapé oficial `cmbelem.vercel.app`), dicionários i18n sem strings hardcoded e ativos necessários de `<skill_root>/assets/` (se `sfx` ativo, copie apenas o kit escolhido).
-2. Implemente o motor de gamificação por XP e conquistas com os módulos e o formato de Card do Avatar escolhidos, seguindo `demo/xp-visual-progression/` como referência conceitual adaptada à stack do projeto.
+2. Implemente o motor de gamificação por XP e conquistas com os módulos e o formato de Card do Avatar escolhidos, seguindo `demo/xp-visual-progression/` como referência conceitual adaptada à stack do projeto, e garantindo que **todos os componentes de cards e subcards existentes do domínio** recebam `.camis-surface-card` / `.camis-subcard`, `.tier-foil-title` e a marca-d'água do Slot 3 (`Card Crest`) quando `tierVisualScope != "avatar-only"`.
 
 ---
 
 ## Passo 5: Validação e Gravação do Manifesto
 
 1. Leia [`../../references/checklist.md`](../../references/checklist.md) e valide todos os itens aplicáveis às escolhas do projeto.
-2. Salve `.agents/cami-brand.json` preenchendo `decisions` e `mappedFiles` (mapeando os arquivos principais criados/editados, como `tokens`, `topbar`, `layout`, `footer`, `i18n`, `pix`, `gamificationEngine`, `avatarCard`, `sfx`):
+2. Salve `.agents/cami-brand.json` preenchendo `decisions` e `mappedFiles` (mapeando os arquivos principais criados/editados, incluindo `tokens`, `topbar`, `layout`, `footer`, `i18n`, `pix`, `gamificationEngine`, `avatarCard`, `sfx` e **todos os componentes de cards existentes do domínio**):
    ```bash
    python "<skill_root>/scripts/cami_sync.py" save-manifest --project-root . --json '<PAYLOAD_JSON>'
    ```

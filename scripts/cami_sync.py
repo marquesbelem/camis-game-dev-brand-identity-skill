@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -289,6 +290,18 @@ def get_git_diff_u2(base_commit: str, target_commit: str, rel_file: str) -> str:
     return out if rc == 0 else ""
 
 
+def get_working_tree_diff_u2(base_commit: str, rel_file: str) -> str:
+    rc, out, _ = run_git(SKILL_DIR, "diff", "-U2", base_commit, "--", rel_file)
+    return out if rc == 0 else ""
+
+
+def get_working_tree_diff_hash() -> str:
+    rc, out, _ = run_git(SKILL_DIR, "diff", "HEAD", "--", "references/", "assets/")
+    if rc != 0 or not out:
+        return ""
+    return hashlib.sha256(out.encode("utf-8", errors="replace")).hexdigest()[:16]
+
+
 def get_changed_files(base_commit: str, target_commit: str) -> list[str]:
     rc, out, _ = run_git(
         SKILL_DIR, "diff", "--name-only", f"{base_commit}..{target_commit}"
@@ -298,18 +311,167 @@ def get_changed_files(base_commit: str, target_commit: str) -> list[str]:
     return [line.strip() for line in out.splitlines() if line.strip()]
 
 
+def get_working_tree_changed_files() -> list[str]:
+    rc, out, _ = run_git(SKILL_DIR, "diff", "--name-only", "HEAD")
+    if rc != 0 or not out:
+        return []
+    return [line.strip() for line in out.splitlines() if line.strip()]
+
+
+UI_SCAN_EXTENSIONS = {".tsx", ".jsx", ".vue", ".svelte", ".html"}
+UI_IGNORE_DIRS = {
+    "node_modules",
+    ".next",
+    ".git",
+    ".agent",
+    ".agents",
+    "dist",
+    "build",
+    "out",
+}
+UI_NON_CARD_STEMS = {
+    "themetoggle",
+    "soundtoggle",
+    "languageswitcher",
+    "applogo",
+    "mascotsvg",
+    "themeprovider",
+    "i18nprovider",
+    "progressionprovider",
+    "visualprogressionlayer",
+    "header",
+    "layout",
+    "page",
+    "apple-icon",
+}
+CARD_APPEARANCE_RE = re.compile(
+    r"(?:rounded-(?:2xl|3xl)[^\"'\n>]*(?:border|shadow|bg-white|bg-slate-)|(?:border|shadow|bg-white|bg-slate-)[^\"'\n>]*rounded-(?:2xl|3xl))",
+    re.MULTILINE,
+)
+SURFACE_CLASS_RE = re.compile(r"\b(?:camis-surface-card|camis-hero-card|card)\b")
+SUBCARD_CLASS_RE = re.compile(r"\b(?:camis-subcard|subcard)\b")
+
+
+def audit_project_cards(
+    project_root: Path,
+    decisions: dict[str, Any],
+    mapped_files: dict[str, Any],
+) -> dict[str, Any]:
+    scope = decisions.get("tierVisualScope", "global-progressive-t0")
+    if scope == "avatar-only":
+        return {
+            "enabled": False,
+            "tierVisualScope": scope,
+            "missingCssFeatures": [],
+            "cardsMissingSurfaceClass": [],
+            "unmappedCardFiles": [],
+            "needsCardVisualSync": False,
+        }
+
+    missing_css: list[str] = []
+    tokens_rel = mapped_files.get("tokens")
+    tokens_path = (project_root / tokens_rel) if isinstance(tokens_rel, str) else None
+    if not tokens_path or not tokens_path.exists():
+        missing_css.append("tokens-file-missing")
+    else:
+        css_text = tokens_path.read_text(encoding="utf-8", errors="replace")
+        has_surface = ".camis-surface-card" in css_text or ".card" in css_text
+        has_subcard = ".camis-subcard" in css_text or ".subcard" in css_text
+        has_foil = ".tier-foil-title" in css_text
+        has_border_box = "border-box" in css_text
+        has_spotlight = "--spot-x" in css_text or "--mx" in css_text
+        if not has_surface:
+            missing_css.append("surface-card-rules")
+        if not has_subcard:
+            missing_css.append("subcard-rules")
+        if not has_foil:
+            missing_css.append("tier-foil-title")
+        if not has_border_box:
+            missing_css.append("tricolor-border-box")
+        if not has_spotlight:
+            missing_css.append("cursor-spotlight")
+        if scope == "global-progressive-t0" and 'data-fx-scope="global-t0"' not in css_text:
+            missing_css.append("global-t0-scope-rules")
+        if scope == "global-milestones-t2-t4" and 'data-fx-scope="global-milestone"' not in css_text:
+            missing_css.append("global-milestone-scope-rules")
+
+    mapped_paths = {
+        str(v).replace("\\", "/")
+        for v in mapped_files.values()
+        if isinstance(v, str) and v.strip()
+    }
+    cards_missing_surface: list[str] = []
+    unmapped_card_files: list[str] = []
+
+    scan_roots = [
+        p
+        for p in (
+            project_root / "src",
+            project_root / "app",
+            project_root / "components",
+            project_root / "pages",
+        )
+        if p.exists() and p.is_dir()
+    ]
+    if not scan_roots:
+        scan_roots = [project_root]
+
+    seen_files: set[Path] = set()
+    for root in scan_roots:
+        for dirpath, dirnames, filenames in os.walk(root):
+            dirnames[:] = [d for d in dirnames if d not in UI_IGNORE_DIRS]
+            for fname in filenames:
+                fpath = Path(dirpath) / fname
+                if fpath in seen_files or fpath.suffix.lower() not in UI_SCAN_EXTENSIONS:
+                    continue
+                seen_files.add(fpath)
+                if fpath.stem.lower() in UI_NON_CARD_STEMS:
+                    continue
+                rel = fpath.relative_to(project_root).as_posix()
+                text = fpath.read_text(encoding="utf-8", errors="replace")
+                uses_camis_card = bool(SURFACE_CLASS_RE.search(text) or SUBCARD_CLASS_RE.search(text))
+                if uses_camis_card:
+                    if rel not in mapped_paths:
+                        unmapped_card_files.append(rel)
+                elif CARD_APPEARANCE_RE.search(text):
+                    cards_missing_surface.append(rel)
+
+    cards_missing_surface.sort()
+    unmapped_card_files.sort()
+    needs_sync = bool(missing_css or cards_missing_surface or unmapped_card_files)
+    return {
+        "enabled": True,
+        "tierVisualScope": scope,
+        "missingCssFeatures": missing_css,
+        "cardsMissingSurfaceClass": cards_missing_surface,
+        "unmappedCardFiles": unmapped_card_files,
+        "needsCardVisualSync": needs_sync,
+    }
+
+
 def cmd_inspect(args: argparse.Namespace) -> int:
     project_root = Path(args.project_root).resolve()
     manifest = load_manifest(project_root)
+    card_audit = (
+        audit_project_cards(
+            project_root,
+            manifest.get("decisions", {}),
+            manifest.get("mappedFiles", {}),
+        )
+        if manifest is not None
+        else None
+    )
     payload: dict[str, Any] = {
         "skillDir": str(SKILL_DIR),
         "skillPathRelative": compute_relative_skill_path(project_root),
         "currentSkillCommit": get_current_skill_commit(),
+        "skillDirtyHash": get_working_tree_diff_hash() or None,
         "manifestExists": manifest is not None,
         "manifestPath": MANIFEST_REL_PATH.as_posix(),
         "manifest": manifest,
         "detectedStack": detect_stack(project_root),
         "detectedPreviousCommit": None if manifest else detect_previous_submodule_commit(project_root),
+        "cardVisualAudit": card_audit,
     }
     print(json.dumps(payload, indent=2, ensure_ascii=False))
     return 0
@@ -360,17 +522,42 @@ def cmd_plan_update(args: argparse.Namespace) -> int:
         return 0
 
     prev_commit = manifest.get("appliedCommit")
+    prev_dirty_hash = manifest.get("appliedDirtyHash") or ""
+    dirty_hash = get_working_tree_diff_hash()
     decisions = manifest.get("decisions", {})
     mapped_files = manifest.get("mappedFiles", {})
     active_refs, inactive_refs = evaluate_modules(decisions)
+    card_audit = audit_project_cards(project_root, decisions, mapped_files)
 
-    if current_commit and prev_commit == current_commit:
+    if current_commit and prev_commit == current_commit and prev_dirty_hash == dirty_hash:
+        if card_audit["needsCardVisualSync"]:
+            print(
+                json.dumps(
+                    {
+                        "status": "NEEDS_UPDATE",
+                        "reason": "CARD_VISUAL_SYNC_NEEDED",
+                        "previousCommit": prev_commit,
+                        "currentSkillCommit": current_commit,
+                        "decisions": decisions,
+                        "mappedFiles": mapped_files,
+                        "newOnboardingKeys": compute_new_onboarding_keys(decisions),
+                        "activeDiffs": {},
+                        "changedAssets": [],
+                        "cardVisualAudit": card_audit,
+                        "skippedInactiveModules": inactive_refs,
+                    },
+                    indent=2,
+                    ensure_ascii=False,
+                )
+            )
+            return 0
         print(
             json.dumps(
                 {
                     "status": "UP_TO_DATE",
                     "previousCommit": prev_commit,
                     "currentSkillCommit": current_commit,
+                    "cardVisualAudit": card_audit,
                 },
                 indent=2,
                 ensure_ascii=False,
@@ -392,6 +579,7 @@ def cmd_plan_update(args: argparse.Namespace) -> int:
                     "activeReferencesToCheck": active_refs,
                     "activeDiffs": {},
                     "changedAssets": [],
+                    "cardVisualAudit": card_audit,
                     "skippedInactiveModules": inactive_refs,
                 },
                 indent=2,
@@ -429,10 +617,16 @@ def cmd_plan_update(args: argparse.Namespace) -> int:
                         active_diffs[ref] = diff_txt
     else:
         changed_set = set(get_changed_files(prev_commit, current_commit))
+        if dirty_hash and dirty_hash != prev_dirty_hash:
+            changed_set.update(get_working_tree_changed_files())
         all_changed_files.extend(changed_set)
         for ref in active_refs:
             if ref in changed_set:
-                diff_txt = get_git_diff_u2(prev_commit, current_commit, ref)
+                diff_txt = (
+                    get_working_tree_diff_u2(prev_commit, ref)
+                    if (dirty_hash and dirty_hash != prev_dirty_hash)
+                    else get_git_diff_u2(prev_commit, current_commit, ref)
+                )
                 if diff_txt:
                     active_diffs[ref] = diff_txt
 
@@ -440,9 +634,34 @@ def cmd_plan_update(args: argparse.Namespace) -> int:
     changed_assets = filter_changed_assets(sorted(set(all_changed_files)), decisions)
 
     if not active_diffs and not new_keys and not changed_assets:
+        if card_audit["needsCardVisualSync"]:
+            print(
+                json.dumps(
+                    {
+                        "status": "NEEDS_UPDATE",
+                        "reason": "CARD_VISUAL_SYNC_NEEDED",
+                        "previousCommit": prev_commit,
+                        "currentSkillCommit": current_commit,
+                        "decisions": decisions,
+                        "mappedFiles": mapped_files,
+                        "newOnboardingKeys": new_keys,
+                        "activeDiffs": active_diffs,
+                        "changedAssets": changed_assets,
+                        "cardVisualAudit": card_audit,
+                        "skippedInactiveModules": inactive_refs,
+                    },
+                    indent=2,
+                    ensure_ascii=False,
+                )
+            )
+            return 0
         if not args.no_auto_advance:
             manifest["appliedCommit"] = current_commit
             manifest["appliedAt"] = utc_now_iso()
+            if dirty_hash:
+                manifest["appliedDirtyHash"] = dirty_hash
+            else:
+                manifest.pop("appliedDirtyHash", None)
             write_manifest(project_root, manifest)
         print(
             json.dumps(
@@ -451,6 +670,7 @@ def cmd_plan_update(args: argparse.Namespace) -> int:
                     "previousCommit": prev_commit,
                     "currentSkillCommit": current_commit,
                     "autoAdvancedManifest": not args.no_auto_advance,
+                    "cardVisualAudit": card_audit,
                     "skippedInactiveModules": inactive_refs,
                 },
                 indent=2,
@@ -470,6 +690,7 @@ def cmd_plan_update(args: argparse.Namespace) -> int:
                 "newOnboardingKeys": new_keys,
                 "activeDiffs": active_diffs,
                 "changedAssets": changed_assets,
+                "cardVisualAudit": card_audit,
                 "skippedInactiveModules": inactive_refs,
             },
             indent=2,
@@ -545,6 +766,7 @@ def cmd_save_manifest(args: argparse.Namespace) -> int:
         return 1
 
     commit = args.commit or raw_data.get("appliedCommit") or get_current_skill_commit()
+    dirty_hash = get_working_tree_diff_hash()
     manifest: dict[str, Any] = {
         "schemaVersion": 1,
         "skillPath": raw_data.get("skillPath") or compute_relative_skill_path(project_root),
@@ -554,6 +776,8 @@ def cmd_save_manifest(args: argparse.Namespace) -> int:
         "decisions": raw_data.get("decisions", {}),
         "mappedFiles": raw_data.get("mappedFiles", {}),
     }
+    if dirty_hash:
+        manifest["appliedDirtyHash"] = dirty_hash
     saved_path = write_manifest(project_root, manifest)
     print(
         json.dumps(
@@ -599,11 +823,16 @@ def cmd_mark_synced(args: argparse.Namespace) -> int:
 
     old_commit = manifest.get("appliedCommit")
     new_commit = get_current_skill_commit()
+    dirty_hash = get_working_tree_diff_hash()
     if args.keep_commit and old_commit:
         manifest["topbarUpdatedAt"] = utc_now_iso()
     else:
         manifest["appliedCommit"] = new_commit
         manifest["appliedAt"] = utc_now_iso()
+        if dirty_hash:
+            manifest["appliedDirtyHash"] = dirty_hash
+        else:
+            manifest.pop("appliedDirtyHash", None)
     saved_path = write_manifest(project_root, manifest)
 
     print(
