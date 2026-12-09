@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camis GameDev · Guild Support (demo)</title>
+<style>
+:root{--bg:#F8FAFC;--surface:#fff;--surface-alt:#F1F5F9;--fg:#0F172A;--muted:#475569;--line:#E2E8F0;--shadow:0 10px 30px rgba(15,23,42,.07);--radius-card:24px;--radius-inner:18px;--radius-pill:9999px;--accent:#2563EB;--accent-strong:#1D4ED8;--accent-soft:rgba(37,99,235,.14);--accent-fg:#fff;--tier-secondary:#F59E0B;--tier-glow:rgba(245,158,11,.28)}
+[data-theme=dark]{--bg:#020617;--surface:#0F172A;--surface-alt:#1E293B;--fg:#F8FAFC;--muted:#CBD5E1;--line:#1E293B;--shadow:0 14px 38px rgba(0,0,0,.55)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Raleway,Ubuntu,system-ui,sans-serif}
+.container{max-width:880px;margin:0 auto;padding:16px 20px 40px;display:grid;gap:20px}
+.topbar{position:sticky;top:10px;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;margin:10px 20px;padding:10px 16px;background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--radius-pill);box-shadow:var(--shadow)}
+.brand{font-weight:800;letter-spacing:.02em}
+.controls{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid var(--line);background:var(--surface-alt);color:var(--fg);border-radius:var(--radius-pill);padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn{border:0;background:var(--accent);color:var(--accent-fg);border-radius:var(--radius-pill);padding:10px 18px;font:inherit;font-weight:800;cursor:pointer}
+.btn:hover{background:var(--accent-strong)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:var(--shadow);padding:22px}
+.kicker{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h2{margin:.2rem 0 .4rem;font-size:1.3rem}
+.muted{color:var(--muted)}
+.xp-row{display:flex;justify-content:space-between;font-weight:800}
+.bar{height:14px;border-radius:var(--radius-pill);background:var(--surface-alt);overflow:hidden;margin:8px 0 14px;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--tier-secondary));transition:width .5s}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+.guild-support{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));margin-top:14px}
+.guild-support[hidden]{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+code.key{background:var(--surface-alt);border:1px solid var(--line);border-radius:var(--radius-pill);padding:8px 14px;font-weight:700}
+.badge{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:var(--radius-pill);background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:.85rem}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.book{background:var(--surface-alt);border:1px solid var(--line);border-radius:var(--radius-inner);padding:16px;display:flex;flex-direction:column;gap:6px}
+.book h3{margin:0;font-size:1rem}
+.book small{color:var(--muted)}
+.book a{margin-top:auto;align-self:flex-start;text-decoration:none;display:inline-block}
+.disclosure{font-size:.82rem;color:var(--muted);margin-top:14px}
+label.honor{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--fg);color:var(--bg);border-radius:var(--radius-pill);padding:10px 18px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{text-align:center;padding:24px;color:var(--muted)}
+footer a{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">Camis<span style="color:var(--accent)">GameDev</span></span>
+  <nav class="controls" aria-label="Controles">
+    <button class="pill" id="theme" type="button" aria-pressed="false"></button>
+    <button class="pill" id="lang" type="button" aria-label="Idioma / Language">PT | EN</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="card" aria-labelledby="stageTitle">
+    <span class="kicker" data-i18n="demoKicker"></span>
+    <h2 id="stageTitle" data-i18n="stageTitle"></h2>
+    <div class="xp-row"><span id="lvl"></span><span id="xpTxt"></span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="barWrap"><i id="bar"></i></div>
+    <button class="btn" id="gain" type="button" data-i18n="gain"></button>
+
+    <!-- Gatilho contextual: só aparece APÓS o level-up, abaixo de "Continuar". Dispensável, 1x/sessão. -->
+    <section class="card guild-support" id="gs" aria-labelledby="gsTitle" hidden>
+      <span class="kicker" data-i18n="gsKicker"></span>
+      <h2 id="gsTitle" data-i18n="gsTitleLevel"></h2>
+      <p class="muted" data-i18n="gsDesc"></p>
+      <p class="muted" style="margin:0;font-size:.9rem" data-i18n="gsNoReward"></p>
+      <div class="row">
+        <code class="key" id="pixKey">camisgamedev@gmail.com</code>
+        <button class="btn" id="copy" type="button"></button>
+        <button class="btn ghost" id="later" type="button" data-i18n="later"></button>
+      </div>
+      <p class="muted" style="font-size:.82rem;margin:10px 0 0" data-i18n="pixNote"></p>
+    </section>
+  </section>
+
+  <section class="card" aria-labelledby="aboutTitle">
+    <span class="kicker" data-i18n="aboutKicker"></span>
+    <h2 id="aboutTitle" data-i18n="aboutTitle"></h2>
+    <p class="muted" data-i18n="aboutDesc"></p>
+    <span class="badge" id="badgeView" hidden>🛡️ <span data-i18n="badge"></span></span>
+    <label class="honor"><input type="checkbox" id="honor"> <span data-i18n="honor"></span></label>
+  </section>
+
+  <section class="card" aria-labelledby="shelfTitle">
+    <span class="kicker" data-i18n="shelfKicker"></span>
+    <h2 id="shelfTitle" data-i18n="shelfTitle"></h2>
+    <p class="muted" data-i18n="shelfIntro"></p>
+    <div class="shelf" id="shelf"></div>
+    <p class="disclosure" data-i18n="disclosure"></p>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const AFFILIATE_TAG='SEU-TAG-20'; // substitua pela tag real de Associado Amazon
+const T={pt:{demoKicker:'Demo · Monetização Ética',stageTitle:'Fase 1 · Primeiros Passos',gain:'Ganhar +60 XP',gsKicker:'Apoio da Guilda',gsTitleLevel:'Subiu de nível! Quer apoiar a guilda?',gsDesc:'Tudo aqui é grátis e sem anúncios. Se quiser ajudar a manter o projeto, um Pix voluntário já faz diferença.',gsNoReward:'Apoiar não dá XP nem vantagens: é só gratidão.',copy:'Copiar chave Pix',copied:'✓ Chave Pix copiada!',later:'Agora não',pixNote:'Pix é o sistema de pagamento brasileiro.',thanks:'Obrigada por jogar junto! 💜',aboutKicker:'Sobre / Créditos',aboutTitle:'Salão dos Apoiadores',aboutDesc:'Reconhecimento simbólico, sem vantagens. Só nomes autorizados, sem valores.',badge:'Apoiador da Guilda',honor:'Selo simbólico, sem vantagens. Marque se já apoiou.',shelfKicker:'Estante da Guilda',shelfTitle:'Programação de Jogos',shelfIntro:'Livros que realmente me ajudaram neste tema.',why:'Por que ajuda aqui',for:'Ideal para',cta:'Ver na Amazon',disclosure:'Link de afiliado: como Associada da Amazon, posso receber uma comissão por compras qualificadas, sem custo extra para você.',lvl:'Nível',dark:'🌙 Escuro',light:'☀️ Claro',dev:'Desenvolvido por'},
+en:{demoKicker:'Demo · Ethical Monetization',stageTitle:'Stage 1 · First Steps',gain:'Gain +60 XP',gsKicker:'Guild Support',gsTitleLevel:'Level up! Want to support the guild?',gsDesc:"Everything here is free and ad-free. If you'd like to help keep it going, a voluntary Pix tip means a lot.",gsNoReward:"Supporting grants no XP or perks: it's just gratitude.",copy:'Copy Pix key',copied:'✓ Pix key copied!',later:'Not now',pixNote:"Pix is Brazil's instant payment system.",thanks:'Thanks for playing along! 💜',aboutKicker:'About / Credits',aboutTitle:"Supporters' Hall",aboutDesc:'Symbolic recognition, no perks. Authorized names only, no amounts.',badge:'Guild Supporter',honor:"Symbolic badge, no perks. Check it if you've supported.",shelfKicker:'Guild Bookshelf',shelfTitle:'Game Programming',shelfIntro:'Books that genuinely helped me with this topic.',why:'Why it helps here',for:'Great for',cta:'View on Amazon',disclosure:'Affiliate link: as an Amazon Associate I may earn from qualifying purchases, at no extra cost to you.',lvl:'Level',dark:'🌙 Dark',light:'☀️ Light',dev:'Developed by'}};
+// Exemplo ilustrativo: troque pela sua curadoria real (só livros que você recomendaria de fato).
+const BOOKS=[{t:'Game Programming Patterns',a:'Robert Nystrom',q:'game programming patterns nystrom',
+ pt:{why:'Organiza game loop, estados e componentes de forma prática, útil para estruturar o motor de XP sem virar espaguete.',for:'Quem já fez um protótipo e quer código sustentável.'},
+ en:{why:'Explains game loop, state and components practically: handy for structuring an XP engine without spaghetti.',for:'Devs with a prototype who want maintainable code.'}},
+{t:'The Art of Game Design: A Book of Lenses',a:'Jesse Schell',q:'art of game design book of lenses schell',
+ pt:{why:'Dá perguntas-guia para avaliar se a recompensa e o loop de progressão realmente divertem.',for:'Quem projeta mecânicas, metas e feedback.'},
+ en:{why:'Gives guiding questions to check whether rewards and progression loops are actually fun.',for:'Anyone designing mechanics, goals and feedback.'}}];
+const S={lang:localStorage.getItem('lang')||'pt',theme:localStorage.getItem('theme')||'light',xp:0,lvl:1,shown:false};
+const $=id=>document.getElementById(id);
+function amazon(q){return 'https://www.amazon.com.br/s?k='+encodeURIComponent(q)+'&tag='+AFFILIATE_TAG}
+function render(){const d=T[S.lang];document.documentElement.lang=S.lang==='pt'?'pt-BR':'en';document.documentElement.dataset.theme=S.theme;
+ document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=d[e.dataset.i18n]);
+ $('theme').textContent=S.theme==='dark'?d.light:d.dark;$('theme').setAttribute('aria-pressed',S.theme==='dark');
+ $('lvl').textContent=d.lvl+' '+S.lvl;$('xpTxt').textContent=S.xp+' / 100 XP';$('bar').style.width=S.xp+'%';$('barWrap').setAttribute('aria-valuenow',S.xp);
+ $('copy').textContent=d.copy;
+ $('shelf').innerHTML=BOOKS.map(b=>{const x=b[S.lang];return `<article class="book"><h3>${b.t}</h3><small>${b.a}</small><p style="margin:4px 0"><strong>${d.why}:</strong> ${x.why}</p><small><strong>${d.for}:</strong> ${x.for}</small><a class="btn" href="${amazon(b.q)}" target="_blank" rel="sponsored noopener noreferrer">${d.cta}</a></article>`}).join('');
+ $('footer').innerHTML=d.dev+' <a href="http://cmbelem.vercel.app/" target="_blank" rel="noopener noreferrer">Camis GameDev</a>';
+ $('badgeView').hidden=!$('honor').checked}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+$('theme').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';localStorage.setItem('theme',S.theme);render()};
+$('lang').onclick=()=>{S.lang=S.lang==='pt'?'en':'pt';localStorage.setItem('lang',S.lang);render()};
+$('gain').onclick=()=>{S.xp+=60;if(S.xp>=100){S.xp-=100;S.lvl++;
+  const dismissed=+localStorage.getItem('guildSupportDismissedAt')||0;
+  // 1 gatilho automático por sessão; silêncio de 7 dias após dispensar
+  if(!S.shown&&Date.now()-dismissed>7*864e5){$('gs').hidden=false;S.shown=true}}
+  render()}; // apoio NUNCA altera XP: o XP acima vem só do gameplay
+$('later').onclick=()=>{$('gs').hidden=true;localStorage.setItem('guildSupportDismissedAt',Date.now())};
+$('copy').onclick=async()=>{const k=$('pixKey').textContent;try{await navigator.clipboard.writeText(k)}catch(e){const a=document.createElement('textarea');a.value=k;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  $('copy').textContent=T[S.lang].copied;toast(T[S.lang].thanks);setTimeout(()=>$('copy').textContent=T[S.lang].copy,2200)};
+$('honor').onchange=()=>{localStorage.setItem('honor',$('honor').checked?'1':'');render()};
+$('honor').checked=!!localStorage.getItem('honor');
+render();
+</script>
+</body>
+</html>
