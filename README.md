@@ -64,6 +64,9 @@ Durante o onboarding, a skill pergunta se o projeto deve incluir uma seção de 
 * **Ética & Toque de Marca:** zero XP ou vantagens (*zero pay-to-win*), com fala empática de agradecimento do mascote, feedback visual arredondado e SFX sutil (se o áudio já estiver ativo).
 * **Paridade PT / EN:** totalmente traduzido via dicionário i18n, contextualizando em inglês (*"Support via Pix (Brazil)"*).
 
+### 🤝 Monetização Ética (Ad-Free · Free-to-Play)
+Módulo sob demanda em [`references/ethical-monetization.md`](./references/ethical-monetization.md): **zero anúncios e zero paywall**, apoio só via **Pix voluntário** e **afiliado de livros Amazon** em estantes temáticas, exibidos em fechamento de ciclo (level-up, vitória, créditos), com selos simbólicos sem XP, microcopy PT/EN e checklist. Demo: [`demo/ethical-monetization/`](./demo/ethical-monetization/index.html).
+
 ### 🌍 Suporte a PT e EN
 O conteúdo dos projetos gerados pode ser **PT-BR, EN ou bilíngue (PT + EN com alternador)**. A skill pergunta o idioma no onboarding (que continua em PT), exige i18n com chaves de tradução (sem strings hardcoded), usa PT-BR como padrão/fallback e traduz o rodapé:
 * PT: `Desenvolvido por Camis GameDev`  |  EN: `Developed by Camis GameDev` (mesmo link).
@@ -161,6 +164,7 @@ A skill pode ser utilizada para construir soluções em qualquer linguagem ou te
 │   ├── 📄 visual-core.md     <- 3 temas, Light/Dark, cantos arredondados, rodapé e tom de voz
 │   ├── 📄 i18n.md            <- Internacionalização PT / EN sem hardcode
 │   ├── 📄 pix.md             <- Seção opcional de apoio via Pix
+│   ├── 📄 ethical-monetization.md <- Zero anúncios, Guild Support, estantes Amazon, microcopy PT/EN
 │   ├── 📄 sfx.md             <- Kits de áudio retro/suave e opt-in
 │   ├── 📄 xp-tiers.md        <- Motor de XP, 6 Tiers, Foil Shimmer, Avatares e 4 Slots
 │   ├── 📄 loop-boss-combo.md <- Everyday RPG: Boss Fight & Combo

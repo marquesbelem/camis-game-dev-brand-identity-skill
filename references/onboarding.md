@@ -2,6 +2,7 @@
 <!-- @onboarding-key: colorMode | values: light-only, light-and-dark -->
 <!-- @onboarding-key: language | values: bilingual, pt-BR, en -->
 <!-- @onboarding-key: pixSupport | values: true, false -->
+<!-- @onboarding-key: bookShelves | values: true, false -->
 <!-- @onboarding-key: topbarMode | values: sticky, static -->
 <!-- @onboarding-key: goal | values: string -->
 <!-- @onboarding-key: segment | values: string -->
@@ -53,6 +54,8 @@ Apresente objetivamente as opções e pergunte qual direção visual o projeto d
 4. **Deseja incluir a seção de apoiar o projeto via Pix (`camisgamedev@gmail.com`)?** (`pixSupport`: Sim / Não)
    * 💚 **Sim (`true` — Recomendado para projetos autorais, gratuitos, portfólio e open-source):** Adiciona um card compacto próximo ao rodapé com a chave `camisgamedev@gmail.com` e cópia em 1 clique. Aplique `references/pix.md`.
    * 🚫 **Não (`false` — Recomendado para apps infantis/escolares ou ferramentas corporativas/clientes):** Nenhuma menção a Pix ou doação na interface.
+
+   * 📚 **Sub-opção (`bookShelves`: Sim / Não — padrão Não):** só se `pixSupport == true`. Adiciona estantes temáticas de livros com link de afiliado Amazon (exige a tag de associado do usuário e divulgação visível). Aplique `references/ethical-monetization.md`.
 
 5. **Qual comportamento terá a Barra Superior (`topbar`)?** (`topbarMode`)
    * 📌 **Fixa / Sticky no topo (`sticky` — Recomendado):** permanece visível no topo ao rolar com *blur* suave, mantendo a marca, os controles e o mini-avatar sempre acessíveis.

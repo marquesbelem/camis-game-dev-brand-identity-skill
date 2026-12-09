@@ -27,6 +27,7 @@ Ao operar manualmente (ou fora do Antigravity), **leia apenas os módulos aplic�
 | [`references/visual-core.md`](./references/visual-core.md) | Sempre ativo | 3 temas, Light Mode padrão + Dark, cantos arredondados, rodapé oficial, ativos, neutralidade e tom de voz |
 | [`references/i18n.md`](./references/i18n.md) | Sempre ativo | Regras de internacionalização PT / EN, paridade de chaves e formatos locais |
 | [`references/xp-tiers.md`](./references/xp-tiers.md) | Sempre ativo | Tríade, princípios, 6 Tiers, Foil Shimmer, Hover Spotlight/Sheen, Avatares, 4 Slots Cosméticos e Guardrails |
+| [`references/ethical-monetization.md`](./references/ethical-monetization.md) | Se `pixSupport == true` ou `bookShelves == true` — **ou** ao criar/revisar páginas de produto, telas de level-up/vitória, perfil/conquistas, Sobre/Créditos, rodapé ou qualquer fluxo de apoio/monetização | Zero anúncios, Free-to-Play, gatilhos de *Guild Support*, selos simbólicos, estantes Amazon, microcopy PT/EN e checklist |
 | [`references/pix.md`](./references/pix.md) | Se `pixSupport == true` | Card compacto de apoio via Pix (`camisgamedev@gmail.com`) com cópia universal e zero pay-to-win |
 | [`references/sfx.md`](./references/sfx.md) | Se `sfx != "none"` | Kits `retro` e `suave` em `assets/SFX/`, mapeamento de eventos e opt-in acessível |
 | [`references/loop-boss-combo.md`](./references/loop-boss-combo.md) | Se `bossCombo == true` | Boss Fight criável, *ghost HP bar* e multiplicador de Combo (`1.0x → 1.5x`) |
@@ -34,6 +35,20 @@ Ao operar manualmente (ou fora do Antigravity), **leia apenas os módulos aplic�
 | [`references/loop-mascot-campfire.md`](./references/loop-mascot-campfire.md) | Se `mascotCampfire == true` | Mascote vivo contextual (*petting*) e Modo Fogueira anti-burnout |
 | [`references/loop-io-horde.md`](./references/loop-io-horde.md) | Se `ioHorde == true` | Aspiração magnética `.io` de gemas e Modo Horda *Survivors* (30–40s) |
 | [`references/checklist.md`](./references/checklist.md) | Sempre na validação final | Checklist de validação da entrega e integridade de `.agents/cami-brand.json` |
+
+---
+
+## 🤝 Monetização Ética (Gatilho Rápido)
+
+**Gatilho:** qualquer menção a apoio, doação, Pix, afiliado, anúncio, monetização, estante de livros, selo de apoiador, ou ao criar/revisar produto, level-up/vitória, perfil/conquistas, Sobre/Créditos e rodapé.
+
+**Regras inegociáveis:**
+* 🚫 **Zero anúncios** (sem banners, pop-ups ou ad networks) e **zero paywall / pay-to-win**: tudo é Free-to-Use / Free-to-Play.
+* 💚 Únicos canais: **Pix voluntário** + **links de afiliado de livros Amazon** (estantes temáticas com mini-resenha e divulgação visível).
+* ⚖️ Apoio **nunca** gera XP, tier, moedas ou vantagem; só reconhecimento simbólico.
+* ⏱️ Apoio só em **fechamento de ciclo**, dispensável, nunca durante o gameplay.
+
+👉 **Antes de implementar, carregue [`references/ethical-monetization.md`](./references/ethical-monetization.md)** (posicionamento, valor simbólico, microcopy PT/EN e checklist). Demo: [`demo/ethical-monetization/`](./demo/ethical-monetization/index.html).
 
 ---
 

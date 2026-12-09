@@ -32,6 +32,7 @@ MODULE_SPECS: list[tuple[str, str]] = [
     ("references/xp-tiers.md", "xpTiers"),
     ("references/checklist.md", "always"),
     ("references/pix.md", "pixSupport"),
+    ("references/ethical-monetization.md", "monetization"),
     ("references/sfx.md", "sfx"),
     ("references/loop-boss-combo.md", "gameplayModules.bossCombo"),
     ("references/loop-daily-cards.md", "gameplayModules.dailyGoalCards"),
@@ -121,6 +122,8 @@ def is_module_active(rule: str, decisions: dict[str, Any]) -> bool:
         return True
     if rule == "pixSupport":
         return decisions.get("pixSupport") is True
+    if rule == "monetization":
+        return decisions.get("pixSupport") is True or decisions.get("bookShelves") is True
     if rule == "sfx":
         return decisions.get("sfx") not in (None, "none", "", False)
     if rule.startswith("gameplayModules."):

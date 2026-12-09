@@ -12,4 +12,5 @@ Ao gerar ou atualizar qualquer solução com a skill, verifique:
 8. [ ] **[Sempre]** O idioma (PT, EN ou PT+EN) foi definido, sem strings hardcoded, com paridade de chaves, alternador (se bilíngue) e rodapé traduzido?
 9. [ ] **[Se `sfx != "none"`]** Kit definido, toggle on/off persistido, desligado por padrão, tocando só após interação e com rótulos i18n?
 10. [ ] **[Se `pixSupport == true`]** Há um card compacto próximo ao rodapé com a chave `camisgamedev@gmail.com`, cópia em 1 clique com feedback, paridade PT/EN ("Pix — Brazil" em EN), zero concessão de XP/vantagens e reação de agradecimento do mascote + SFX sutil (se som ativo)?
-11. [ ] **[Sempre]** O manifesto `.agents/cami-brand.json` foi salvo/atualizado no projeto com `appliedCommit`, `decisions` e `mappedFiles`?
+11. [ ] **[Se `pixSupport == true` ou `bookShelves == true`]** O módulo `references/ethical-monetization.md` foi aplicado: zero anúncios/paywall, apoio fora do gameplay e dispensável, afiliado Amazon com divulgação visível e checklist da seção 5 do módulo aprovado?
+12. [ ] **[Sempre]** O manifesto `.agents/cami-brand.json` foi salvo/atualizado no projeto com `appliedCommit`, `decisions` e `mappedFiles`?

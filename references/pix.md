@@ -14,3 +14,4 @@
   * Copiar a chave ou apoiar **jamais concede XP, níveis, streak, moedas ou vantagens** (alinhado ao princípio de *Respeito ao usuário*).
   * Ao copiar a chave, exibir estado temporário de confirmação no botão (`✓ Chave Pix copiada!` / `✓ Pix key copied!`) + toast acessível (`aria-live="polite"`), disparar **fala curta de agradecimento empático no mascote** (se o projeto possuir mascote) e tocar **SFX sutil** (`moeda`, **exclusivamente** se o áudio já estiver ativado pelo usuário).
 * **Paridade PT / EN:** Seguir as regras de dicionário i18n em `references/i18n.md` (contextualizando em EN como *"Support via Pix (Brazil)"*).
+* **Posicionamento, selos simbólicos, estantes de livros Amazon e microcopy:** ver [`ethical-monetization.md`](./ethical-monetization.md).
