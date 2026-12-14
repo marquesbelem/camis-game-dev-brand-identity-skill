@@ -7,7 +7,9 @@ description: Atualiza incrementalmente um projeto com as novidades locais da ski
 
 Use este comando após atualizar a cópia/submódulo local da skill Camis GameDev no projeto para aplicar **somente o que mudou** desde a última sincronização registrada em `.agents/cami-brand.json`.
 
-> **Atalho dedicado (`/cami-update topbar`):** se o usuário invocar `/cami-update topbar` ou pedir para atualizar apenas a barra superior e o mini-avatar em popup, siga diretamente [`../cami-update-topbar/SKILL.md`](../cami-update-topbar/SKILL.md).
+> **Atalhos dedicados:**
+> * **`/cami-update gamification` (ou `/cami-gamification`):** para configurar, adicionar ou evoluir capacidades de gamificação sem varrer o projeto, siga diretamente [`../cami-gamification/SKILL.md`](../cami-gamification/SKILL.md).
+> * **`/cami-update topbar` (ou `/cami-update-topbar`):** para atualizar apenas a barra superior e o mini-avatar em popup, siga diretamente [`../cami-update-topbar/SKILL.md`](../cami-update-topbar/SKILL.md).
 
 ## Regras de Ouro de Economia de Tokens
 1. **NUNCA** execute `git fetch` ou `git pull` na pasta da skill (a comparação é 100% local contra o commit atual do submódulo/clone).

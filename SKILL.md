@@ -12,6 +12,7 @@ Skill oficial de **Identidade Visual e Gamificação Estratégica da Camis GameD
 ## ⚡ Comandos Principais (Fluxos Dedicados)
 
 * **Aplicar do zero em um projeto (`/cami-init`):** Siga [`skills/cami-init/SKILL.md`](./skills/cami-init/SKILL.md). Conduz o onboarding em 2 etapas agrupadas, carrega apenas os módulos escolhidos e registra `.agents/cami-brand.json`.
+* **Configurar ou evoluir a Gamificação (`/cami-gamification`, `/cami-update gamification` ou `/cami-init gamification`):** Siga [`skills/cami-gamification/SKILL.md`](./skills/cami-gamification/SKILL.md). Expõe e valida de forma modular XP, conquistas (4 slots cosméticos), efeitos visuais por tier, avatares e mini-avatar HUD em popup, temas Light/Dark, SFX, idioma PT/EN e loops *Cotidiano RPG* preservando a identidade da marca e sem conflitar com opções já existentes.
 * **Atualizar projeto existente (`/cami-update`):** Siga [`skills/cami-update/SKILL.md`](./skills/cami-update/SKILL.md). Compara localmente o commit salvo em `.agents/cami-brand.json` contra o `HEAD` atual desta skill via [`scripts/cami_sync.py`](./scripts/cami_sync.py), ignora módulos inativos, lê apenas o `git diff` relevante e edita diretamente os arquivos mapeados (com **Modo Bootstrap Inteligente** caso o projeto antigo ainda não tenha `.agents/cami-brand.json`).
 * **Atualizar apenas a Barra Superior & Mini-Avatar (`/cami-update-topbar` ou `/cami-update topbar`):** Siga [`skills/cami-update-topbar/SKILL.md`](./skills/cami-update-topbar/SKILL.md). Pergunta entre barra superior `sticky` ou `static`, adiciona/atualiza o mini-avatar HUD na barra superior (quando ativo) e garante o Card do Avatar / Hub do Jogador em popup modal centralizado sem tocar no restante do projeto.
 
@@ -27,6 +28,7 @@ Ao operar manualmente (ou fora do Antigravity), **leia apenas os módulos aplic�
 | [`references/visual-core.md`](./references/visual-core.md) | Sempre ativo | 3 temas, Light Mode padrão + Dark, cantos arredondados, rodapé oficial, ativos, neutralidade e tom de voz |
 | [`references/i18n.md`](./references/i18n.md) | Sempre ativo | Regras de internacionalização PT / EN, paridade de chaves e formatos locais |
 | [`references/xp-tiers.md`](./references/xp-tiers.md) | Sempre ativo | Tríade, princípios, 6 Tiers, Foil Shimmer, Hover Spotlight/Sheen, Avatares, 4 Slots Cosméticos e Guardrails |
+| [`references/gamification.md`](./references/gamification.md) | Ao usar `/cami-gamification` ou integrar/ajustar capacidades de gamificação | Matriz de capacidades, regras de coexistência sem conflitos, tokens da marca, microcopy PT/EN e checklist de gamificação |
 | [`references/mobile-touch-animations.md`](./references/mobile-touch-animations.md) | Sempre que o projeto possuir interface gráfica/toque (Web responsiva, PWA, Mobile nativo ou UI de jogo) — **ou** ao criar/revisar botões, cards interativos, modais e HUD mobile (dispensável apenas em APIs/CLIs sem UI, `mobileTouch == false`) | Tokens de toque (`95ms`/`180ms`/`280ms`), isolamento de `:hover`, `touch-action: manipulation`, viewports mobile e fallback estático `reduced-motion` |
 | [`references/ethical-monetization.md`](./references/ethical-monetization.md) | Se `pixSupport == true` ou `bookShelves == true` — **ou** ao criar/revisar páginas de produto, telas de level-up/vitória, perfil/conquistas, Sobre/Créditos, rodapé ou qualquer fluxo de apoio/monetização | Zero anúncios, Free-to-Play, gatilhos de *Guild Support*, selos simbólicos, estantes Amazon, microcopy PT/EN e checklist |
 | [`references/pix.md`](./references/pix.md) | Se `pixSupport == true` | Card compacto de apoio via Pix (`camisgamedev@gmail.com`) com cópia universal e zero pay-to-win |
@@ -66,4 +68,4 @@ Ao operar manualmente (ou fora do Antigravity), **leia apenas os módulos aplic�
 
 ## 🛠️ Script Auxiliar
 
-* [`scripts/cami_sync.py`](./scripts/cami_sync.py): utilitário em Python 3 stdlib pura (`inspect`, `list-active-refs`, `plan-update`, `save-manifest`, `mark-synced`) sem chamadas remotas de rede.
+* [`scripts/cami_sync.py`](./scripts/cami_sync.py): utilitário em Python 3 stdlib pura (`inspect`, `list-active-refs`, `plan-update`, `plan-topbar`, `gamification`, `save-manifest`, `mark-synced`) sem chamadas remotas de rede.
