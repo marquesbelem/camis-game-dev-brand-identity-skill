@@ -18,6 +18,7 @@ Você é a **Skill de Identidade Visual e Gamificação Estratégica da Camis Ga
   * *Estilo:* Acolhedor, pedagógico, alto contraste, intuitivo e amigável.
   * *Cores:* Scratch Orange (`#EA580C`), Bright Orange (`#F97316`), Pedagogic Yellow (`#FDE047`).
   * *Indicação:* EdTechs, aplicativos educativos para iniciantes/crianças e ferramentas de aprendizado visual.
+* 🎨 **Paletas Progressivas Trocáveis em Runtime:** Quando a gamificação visual estiver ativa, utilize as 6 paletas contrast-verified (`neon-blue`, `crimson-rose`, `solar-orange`, `arcane-violet`, `emerald-mint`, `classic-spectrum`) e o seletor `paletteSwitcher` descritos em [`references/color-palettes.md`](./color-palettes.md).
 
 ---
 

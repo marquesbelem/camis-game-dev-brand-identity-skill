@@ -31,6 +31,7 @@ MODULE_SPECS: list[tuple[str, str]] = [
     ("references/visual-core.md", "always"),
     ("references/i18n.md", "always"),
     ("references/xp-tiers.md", "xpTiers"),
+    ("references/color-palettes.md", "xpTiers"),
     ("references/gamification.md", "xpTiers"),
     ("references/mobile-touch-animations.md", "mobileTouch"),
     ("references/checklist.md", "always"),
@@ -715,6 +716,7 @@ GAMIFICATION_FOCUS_CHOICES = (
     "fx",
     "avatars",
     "themes",
+    "palettes",
     "sfx",
     "language",
     "loops",
@@ -727,6 +729,19 @@ VALID_TOPBAR_MODES = ("sticky", "static")
 VALID_XP_CURVES = ("standard", "fast-50", "custom")
 VALID_AVATAR_FORMATS = ("simplified", "full-hero", "none")
 VALID_TIER_SCOPES = ("global-progressive-t0", "global-milestones-t2-t4", "avatar-only", "none")
+VALID_GAMIFICATION_PALETTES = (
+    "neon-blue",
+    "crimson-rose",
+    "solar-orange",
+    "arcane-violet",
+    "emerald-mint",
+    "classic-spectrum",
+)
+THEME_TO_DEFAULT_PALETTE: dict[str, str] = {
+    "unity-dark-blue": "neon-blue",
+    "roblox-crimson": "crimson-rose",
+    "scratch-orange": "solar-orange",
+}
 VALID_SFX_KITS = ("none", "retro", "suave")
 GAMEPLAY_LOOP_REFS: tuple[tuple[str, str], ...] = (
     ("bossCombo", "references/loop-boss-combo.md"),
@@ -767,6 +782,7 @@ def build_effective_gamification_decisions(
         "xpCurve": "standard",
         "avatarCardFormat": "simplified",
         "tierVisualScope": "global-progressive-t0",
+        "paletteSwitcher": True,
         "sfx": "none",
         "cursorFx": True,
         "mobileTouch": True,
@@ -774,6 +790,10 @@ def build_effective_gamification_decisions(
     for k, default_val in defaults.items():
         if combined.get(k) is None:
             combined[k] = default_val
+    if combined.get("gamificationPalette") is None:
+        combined["gamificationPalette"] = THEME_TO_DEFAULT_PALETTE.get(
+            str(combined.get("theme")), "neon-blue"
+        )
 
     base_loops = {
         "bossCombo": False,
@@ -795,6 +815,7 @@ def build_effective_gamification_decisions(
         ("xpCurve", VALID_XP_CURVES),
         ("avatarCardFormat", VALID_AVATAR_FORMATS),
         ("tierVisualScope", VALID_TIER_SCOPES),
+        ("gamificationPalette", VALID_GAMIFICATION_PALETTES),
         ("sfx", VALID_SFX_KITS),
     )
     for key, allowed in enum_checks:
@@ -835,6 +856,7 @@ def select_focused_gamification_refs(
             "references/visual-core.md",
             "references/i18n.md",
             "references/xp-tiers.md",
+            "references/color-palettes.md",
             "references/mobile-touch-animations.md",
             "references/sfx.md",
         ):
@@ -860,7 +882,8 @@ def select_focused_gamification_refs(
             "references/mobile-touch-animations.md",
             "references/mobile-touch-animations.md" in active_set,
         )
-    elif focus == "themes":
+    elif focus in ("themes", "palettes"):
+        add_if("references/color-palettes.md", "references/color-palettes.md" in active_set)
         add_if("references/visual-core.md")
         add_if("references/xp-tiers.md", "references/xp-tiers.md" in active_set)
     elif focus == "sfx":
@@ -956,6 +979,9 @@ def cmd_gamification(args: argparse.Namespace) -> int:
         "themes": {
             "theme": effective_decisions.get("theme"),
             "colorMode": effective_decisions.get("colorMode"),
+            "gamificationPalette": effective_decisions.get("gamificationPalette"),
+            "paletteSwitcher": effective_decisions.get("paletteSwitcher", True),
+            "availablePalettes": list(VALID_GAMIFICATION_PALETTES),
             "lightFirst": True,
             "roundedCorners": True,
         },

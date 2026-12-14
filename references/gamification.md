@@ -14,7 +14,7 @@ O subcomando expõe todas as capacidades de gamificação da skill sob **Progres
 | **Conquistas (4 Slots)** | `avatarCardFormat != "none"` ou `tierVisualScope != "avatar-only"` | `gamificationEngine`, `avatarCard` | [`xp-tiers.md`](./xp-tiers.md) (`title`, `aura`, `crest` / *Card Crest* nos cards principais, `celebration` `+`, `[ ]`, `★`, `X` e `+XP` foil; auto-equip da mais rara + toggle `aria-pressed` persistido) |
 | **Efeitos Visuais** | `tierVisualScope` (`global-progressive-t0` \| `global-milestones-t2-t4` \| `avatar-only`), `cursorFx` | `tokens`, `gamificationEngine`, cards mapeados | [`xp-tiers.md`](./xp-tiers.md) & [`mobile-touch-animations.md`](./mobile-touch-animations.md) (`.tier-foil-title`, *Triple-Layer Glow* + borda tricolor `border-box` em `.camis-surface-card`/`.camis-subcard`, *Cursor Spotlight* `::before` + *Card Sheen* `::after`, fallback estático `prefers-reduced-motion: reduce`) |
 | **Avatares & Hub Modal** | `avatarCardFormat` (`simplified` \| `full-hero` \| `none`), `topbarMode` | `topbar`, `avatarCard`, `layout` | [`xp-tiers.md`](./xp-tiers.md) & [`visual-core.md`](./visual-core.md) (Mascote SVG em 6 estágios + moldura do tier + símbolos `assets/SÍMBOLOS/` + *RPG Companion Squad*; Pílula HUD na `topbar` abrindo Hub em popup modal centralizado) |
-| **Temas & Modos** | `theme` (`unity-dark-blue` \| `roblox-crimson` \| `scratch-orange`), `colorMode` (`light-only` \| `light-and-dark`) | `tokens`, `layout` | [`visual-core.md`](./visual-core.md) (Light-first obrigatório + Dark opcional; `--accent` governa botões/links/foco e `--tier-*` governa molduras, barras, insígnias e atmosfera) |
+| **Temas & Modos** | `theme` (`unity-dark-blue` \| `roblox-crimson` \| `scratch-orange`), `colorMode` (`light-only` \| `light-and-dark`), `gamificationPalette` (`neon-blue` \| `crimson-rose` \| `solar-orange` \| `arcane-violet` \| `emerald-mint` \| `classic-spectrum`), `paletteSwitcher` (`true` \| `false`) | `tokens`, `layout`, `topbar` | [`visual-core.md`](./visual-core.md) & [`color-palettes.md`](./color-palettes.md) (Light-first + Dark opcional; 6 paletas WCAG AA trocáveis em runtime sem perder XP ou conquistas; `--accent` vs `--tier-*`) |
 | **Efeitos Sonoros** | `sfx` (`none` \| `retro` \| `suave`) | `sfx` | [`sfx.md`](./sfx.md) (`assets/SFX/<kit>/` em OGG/WAV, opt-in desligado por padrão com toggle `🔊`/`🔇` persistido) |
 | **Idioma (PT / EN)** | `language` (`bilingual` \| `pt-BR` \| `en`) | `i18n`, `footer` | [`i18n.md`](./i18n.md) (dicionários sem strings hardcoded, paridade PT/EN, fallback `pt-BR`, alternador `PT \| EN` quando bilíngue) |
 | **Loops Cotidiano RPG** | `gameplayModules.bossCombo`, `dailyGoalCards`, `mascotCampfire`, `ioHorde` | `gamificationEngine` | [`loop-boss-combo.md`](./loop-boss-combo.md), [`loop-daily-cards.md`](./loop-daily-cards.md), [`loop-mascot-campfire.md`](./loop-mascot-campfire.md), [`loop-io-horde.md`](./loop-io-horde.md) |
@@ -39,6 +39,8 @@ O subcomando expõe todas as capacidades de gamificação da skill sob **Progres
    * Se `sfx` for `retro` ou `suave`, copie apenas `assets/SFX/<kit>/` e mapeie exclusivamente os eventos dos módulos ativos.
 6. **Preservação de Opções Não Relacionadas no Manifesto:**
    * Invocar `/cami-gamification` **nunca** sobrescreve `pixSupport`, `bookShelves` ou `topbarMode` já salvos em `.agents/cami-brand.json` (a menos que o usuário peça alteração explícita) e preserva integralmente a regra de [`ethical-monetization.md`](./ethical-monetization.md): apoio voluntário ou Pix jamais concede XP, tier ou vantagem.
+7. **Troca Não-Destrutiva de Paleta (`paletteSwitcher`):**
+   * Alternar `gamificationPalette` em runtime altera apenas os tokens visuais e a preferência persistida, mantendo intactos XP, tier atual/travado, streak, conquistas e missões (ver [`color-palettes.md`](./color-palettes.md)).
 
 ---
 
@@ -84,7 +86,7 @@ Todas as strings de gamificação devem residir nos dicionários de tradução (
 1. [ ] Apenas os módulos ativos (`activeGamificationReferences`) foram carregados e implementados, sem código morto de módulos desligados.
 2. [ ] Nenhuma opção conflitante foi gerada (`avatarCardFormat == "none"` oculta mini-avatar/popup; `cursorFx == false` desliga spotlight, sheen e rastro; `pixSupport`/`topbarMode` preservados).
 3. [ ] Light Mode é o padrão (`data-theme="light"`), Dark Mode funciona quando ativo, cards usam `16px–24px` e botões/pílulas usam `9999px`.
-4. [ ] `--accent` governa botões/links/foco enquanto `--tier-*` governa molduras, barras, insígnias e atmosfera; sem arquétipos de jogador.
+4. [ ] `--accent` governa botões/links/foco enquanto `--tier-*` governa molduras, barras, insígnias e atmosfera; sem arquétipos de jogador; paletas (`gamificationPalette`) mantêm contraste WCAG AA (`>= 4.5:1`) em Claro/Escuro e troca sem perda de progresso quando `paletteSwitcher == true`.
 5. [ ] Conquistas suportam os 4 slots cosméticos com auto-equip e toggle individual (`aria-pressed`), e a Trilha dos 6 Tiers suporta trava visual de XP.
 6. [ ] Microcopy PT/EN possui paridade total de chaves i18n, sem strings hardcoded, e o rodapé oficial `http://cmbelem.vercel.app/` permanece intacto.
 7. [ ] `@media (prefers-reduced-motion: reduce)` oferece fallback estático e `:hover` contínuo está isolado em `@media (hover: hover) and (pointer: fine)`.

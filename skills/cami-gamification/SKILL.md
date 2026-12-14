@@ -19,7 +19,7 @@ Use este subcomando para configurar, adicionar ou evoluir **capacidades de gamif
 
 ## Passo 1: Inspecionar Estado de Gamificação
 
-Execute (passe `--focus <all|xp|achievements|fx|avatars|themes|sfx|language|loops>` se o usuário pedir uma capacidade específica):
+Execute (passe `--focus <all|xp|achievements|fx|avatars|themes|palettes|sfx|language|loops>` se o usuário pedir uma capacidade específica):
 ```bash
 python "<skill_root>/scripts/cami_sync.py" gamification --project-root . --focus all
 ```
@@ -33,7 +33,7 @@ Use os valores atuais de `.agents/cami-brand.json` como padrão para preservar o
 * **XP & Progresso:** `goal`, `segment`, `xpCurve` (`standard` | `fast-50` | `custom`).
 * **Conquistas & Avatares:** `avatarCardFormat` (`simplified` recomendado | `full-hero` | `none`) — quando ativo, mini-avatar HUD na `topbar` abre o Hub (`Avatar & XP`, `6 Tiers`, `Conquistas` com 4 slots cosméticos e toggle individual).
 * **Efeitos Visuais:** `tierVisualScope` (`global-progressive-t0` recomendado | `global-milestones-t2-t4` | `avatar-only`) e `cursorFx` (`true` | `false`).
-* **Temas & Idioma:** `theme` (`unity-dark-blue` | `roblox-crimson` | `scratch-orange`), `colorMode` (`light-and-dark` | `light-only`) e `language` (`bilingual` | `pt-BR` | `en`).
+* **Temas, Paletas & Idioma:** `theme` (`unity-dark-blue` | `roblox-crimson` | `scratch-orange`), `colorMode` (`light-and-dark` | `light-only`), `gamificationPalette` (`neon-blue` | `crimson-rose` | `solar-orange` | `arcane-violet` | `emerald-mint` | `classic-spectrum`), `paletteSwitcher` (`true` | `false`) e `language` (`bilingual` | `pt-BR` | `en`).
 * **Áudio & Loops *Cotidiano RPG*:** `sfx` (`none` | `retro` | `suave`) e `gameplayModules` (`bossCombo`, `dailyGoalCards`, `mascotCampfire`, `ioHorde`).
 
 ---
