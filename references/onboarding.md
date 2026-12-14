@@ -13,6 +13,8 @@
 <!-- @onboarding-key: gameplayModules.ioHorde | values: true, false -->
 <!-- @onboarding-key: avatarCardFormat | values: simplified, full-hero, none -->
 <!-- @onboarding-key: tierVisualScope | values: global-progressive-t0, global-milestones-t2-t4, avatar-only -->
+<!-- @onboarding-key: gamificationPalette | values: neon-blue, crimson-rose, solar-orange, arcane-violet, emerald-mint, classic-spectrum -->
+<!-- @onboarding-key: paletteSwitcher | values: true, false -->
 <!-- @onboarding-key: sfx | values: none, retro, suave -->
 
 # 🚦 Fluxo Obrigatório de Inicialização (Onboarding do Projeto)
@@ -98,3 +100,7 @@ A gamificação é o núcleo que transforma o projeto em uma experiência memor�
 6. **Incluir efeitos sonoros de gamificação?** (`sfx`: `none` | `retro` | `suave`)
    * Se **Não (`none`)**: nenhum áudio no projeto.
    * Se **Sim**: pergunte qual kit (`assets/SFX/`): 🎮 **Retro 8-bit** (`retro` — chiptune, coerente com a intro da marca) ou 🎧 **Suave** (`suave` — senoidal, moderno). Aplique `references/sfx.md`.
+
+7. **Qual paleta de cores progressiva usar e o usuário poderá trocá-la depois?** (`gamificationPalette` e `paletteSwitcher`)
+   * **Paleta inicial (`gamificationPalette`):** `neon-blue` (padrão Tema 1), `crimson-rose` (padrão Tema 2), `solar-orange` (padrão Tema 3), `arcane-violet`, `emerald-mint` ou `classic-spectrum`.
+   * **Troca em runtime (`paletteSwitcher`):** **Sim (`true` — Recomendado)** exibe seletor arredondado na `topbar` / Hub do Jogador para trocar de paleta a qualquer momento sem perder XP ou conquistas; **Não (`false`)** fixa a paleta escolhida. Aplique `references/color-palettes.md`.

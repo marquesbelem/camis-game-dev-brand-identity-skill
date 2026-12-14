@@ -127,7 +127,7 @@ A gamificação é guiada **somente por XP e conquistas** — a interface funcio
 * **Seleção de Visual na Trilha dos 6 Tiers + Trava de XP:** Clicar em qualquer tier anterior já desbloqueado volta todo o visual da aplicação para aquele tier e **bloqueia automaticamente a evolução de XP** até que o último tier desbloqueado seja selecionado novamente.
 * **Toggle Unificado de Efeitos no Mouse (`cursorFx`):** Ao desativar os mini-avatares do cursor, o círculo luminoso (*Cursor Spotlight* / *Sheen*) nos cards e o rastro de gemas na posição do mouse também são desativados.
 * **Acessibilidade & Integridade:** Tema Claro padrão (com Dark Mode opcional), contraste WCAG AA, XP monotônico (nunca diminui) e equivalentes estáticos elegantes para `prefers-reduced-motion`.
-* **Demo de referência:** [`demo/xp-visual-progression/index.html`](demo/xp-visual-progression/index.html) (com os 3 temas, PT/EN, alternador de Card Simplificado/Completo, seletor de alcance visual Global/Marcos/Avatar, ativos reais e SFX opcional).
+* **Demo de referência:** [`demo/xp-visual-progression/index.html`](demo/xp-visual-progression/index.html) (com os 3 temas, **seletor ao vivo de 6 paletas de cores progressivas** conforme [`references/color-palettes.md`](./references/color-palettes.md) sem perda de XP/conquistas, PT/EN, alternador de Card Simplificado/Completo, seletor de alcance visual Global/Marcos/Avatar, ativos reais e SFX opcional).
 
 ### ⚔️ Loops Ativos "Cotidiano RPG" (Diversão & Retenção Diária)
 
@@ -172,6 +172,7 @@ A skill pode ser utilizada para construir soluções em qualquer linguagem ou te
 │   ├── 📄 ethical-monetization.md <- Zero anúncios, Guild Support, estantes Amazon, microcopy PT/EN
 │   ├── 📄 sfx.md             <- Kits de áudio retro/suave e opt-in
 │   ├── 📄 xp-tiers.md        <- Motor de XP, 6 Tiers, Foil Shimmer, Avatares e 4 Slots
+│   ├── 📄 color-palettes.md  <- 6 paletas progressivas WCAG AA + troca em runtime sem perda de XP
 │   ├── 📄 gamification.md    <- Guia detalhado do subcomando Gamification (capacidades, coexistência e PT/EN)
 │   ├── 📄 mobile-touch-animations.md <- Animações táteis mobile, isolamento hover & reduced-motion
 │   ├── 📄 loop-boss-combo.md <- Everyday RPG: Boss Fight & Combo
@@ -226,7 +227,7 @@ git clone https://github.com/marquesbelem/cami-brand-identity-skill.git .agents/
    * O agente detecta sua stack, conduz o onboarding em **2 etapas agrupadas**, carrega **somente** os módulos de `references/` que você ativou e grava o manifesto versionado **`.agents/cami-brand.json`** (contendo o commit aplicado, suas escolhas e o mapa `mappedFiles` dos arquivos da marca/gamificação).
 2. **Configurando ou evoluindo a Gamificação (`/cami-gamification`, `/cami-init gamification` ou `/cami-update gamification`):**
    * Digite `/cami-gamification` (ou `/cami-update gamification`) para expor e ajustar de forma modular **XP**, **conquistas (4 slots cosméticos)**, **efeitos visuais** (*Foil Shimmer*, *Spotlight/Sheen*, `reduced-motion`), **avatares e mini-avatar HUD em popup**, **temas Light/Dark**, **SFX (`retro`/`suave`)**, **idioma PT/EN** e **loops *Cotidiano RPG***.
-   * Via CLI local: `python scripts/cami_sync.py gamification --project-root . --focus all` (ou `--focus xp|achievements|fx|avatars|themes|sfx|language|loops`) inspeciona decisões sem conflitar com opções existentes (`pixSupport`, `bookShelves`, `topbarMode`) e retorna apenas as referências necessárias.
+   * Via CLI local: `python scripts/cami_sync.py gamification --project-root . --focus all` (ou `--focus xp|achievements|fx|avatars|themes|palettes|sfx|language|loops`) inspeciona decisões sem conflitar com opções existentes (`pixSupport`, `bookShelves`, `topbarMode`) e retorna apenas as referências necessárias.
 3. **Atualizando com o que há de novo (`/cami-update`):**
    * Primeiro atualize sua cópia/submódulo local via Git quando desejar:
      ```bash
@@ -246,3 +247,5 @@ git clone https://github.com/marquesbelem/cami-brand-identity-skill.git .agents/
 > *"Quero criar um jogo educativo em Godot. Aplique a identidade visual da Camis GameDev e sugira o sistema de XP, conquistas e a progressão visual por tiers."*
 
 > *"Gere um componente de card de progresso em React com Tailwind, seguindo os botões e cards arredondados da marca, no tema claro com o rodapé oficial."*
+
+> *"/cami-gamification Adicione a paleta Violeta Arcano com seletor ao vivo para o usuário trocar de paleta sem perder XP nem conquistas."*

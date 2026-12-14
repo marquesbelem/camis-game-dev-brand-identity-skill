@@ -44,6 +44,7 @@ Leia **exclusivamente** [`../../references/onboarding.md`](../../references/onbo
    * `gameplayModules` (`bossCombo`, `dailyGoalCards`, `mascotCampfire`, `ioHorde`)
    * `avatarCardFormat` (`simplified` — recomendado, abre em popup via mini-avatar na barra superior com Card + 6 Tiers + Conquistas —, `full-hero` em popup, ou `none` para ocultar mini-avatar e popup)
    * `tierVisualScope` (`global-progressive-t0` — recomendado —, `global-milestones-t2-t4` ou `avatar-only`)
+   * `gamificationPalette` (`neon-blue` | `crimson-rose` | `solar-orange` | `arcane-violet` | `emerald-mint` | `classic-spectrum`) e `paletteSwitcher` (`true` recomendado | `false`)
    * `sfx` (`none`, `retro` ou `suave`)
 
 ---

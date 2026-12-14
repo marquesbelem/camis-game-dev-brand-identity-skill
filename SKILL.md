@@ -28,6 +28,7 @@ Ao operar manualmente (ou fora do Antigravity), **leia apenas os módulos aplic�
 | [`references/visual-core.md`](./references/visual-core.md) | Sempre ativo | 3 temas, Light Mode padrão + Dark, cantos arredondados, rodapé oficial, ativos, neutralidade e tom de voz |
 | [`references/i18n.md`](./references/i18n.md) | Sempre ativo | Regras de internacionalização PT / EN, paridade de chaves e formatos locais |
 | [`references/xp-tiers.md`](./references/xp-tiers.md) | Sempre ativo | Tríade, princípios, 6 Tiers, Foil Shimmer, Hover Spotlight/Sheen, Avatares, 4 Slots Cosméticos e Guardrails |
+| [`references/color-palettes.md`](./references/color-palettes.md) | Sempre que gamificação visual estiver ativa ou ao escolher/trocar paleta de cores | 6 paletas progressivas WCAG AA (`neon-blue` → `classic-spectrum`), troca em runtime (`paletteSwitcher`) sem perda de XP/conquistas e propagação em UI/FX |
 | [`references/gamification.md`](./references/gamification.md) | Ao usar `/cami-gamification` ou integrar/ajustar capacidades de gamificação | Matriz de capacidades, regras de coexistência sem conflitos, tokens da marca, microcopy PT/EN e checklist de gamificação |
 | [`references/mobile-touch-animations.md`](./references/mobile-touch-animations.md) | Sempre que o projeto possuir interface gráfica/toque (Web responsiva, PWA, Mobile nativo ou UI de jogo) — **ou** ao criar/revisar botões, cards interativos, modais e HUD mobile (dispensável apenas em APIs/CLIs sem UI, `mobileTouch == false`) | Tokens de toque (`95ms`/`180ms`/`280ms`), isolamento de `:hover`, `touch-action: manipulation`, viewports mobile e fallback estático `reduced-motion` |
 | [`references/ethical-monetization.md`](./references/ethical-monetization.md) | Se `pixSupport == true` ou `bookShelves == true` — **ou** ao criar/revisar páginas de produto, telas de level-up/vitória, perfil/conquistas, Sobre/Créditos, rodapé ou qualquer fluxo de apoio/monetização | Zero anúncios, Free-to-Play, gatilhos de *Guild Support*, selos simbólicos, estantes Amazon, microcopy PT/EN e checklist |
@@ -63,6 +64,16 @@ Ao operar manualmente (ou fora do Antigravity), **leia apenas os módulos aplic�
 * **Acessibilidade:** preserve `:focus-visible` e entregue fallback tátil estático (contorno + contraste) sob `prefers-reduced-motion: reduce`.
 
 👉 **Antes de implementar UI interativa/mobile, carregue [`references/mobile-touch-animations.md`](./references/mobile-touch-animations.md).**
+
+---
+
+## 🎨 Paletas de Cores Progressivas (Gatilho Rápido)
+
+**Gatilho:** ao configurar a gamificação ou permitir que o usuário escolha/troque a paleta de cores do tema visual em runtime (`gamificationPalette`, `paletteSwitcher`).
+* **6 Paletas Oficiais (WCAG AA em Claro & Escuro):** `neon-blue`, `crimson-rose`, `solar-orange`, `arcane-violet`, `emerald-mint` e `classic-spectrum`, propagadas para XP, conquistas, cards, botões, avatares e efeitos visuais.
+* **Troca Sem Perda de Progresso:** alterar a paleta atualiza apenas tokens visuais e preferência salva, preservando 100% do XP, tiers, streaks e conquistas.
+
+👉 **Antes de implementar seleção/troca de paletas, carregue [`references/color-palettes.md`](./references/color-palettes.md).** Demo: [`demo/xp-visual-progression/`](./demo/xp-visual-progression/index.html).
 
 ---
 

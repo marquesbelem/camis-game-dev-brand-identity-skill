@@ -31,6 +31,106 @@
     { id: 'legend', xp: 3000, colors: ['#F59E0B', '#22D3EE', '#EC4899'], spark: '#FDE047', glow: 'rgba(168, 85, 247, 0.48)', glowStrong: 'rgba(34, 211, 238, 0.72)', symbol: 'ESTRELA ROXA.png', symbolDark: 'ESTRELA AMARELA.png' }
   ];
 
+  const BRAND_TO_PALETTE = {
+    unity: 'neon-blue',
+    roblox: 'crimson-rose',
+    scratch: 'solar-orange'
+  };
+
+  const GAMIFICATION_PALETTES = {
+    'neon-blue': {
+      brand: 'unity',
+      swatches: ['#1D4ED8', '#0284C7', '#38BDF8'],
+      light: { accent: '#1D4ED8', accentStrong: '#1E40AF', accentSoft: 'rgba(29, 78, 216, 0.14)', accentFg: '#FFFFFF', ink: '#1D4ED8', badge1: '#1E40AF', badge2: '#0369A1', badgeFg: '#FFFFFF', foil: ['#1E3A8A', '#1D4ED8', '#0369A1'] },
+      dark: { accent: '#2563EB', accentStrong: '#1D4ED8', accentSoft: 'rgba(37, 99, 235, 0.22)', accentFg: '#FFFFFF', ink: '#60A5FA', badge1: '#1D4ED8', badge2: '#0369A1', badgeFg: '#FFFFFF', foil: ['#93C5FD', '#38BDF8', '#67E8F9'] },
+      supernovaBorder: 'linear-gradient(135deg, #FDE047, #22D3EE, #3B82F6, #6366F1, #38BDF8, #F59E0B)',
+      supernovaConic: 'conic-gradient(#FDE047, #22D3EE, #3B82F6, #6366F1, #38BDF8, #F59E0B, #FDE047)',
+      tiers: [
+        { colors: ['#1E40AF', '#3B82F6', '#93C5FD'], spark: '#BAE6FD', glow: 'rgba(59, 130, 246, 0.28)', glowStrong: 'rgba(59, 130, 246, 0.5)', symbol: '+ AZUL.png', symbolDark: '+ BRANCO.png' },
+        { colors: ['#1D4ED8', '#0EA5E9', '#7DD3FC'], spark: '#E0F2FE', glow: 'rgba(14, 165, 233, 0.34)', glowStrong: 'rgba(14, 165, 233, 0.58)', symbol: 'COLCHETE AZUL.png', symbolDark: 'COLCHETE BRANCO.png' },
+        { colors: ['#0369A1', '#22D3EE', '#FACC15'], spark: '#FEF08A', glow: 'rgba(34, 211, 238, 0.38)', glowStrong: 'rgba(34, 211, 238, 0.62)', symbol: 'ESTRELA AZUL.png', symbolDark: 'ESTRELA AMARELA.png' },
+        { colors: ['#1E3A8A', '#38BDF8', '#818CF8'], spark: '#A5F3FC', glow: 'rgba(56, 189, 248, 0.42)', glowStrong: 'rgba(129, 140, 248, 0.62)', symbol: 'X AZUL.png', symbolDark: 'X BRANCO.png' },
+        { colors: ['#0284C7', '#4F46E5', '#22D3EE'], spark: '#E0F2FE', glow: 'rgba(79, 70, 229, 0.44)', glowStrong: 'rgba(34, 211, 238, 0.66)', symbol: 'ESTRELA AZUL.png', symbolDark: 'ESTRELA AZUL.png' },
+        { colors: ['#2563EB', '#22D3EE', '#FACC15'], spark: '#FDE047', glow: 'rgba(34, 211, 238, 0.5)', glowStrong: 'rgba(37, 99, 235, 0.72)', symbol: 'ESTRELA AZUL.png', symbolDark: 'ESTRELA AMARELA.png' }
+      ]
+    },
+    'crimson-rose': {
+      brand: 'roblox',
+      swatches: ['#BE123C', '#E11D48', '#FB7185'],
+      light: { accent: '#BE123C', accentStrong: '#9F1239', accentSoft: 'rgba(190, 18, 60, 0.14)', accentFg: '#FFFFFF', ink: '#BE123C', badge1: '#9F1239', badge2: '#BE123C', badgeFg: '#FFFFFF', foil: ['#881337', '#BE123C', '#9A3412'] },
+      dark: { accent: '#E11D48', accentStrong: '#BE123C', accentSoft: 'rgba(225, 29, 72, 0.22)', accentFg: '#FFFFFF', ink: '#FDA4AF', badge1: '#BE123C', badge2: '#E11D48', badgeFg: '#FFFFFF', foil: ['#FDA4AF', '#FB7185', '#FDE047'] },
+      supernovaBorder: 'linear-gradient(135deg, #FB7185, #E11D48, #F59E0B, #EC4899, #A855F7, #FDE047)',
+      supernovaConic: 'conic-gradient(#FB7185, #E11D48, #F59E0B, #EC4899, #A855F7, #FDE047, #FB7185)',
+      tiers: [
+        { colors: ['#9F1239', '#E11D48', '#FDA4AF'], spark: '#FFE4E6', glow: 'rgba(225, 29, 72, 0.28)', glowStrong: 'rgba(225, 29, 72, 0.5)', symbol: '+ AMARELO.png', symbolDark: '+ BRANCO.png' },
+        { colors: ['#BE123C', '#F43F5E', '#FDBA74'], spark: '#FECDD3', glow: 'rgba(244, 63, 94, 0.34)', glowStrong: 'rgba(244, 63, 94, 0.58)', symbol: 'COLCHETE AMARELO.png', symbolDark: 'COLCHETE BRANCO.png' },
+        { colors: ['#B91C1C', '#FB7185', '#FACC15'], spark: '#FEF08A', glow: 'rgba(251, 113, 133, 0.38)', glowStrong: 'rgba(250, 204, 21, 0.6)', symbol: 'ESTRELA AMARELA.png', symbolDark: 'ESTRELA AMARELA.png' },
+        { colors: ['#9F1239', '#EC4899', '#A855F7'], spark: '#F5D0FE', glow: 'rgba(236, 72, 153, 0.42)', glowStrong: 'rgba(168, 85, 247, 0.62)', symbol: 'X ROXO.png', symbolDark: 'X BRANCO.png' },
+        { colors: ['#BE123C', '#DB2777', '#F59E0B'], spark: '#FDE047', glow: 'rgba(219, 39, 119, 0.44)', glowStrong: 'rgba(245, 158, 11, 0.64)', symbol: 'ESTRELA ROXA.png', symbolDark: 'ESTRELA AMARELA.png' },
+        { colors: ['#E11D48', '#F59E0B', '#A855F7'], spark: '#FDE047', glow: 'rgba(225, 29, 72, 0.5)', glowStrong: 'rgba(236, 72, 153, 0.72)', symbol: 'ESTRELA ROXA.png', symbolDark: 'ESTRELA AMARELA.png' }
+      ]
+    },
+    'solar-orange': {
+      brand: 'scratch',
+      swatches: ['#C2410C', '#F59E0B', '#FDE047'],
+      light: { accent: '#C2410C', accentStrong: '#9A3412', accentSoft: 'rgba(194, 65, 12, 0.14)', accentFg: '#FFFFFF', ink: '#B45309', badge1: '#9A3412', badge2: '#B45309', badgeFg: '#FFFFFF', foil: ['#7C2D12', '#C2410C', '#B45309'] },
+      dark: { accent: '#F59E0B', accentStrong: '#FBBF24', accentSoft: 'rgba(245, 158, 11, 0.22)', accentFg: '#0F172A', ink: '#FCD34D', badge1: '#F59E0B', badge2: '#FBBF24', badgeFg: '#0F172A', foil: ['#FDE047', '#FBBF24', '#FDBA74'] },
+      supernovaBorder: 'linear-gradient(135deg, #FDE047, #F97316, #EA580C, #FB7185, #FACC15, #F59E0B)',
+      supernovaConic: 'conic-gradient(#FDE047, #F97316, #EA580C, #FB7185, #FACC15, #F59E0B, #FDE047)',
+      tiers: [
+        { colors: ['#9A3412', '#EA580C', '#FDBA74'], spark: '#FEF08A', glow: 'rgba(234, 88, 12, 0.28)', glowStrong: 'rgba(234, 88, 12, 0.5)', symbol: '+ AMARELO.png', symbolDark: '+ BRANCO.png' },
+        { colors: ['#C2410C', '#F97316', '#FDE047'], spark: '#FEF9C3', glow: 'rgba(249, 115, 22, 0.34)', glowStrong: 'rgba(249, 115, 22, 0.58)', symbol: 'COLCHETE AMARELO.png', symbolDark: 'COLCHETE BRANCO.png' },
+        { colors: ['#B45309', '#F59E0B', '#FDE047'], spark: '#FEF08A', glow: 'rgba(245, 158, 11, 0.38)', glowStrong: 'rgba(253, 224, 71, 0.62)', symbol: 'ESTRELA AMARELA.png', symbolDark: 'ESTRELA AMARELA.png' },
+        { colors: ['#C2410C', '#F59E0B', '#FB7185'], spark: '#FDE047', glow: 'rgba(245, 158, 11, 0.42)', glowStrong: 'rgba(251, 113, 133, 0.62)', symbol: 'X AMARELO.png', symbolDark: 'X BRANCO.png' },
+        { colors: ['#D97706', '#EA580C', '#FACC15'], spark: '#FEF08A', glow: 'rgba(234, 88, 12, 0.44)', glowStrong: 'rgba(250, 204, 21, 0.66)', symbol: 'ESTRELA AMARELA.png', symbolDark: 'ESTRELA AMARELA.png' },
+        { colors: ['#EA580C', '#FACC15', '#FB7185'], spark: '#FEF08A', glow: 'rgba(245, 158, 11, 0.5)', glowStrong: 'rgba(234, 88, 12, 0.72)', symbol: 'ESTRELA AMARELA.png', symbolDark: 'ESTRELA AMARELA.png' }
+      ]
+    },
+    'arcane-violet': {
+      brand: 'unity',
+      swatches: ['#6D28D9', '#A855F7', '#EC4899'],
+      light: { accent: '#6D28D9', accentStrong: '#5B21B6', accentSoft: 'rgba(109, 40, 217, 0.14)', accentFg: '#FFFFFF', ink: '#6D28D9', badge1: '#5B21B6', badge2: '#7E22CE', badgeFg: '#FFFFFF', foil: ['#4C1D95', '#6D28D9', '#86198F'] },
+      dark: { accent: '#7C3AED', accentStrong: '#6D28D9', accentSoft: 'rgba(124, 58, 237, 0.24)', accentFg: '#FFFFFF', ink: '#C4B5FD', badge1: '#6D28D9', badge2: '#7C3AED', badgeFg: '#FFFFFF', foil: ['#DDD6FE', '#C084FC', '#F472B6'] },
+      supernovaBorder: 'linear-gradient(135deg, #C084FC, #7C3AED, #EC4899, #22D3EE, #FDE047, #A855F7)',
+      supernovaConic: 'conic-gradient(#C084FC, #7C3AED, #EC4899, #22D3EE, #FDE047, #A855F7, #C084FC)',
+      tiers: [
+        { colors: ['#5B21B6', '#7C3AED', '#C4B5FD'], spark: '#EDE9FE', glow: 'rgba(124, 58, 237, 0.28)', glowStrong: 'rgba(124, 58, 237, 0.5)', symbol: '+ ROXO.png', symbolDark: '+ BRANCO.png' },
+        { colors: ['#6D28D9', '#A855F7', '#E9D5FF'], spark: '#F3E8FF', glow: 'rgba(168, 85, 247, 0.34)', glowStrong: 'rgba(168, 85, 247, 0.58)', symbol: 'COLCHETE ROXO.png', symbolDark: 'COLCHETE BRANCO.png' },
+        { colors: ['#7E22CE', '#C084FC', '#F472B6'], spark: '#FAE8FF', glow: 'rgba(192, 132, 252, 0.38)', glowStrong: 'rgba(244, 114, 182, 0.6)', symbol: 'ESTRELA ROXA.png', symbolDark: 'ESTRELA AMARELA.png' },
+        { colors: ['#5B21B6', '#EC4899', '#38BDF8'], spark: '#F5D0FE', glow: 'rgba(236, 72, 153, 0.42)', glowStrong: 'rgba(56, 189, 248, 0.6)', symbol: 'X ROXO.png', symbolDark: 'X BRANCO.png' },
+        { colors: ['#6D28D9', '#D946EF', '#22D3EE'], spark: '#FAE8FF', glow: 'rgba(217, 70, 239, 0.44)', glowStrong: 'rgba(34, 211, 238, 0.64)', symbol: 'ESTRELA ROXA.png', symbolDark: 'ESTRELA ROXA.png' },
+        { colors: ['#7C3AED', '#EC4899', '#FACC15'], spark: '#FDE047', glow: 'rgba(168, 85, 247, 0.5)', glowStrong: 'rgba(236, 72, 153, 0.72)', symbol: 'ESTRELA ROXA.png', symbolDark: 'ESTRELA AMARELA.png' }
+      ]
+    },
+    'emerald-mint': {
+      brand: 'unity',
+      swatches: ['#047857', '#10B981', '#2DD4BF'],
+      light: { accent: '#047857', accentStrong: '#065F46', accentSoft: 'rgba(4, 120, 87, 0.14)', accentFg: '#FFFFFF', ink: '#047857', badge1: '#065F46', badge2: '#0F766E', badgeFg: '#FFFFFF', foil: ['#064E3B', '#047857', '#0F766E'] },
+      dark: { accent: '#10B981', accentStrong: '#34D399', accentSoft: 'rgba(16, 185, 129, 0.22)', accentFg: '#022C22', ink: '#6EE7B7', badge1: '#10B981', badge2: '#34D399', badgeFg: '#022C22', foil: ['#A7F3D0', '#34D399', '#67E8F9'] },
+      supernovaBorder: 'linear-gradient(135deg, #34D399, #10B981, #2DD4BF, #22D3EE, #FACC15, #059669)',
+      supernovaConic: 'conic-gradient(#34D399, #10B981, #2DD4BF, #22D3EE, #FACC15, #059669, #34D399)',
+      tiers: [
+        { colors: ['#065F46', '#10B981', '#6EE7B7'], spark: '#D1FAE5', glow: 'rgba(16, 185, 129, 0.28)', glowStrong: 'rgba(16, 185, 129, 0.5)', symbol: '+ AZUL.png', symbolDark: '+ BRANCO.png' },
+        { colors: ['#047857', '#2DD4BF', '#A7F3D0'], spark: '#CCFBF1', glow: 'rgba(45, 212, 191, 0.34)', glowStrong: 'rgba(45, 212, 191, 0.58)', symbol: 'COLCHETE AZUL.png', symbolDark: 'COLCHETE BRANCO.png' },
+        { colors: ['#0F766E', '#10B981', '#FACC15'], spark: '#FEF08A', glow: 'rgba(16, 185, 129, 0.38)', glowStrong: 'rgba(250, 204, 21, 0.58)', symbol: 'ESTRELA AMARELA.png', symbolDark: 'ESTRELA AMARELA.png' },
+        { colors: ['#047857', '#06B6D4', '#34D399'], spark: '#A5F3FC', glow: 'rgba(6, 182, 212, 0.42)', glowStrong: 'rgba(52, 211, 153, 0.6)', symbol: 'X AZUL.png', symbolDark: 'X BRANCO.png' },
+        { colors: ['#059669', '#22D3EE', '#A7F3D0'], spark: '#CCFBF1', glow: 'rgba(34, 211, 238, 0.44)', glowStrong: 'rgba(16, 185, 129, 0.64)', symbol: 'ESTRELA AZUL.png', symbolDark: 'ESTRELA AZUL.png' },
+        { colors: ['#10B981', '#22D3EE', '#FACC15'], spark: '#FDE047', glow: 'rgba(16, 185, 129, 0.5)', glowStrong: 'rgba(34, 211, 238, 0.7)', symbol: 'ESTRELA AMARELA.png', symbolDark: 'ESTRELA AMARELA.png' }
+      ]
+    },
+    'classic-spectrum': {
+      brand: 'unity',
+      swatches: ['#C2410C', '#2563EB', '#A855F7'],
+      light: { accent: '#1D4ED8', accentStrong: '#1E40AF', accentSoft: 'rgba(29, 78, 216, 0.14)', accentFg: '#FFFFFF', ink: '#1D4ED8', badge1: '#1E40AF', badge2: '#1D4ED8', badgeFg: '#FFFFFF', foil: ['#9A3412', '#1D4ED8', '#6D28D9'] },
+      dark: { accent: '#2563EB', accentStrong: '#1D4ED8', accentFg: '#FFFFFF', accentSoft: 'rgba(37, 99, 235, 0.22)', ink: '#60A5FA', badge1: '#1D4ED8', badge2: '#2563EB', badgeFg: '#FFFFFF', foil: ['#FDE047', '#38BDF8', '#C084FC'] },
+      supernovaBorder: 'linear-gradient(135deg, #FDE047, #22D3EE, #3B82F6, #A855F7, #EC4899, #F59E0B)',
+      supernovaConic: 'conic-gradient(#FDE047, #22D3EE, #3B82F6, #A855F7, #EC4899, #F59E0B, #FDE047)',
+      tiers: TIERS.map(({ colors, spark, glow, glowStrong, symbol, symbolDark }) => ({
+        colors, spark, glow, glowStrong, symbol, symbolDark
+      }))
+    }
+  };
+
   const ACHIEVEMENTS = [
     { id: 'firstStep', slot: 'title', metric: 'xp', goal: 20, rank: 1, icon: '+ AZUL.png', crest: '+ AZUL.png' },
     { id: 'missionHunter', slot: 'title', metric: 'xp', goal: 300, rank: 2, icon: 'COLCHETE ROXO.png', crest: 'COLCHETE ROXO.png' },
@@ -273,6 +373,14 @@
       fxOptGlobalT0: '✨ UI: Global (Tier 0+)',
       fxOptMilestone: '🏆 UI: Marcos (T2/T4)',
       fxOptAvatar: '🎯 UI: Só Avatar',
+      paletteBarLabel: '🎨 Paleta Progressiva',
+      'pal_neon-blue': 'Paleta: Neon Blue',
+      'pal_crimson-rose': 'Paleta: Carmesim',
+      'pal_solar-orange': 'Paleta: Laranja Solar',
+      'pal_arcane-violet': 'Paleta: Violeta Arcano',
+      'pal_emerald-mint': 'Paleta: Menta Esmeralda',
+      'pal_classic-spectrum': 'Paleta: Clássica (6 Tiers)',
+      toastPaletteChanged: '🎨 Paleta alterada para {name} (progresso preservado)',
       heroExpandBtn: 'Detalhes ▾',
       heroCollapseBtn: 'Recolher ▴',
       m_welcome: 'Pronto para transformar o dia em jogo? Clique em mim ou ataque o Boss!',
@@ -529,6 +637,14 @@
       fxOptGlobalT0: '✨ UI: Global (Tier 0+)',
       fxOptMilestone: '🏆 UI: Milestones (T2/T4)',
       fxOptAvatar: '🎯 UI: Avatar Only',
+      paletteBarLabel: '🎨 Progressive Palette',
+      'pal_neon-blue': 'Palette: Neon Blue',
+      'pal_crimson-rose': 'Palette: Crimson Rose',
+      'pal_solar-orange': 'Palette: Solar Orange',
+      'pal_arcane-violet': 'Palette: Arcane Violet',
+      'pal_emerald-mint': 'Palette: Emerald Mint',
+      'pal_classic-spectrum': 'Palette: Classic (6 Tiers)',
+      toastPaletteChanged: '🎨 Palette switched to {name} (progress preserved)',
       heroExpandBtn: 'Details ▾',
       heroCollapseBtn: 'Collapse ▴',
       m_welcome: 'Ready to turn today into a game? Pet me or strike the Boss!',
@@ -604,6 +720,7 @@
     lang: 'pt',
     dark: false,
     brand: 'unity',
+    palette: 'neon-blue',
     sfx: false,
     sfxKit: 'retro',
     cursorFx: true,
@@ -661,6 +778,8 @@
 
       const validTopbar = parsed.topbarMode === 'static' ? 'static' : 'sticky';
       const validHero = ['compact', 'full', 'none'].includes(parsed.heroMode) ? parsed.heroMode : 'compact';
+      const migratedBrandPalette = BRAND_TO_PALETTE[parsed.brand] || 'neon-blue';
+      const validPalette = GAMIFICATION_PALETTES[parsed.palette] ? parsed.palette : migratedBrandPalette;
 
       return {
         ...base,
@@ -668,6 +787,8 @@
         xp: loadedXp,
         topbarMode: validTopbar,
         heroMode: validHero,
+        palette: validPalette,
+        brand: GAMIFICATION_PALETTES[validPalette].brand,
         boss: parsed.boss?.steps ? parsed.boss : base.boss,
         quests: Array.isArray(parsed.quests) && parsed.quests.length === 3 ? parsed.quests : base.quests,
         pinnedTierIndex: pinned,
@@ -728,6 +849,13 @@
   const getUnlockedTierIndex = () => getTierIndex(state.xp);
   const isXpLocked = () => state.pinnedTierIndex !== null && state.pinnedTierIndex < getUnlockedTierIndex();
   const getActiveTierIndex = () => (isXpLocked() ? state.pinnedTierIndex : getUnlockedTierIndex());
+  const getActivePalette = () => GAMIFICATION_PALETTES[state.palette] || GAMIFICATION_PALETTES['neon-blue'];
+  const getPaletteTier = (stage, paletteId = state.palette) => {
+    const pal = GAMIFICATION_PALETTES[paletteId] || GAMIFICATION_PALETTES['neon-blue'];
+    const base = TIERS[stage] || TIERS[0];
+    const override = (pal.tiers && pal.tiers[stage]) || {};
+    return { ...base, ...override };
+  };
   const getPrestigeStars = (xp) => (xp >= 3000 ? Math.floor((xp - 3000) / PRESTIGE_STEP) : 0);
   const getGlobalLevel = (xp) => 1 + Math.floor(xp / 65);
   const getComboMult = (count) => (count >= 4 ? 1.5 : count === 3 ? 1.3 : count === 2 ? 1.15 : 1);
@@ -788,7 +916,8 @@
   }
 
   function mascotSVG(stage) {
-    const [c1, c2, c3] = TIERS[stage].colors;
+    const palTier = getPaletteTier(stage);
+    const [c1, c2, c3] = palTier.colors;
     const crown = stage >= 3
       ? `<path d="M26 22 L35 10 L50 20 L65 10 L74 22 Z" fill="${c2}" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>`
       : '';
@@ -796,10 +925,10 @@
       ? `<path d="M16 52 Q3 37 14 26 Q22 35 22 48 Z M84 52 Q97 37 86 26 Q78 35 78 48 Z" fill="${c3}" opacity="0.92"/>`
       : '';
     const sparkles = stage >= 3
-      ? `<path d="M12 22 L14 17 L16 22 L21 24 L16 26 L14 31 L12 26 L7 24 Z" fill="${TIERS[stage].spark}"/><path d="M84 18 L85.5 14 L87 18 L91 19.5 L87 21 L85.5 25 L84 21 L80 19.5 Z" fill="${c3}"/>`
+      ? `<path d="M12 22 L14 17 L16 22 L21 24 L16 26 L14 31 L12 26 L7 24 Z" fill="${palTier.spark}"/><path d="M84 18 L85.5 14 L87 18 L91 19.5 L87 21 L85.5 25 L84 21 L80 19.5 Z" fill="${c3}"/>`
       : '';
     const visor = stage >= 2
-      ? `<rect x="28" y="40" width="44" height="14" rx="7" fill="#0F172A" opacity="0.9"/><circle cx="39" cy="47" r="3.6" fill="${TIERS[stage].spark}"/><circle cx="61" cy="47" r="3.6" fill="${TIERS[stage].spark}"/>`
+      ? `<rect x="28" y="40" width="44" height="14" rx="7" fill="#0F172A" opacity="0.9"/><circle cx="39" cy="47" r="3.6" fill="${palTier.spark}"/><circle cx="61" cy="47" r="3.6" fill="${palTier.spark}"/>`
       : `<circle cx="38" cy="46" r="5" fill="#0F172A"/><circle cx="62" cy="46" r="5" fill="#0F172A"/><circle cx="39.5" cy="44.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="44.5" r="1.6" fill="#fff"/>`;
     const antenna = stage >= 1
       ? `<line x1="50" y1="26" x2="50" y2="15" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="13" r="4.5" fill="${c3}" stroke="#0F172A" stroke-width="2"/>`
@@ -1015,7 +1144,12 @@
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    const palette = [...TIERS[tierIdx].colors, TIERS[tierIdx].spark, '#FDE047', '#2563EB', '#EC4899'];
+    const palTier = getPaletteTier(tierIdx);
+    const palette = [...palTier.colors, palTier.spark, palModeAccent(), '#FDE047'];
+    function palModeAccent() {
+      const pal = getActivePalette();
+      return (state.dark ? pal.dark : pal.light).accent;
+    }
     const shapes = ['+', '[ ]', '★', '✦', 'X'];
     const cx = canvas.width / 2;
     const cy = canvas.height * 0.32;
@@ -1035,10 +1169,10 @@
         ctx.save();
         ctx.beginPath();
         ctx.arc(cx, cy, frame * 14, 0, Math.PI * 2);
-        ctx.strokeStyle = TIERS[tierIdx].spark;
+        ctx.strokeStyle = palTier.spark;
         ctx.globalAlpha = Math.max(0, 1 - frame / 34) * 0.7;
         ctx.lineWidth = 4;
-        ctx.shadowColor = TIERS[tierIdx].colors[1];
+        ctx.shadowColor = palTier.colors[1];
         ctx.shadowBlur = 18;
         ctx.stroke();
         ctx.restore();
@@ -1199,11 +1333,25 @@
     }
   }
 
+  function setPalette(paletteId, announce = false) {
+    if (!GAMIFICATION_PALETTES[paletteId]) return;
+    state.palette = paletteId;
+    state.brand = GAMIFICATION_PALETTES[paletteId].brand;
+    saveState();
+    lastPartyTier = -1;
+    render();
+    if (announce) {
+      pushToast(t('toastPaletteChanged', { name: t(`pal_${paletteId}`).replace(/^[^:]+:\s*/, '') }));
+    }
+  }
+
   function render() {
     const unlockedTierIdx = getUnlockedTierIndex();
     const xpLocked = isXpLocked();
     const tierIdx = getActiveTierIndex();
-    const tier = TIERS[tierIdx];
+    const pal = getActivePalette();
+    const palMode = state.dark ? pal.dark : pal.light;
+    const tier = getPaletteTier(tierIdx);
     const nextTier = TIERS[tierIdx + 1];
     const stars = getPrestigeStars(state.xp);
     const { unlocked, bestBySlot, activeIds } = getActiveCosmetics();
@@ -1211,6 +1359,7 @@
     document.documentElement.lang = state.lang === 'pt' ? 'pt-BR' : 'en';
     document.documentElement.dataset.theme = state.dark ? 'dark' : 'light';
     document.documentElement.dataset.brand = state.brand;
+    document.documentElement.dataset.palette = state.palette;
     document.body.dataset.tier = String(tierIdx);
     document.body.dataset.topbar = state.topbarMode || 'sticky';
     document.body.dataset.hero = state.heroMode || 'compact';
@@ -1218,6 +1367,22 @@
     document.body.dataset.campfire = String(Boolean(state.campfireActive));
     document.body.dataset.cursorFx = String(Boolean(state.cursorFx));
     $('#heroCard').classList.toggle('is-expanded', Boolean(state.heroExpanded));
+
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty('--accent', palMode.accent);
+    rootStyle.setProperty('--accent-strong', palMode.accentStrong);
+    rootStyle.setProperty('--accent-soft', palMode.accentSoft);
+    rootStyle.setProperty('--accent-fg', palMode.accentFg);
+    rootStyle.setProperty('--palette-ink', palMode.ink);
+    rootStyle.setProperty('--palette-badge-1', palMode.badge1);
+    rootStyle.setProperty('--palette-badge-2', palMode.badge2);
+    rootStyle.setProperty('--palette-badge-fg', palMode.badgeFg);
+    rootStyle.setProperty('--foil-1', palMode.foil[0]);
+    rootStyle.setProperty('--foil-2', palMode.foil[1]);
+    rootStyle.setProperty('--foil-3', palMode.foil[2]);
+    rootStyle.setProperty('--palette-supernova-border', pal.supernovaBorder);
+    rootStyle.setProperty('--palette-supernova-conic', pal.supernovaConic);
+
     document.body.style.setProperty('--tier-primary', tier.colors[0]);
     document.body.style.setProperty('--tier-secondary', tier.colors[1]);
     document.body.style.setProperty('--tier-tertiary', tier.colors[2]);
@@ -1233,8 +1398,19 @@
     $('#brandLogo').src = assetUrl(`LOGOTIPO/RGB (USO PARA WEB)/SEM FUNDO/${logoFile}`);
 
     document.querySelectorAll('[data-brand-opt]').forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.brandOpt === state.brand));
+      btn.setAttribute('aria-pressed', String(BRAND_TO_PALETTE[btn.dataset.brandOpt] === state.palette));
     });
+    const paletteSelect = $('#paletteSelect');
+    if (paletteSelect) paletteSelect.value = state.palette;
+    const paletteSwatches = $('#paletteSwatches');
+    if (paletteSwatches) {
+      paletteSwatches.innerHTML = Object.entries(GAMIFICATION_PALETTES).map(([id, cfg]) => {
+        const active = id === state.palette;
+        const shortLabel = t(`pal_${id}`).replace(/^[^:]+:\s*/, '');
+        const dots = cfg.swatches.map((hex) => `<i style="background:${hex}"></i>`).join('');
+        return `<button type="button" class="palette-swatch-btn" data-palette-opt="${id}" aria-pressed="${String(active)}"><span class="palette-swatch-dots" aria-hidden="true">${dots}</span><span>${shortLabel}</span></button>`;
+      }).join('');
+    }
     $('#themeToggle').textContent = state.dark ? t('themeDark') : t('themeLight');
     $('#themeToggle').setAttribute('aria-pressed', String(state.dark));
     $('#sfxToggle').textContent = state.sfx ? '🔊' : '🔇';
@@ -1473,6 +1649,7 @@
     }
 
     $('#tiersGrid').innerHTML = TIERS.map((tr, i) => {
+      const palTr = getPaletteTier(i);
       const unlockedTile = i <= unlockedTierIdx;
       const isCur = i === tierIdx;
       const isResumeTarget = xpLocked && i === unlockedTierIdx;
@@ -1494,7 +1671,7 @@
             : unlockedTile
               ? t('tierUseLook')
               : t('tierLocked', { xp: tr.xp });
-      const tileVars = `--tile-c1:${tr.colors[1]};--tile-c2:${tr.colors[2]};--tile-glow:${tr.glow}`;
+      const tileVars = `--tile-c1:${palTr.colors[1]};--tile-c2:${palTr.colors[2]};--tile-glow:${palTr.glow}`;
       return `
         <button type="button" class="tier-tile subcard ${cls}" data-select-tier="${i}" aria-pressed="${String(isCur)}" style="${tileVars}">
           <div class="tier-tile-avatar">${mascotSVG(i)}</div>
@@ -1839,7 +2016,7 @@
     }
 
     if (e.target.id === 'resetDemoBtn') {
-      const preserved = { lang: state.lang, dark: state.dark, brand: state.brand, sfx: state.sfx, sfxKit: state.sfxKit, cursorFx: state.cursorFx, topbarMode: state.topbarMode, heroMode: state.heroMode, fxScope: state.fxScope };
+      const preserved = { lang: state.lang, dark: state.dark, brand: state.brand, palette: state.palette, sfx: state.sfx, sfxKit: state.sfxKit, cursorFx: state.cursorFx, topbarMode: state.topbarMode, heroMode: state.heroMode, fxScope: state.fxScope };
       state = { ...defaultState(), ...preserved };
       saveState();
       render();
@@ -1849,11 +2026,22 @@
 
   document.querySelectorAll('[data-brand-opt]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.brand = btn.dataset.brandOpt;
-      saveState();
-      render();
+      const nextPalette = BRAND_TO_PALETTE[btn.dataset.brandOpt] || 'neon-blue';
+      setPalette(nextPalette, false);
       playSfx('clique');
     });
+  });
+
+  $('#paletteSelect')?.addEventListener('change', (e) => {
+    setPalette(e.target.value, true);
+    playSfx('clique');
+  });
+
+  $('#paletteSwatches')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-palette-opt]');
+    if (!btn) return;
+    setPalette(btn.dataset.paletteOpt, true);
+    playSfx('clique');
   });
 
   $('#themeToggle').addEventListener('click', () => {
@@ -2018,7 +2206,7 @@
   // Resposta Tátil Mobile (Delegação global de toque sem bloquear click nem causar CLS)
   function initTouchFeedback() {
     const TOUCH_INTERACTIVE_SELECTOR = [
-      '.btn-primary', '.btn-horde', '.pill-btn', '.seg-btn', '.topbar-avatar-btn',
+      '.btn-primary', '.btn-horde', '.pill-btn', '.seg-btn', '.palette-swatch-btn', '.topbar-avatar-btn',
       '.sandbox-pill', '.campfire-btn', '.reroll-btn', '.xp-lock-resume-btn',
       '.avatar-hub-tab', '.avatar-modal-close', '.action-btn', '.boss-step-btn:not(.done)',
       '.tier-tile.unlocked', '.ach-card.unlocked', '.horde-up-card',
@@ -2148,9 +2336,10 @@
   // ========================================================================
   // Chibis leves para o Cursor (sem <defs>/IDs duplicados no DOM)
   // ========================================================================
-  function miniMascotSVG(stage) {
-    const [c1, c2, c3] = TIERS[stage].colors;
-    const spark = TIERS[stage].spark;
+  function miniMascotSVG(stage, paletteId = state.palette) {
+    const palTier = getPaletteTier(stage, paletteId);
+    const [c1, c2, c3] = palTier.colors;
+    const spark = palTier.spark;
     const hat = stage >= 3
       ? `<path d="M24 24 L34 10 L50 20 L66 10 L76 24 Z" fill="${spark}" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>`
       : stage >= 1
@@ -2191,9 +2380,9 @@
     kind: Math.floor(Math.random() * 4)
   }));
 
-  function drawStageLoop() {
+    function drawStageLoop() {
     const tierIdx = getActiveTierIndex();
-    const tier = TIERS[tierIdx];
+    const tier = getPaletteTier(tierIdx);
     const w = bgCanvas.width;
     const h = bgCanvas.height;
     bgCtx.clearRect(0, 0, w, h);
@@ -2274,6 +2463,7 @@
   let party = [];
   let lastPartyCount = -1;
   let lastPartyTier = -1;
+  let lastPartyPalette = '';
 
   function initParty() {
     if (!state.cursorFx || reducedMotion() || isCoarsePointer()) {
@@ -2281,20 +2471,22 @@
       party = [];
       lastPartyCount = -1;
       lastPartyTier = -1;
+      lastPartyPalette = '';
       return;
     }
     const tierIdx = getActiveTierIndex();
     const count = tierIdx <= 1 ? 1 : tierIdx <= 3 ? 2 : tierIdx === 4 ? 3 : 4;
-    if (count === lastPartyCount && tierIdx === lastPartyTier && party.length === count) return;
+    if (count === lastPartyCount && tierIdx === lastPartyTier && state.palette === lastPartyPalette && party.length === count) return;
     lastPartyCount = count;
     lastPartyTier = tierIdx;
+    lastPartyPalette = state.palette;
 
     cursorWorld.querySelectorAll('.cursor-pet').forEach((el) => el.remove());
     party = Array.from({ length: count }, (_, idx) => {
       const stage = Math.max(0, tierIdx - idx);
       const el = document.createElement('div');
       el.className = `cursor-pet ${idx > 0 ? 'sub' : ''}`;
-      el.innerHTML = `<div class="cursor-pet-inner">${MINI_MASCOTS[stage]}</div>`;
+      el.innerHTML = `<div class="cursor-pet-inner">${miniMascotSVG(stage)}</div>`;
       cursorWorld.appendChild(el);
       return { el, inner: el.firstElementChild, x: pointer.x, y: pointer.y, flip: 1 };
     });
@@ -2319,7 +2511,7 @@
 
     const tags = ['+', '[ ]', '★', 'X', '✦', '♛'];
     const tagHtml = tierIdx >= 2 && Math.random() < 0.65 ? `<span class="cursor-spawn-tag">${tags[stage]}</span>` : '';
-    el.innerHTML = `${MINI_MASCOTS[stage]}${tagHtml}`;
+    el.innerHTML = `${miniMascotSVG(stage)}${tagHtml}`;
     cursorWorld.appendChild(el);
     setTimeout(() => el.remove(), 860);
   }
@@ -2392,7 +2584,8 @@
     const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    const colors = ['#22D3EE', '#10B981', '#FACC15', '#A855F7', '#EC4899'];
+    const palTier = getPaletteTier(getActiveTierIndex());
+    const colors = [...palTier.colors, palTier.spark];
     for (let i = 0; i < cappedCount; i++) {
       const angle = Math.random() * Math.PI * 2;
       const spd = 2.5 + Math.random() * 5.5;
@@ -2499,8 +2692,9 @@
           const oy = leader.y + Math.sin(a) * (28 + ioBoost * 24);
           gemCtx.save();
           gemCtx.globalAlpha = Math.min(1, orbitalTimer);
-          gemCtx.fillStyle = TIERS[tierIdx].spark;
-          gemCtx.shadowColor = TIERS[tierIdx].colors[1];
+          const gemTier = getPaletteTier(tierIdx);
+          gemCtx.fillStyle = gemTier.spark;
+          gemCtx.shadowColor = gemTier.colors[1];
           gemCtx.shadowBlur = 10;
           gemCtx.font = 'bold 13px Bungee, sans-serif';
           gemCtx.textAlign = 'center';
@@ -2778,7 +2972,7 @@
       updateHordeHud();
     }
 
-    const tierColors = TIERS[getActiveTierIndex()].colors;
+    const tierColors = getPaletteTier(getActiveTierIndex()).colors;
     hCtx.clearRect(0, 0, hordeCanvas.width, hordeCanvas.height);
     hCtx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
     hCtx.lineWidth = 1;

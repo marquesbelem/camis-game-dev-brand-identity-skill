@@ -40,6 +40,15 @@
       <button type="button" id="langToggle" class="pill-btn" aria-label="Idioma / Language">PT | EN</button>
       <button type="button" id="cursorFxToggle" class="pill-btn" aria-pressed="true"></button>
 
+      <select id="paletteSelect" class="pill-select" aria-label="Paleta de Cores">
+        <option value="neon-blue" data-i18n="pal_neon-blue"></option>
+        <option value="crimson-rose" data-i18n="pal_crimson-rose"></option>
+        <option value="solar-orange" data-i18n="pal_solar-orange"></option>
+        <option value="arcane-violet" data-i18n="pal_arcane-violet"></option>
+        <option value="emerald-mint" data-i18n="pal_emerald-mint"></option>
+        <option value="classic-spectrum" data-i18n="pal_classic-spectrum"></option>
+      </select>
+
       <select id="topbarModeSelect" class="pill-select" aria-label="Modo da Barra Superior">
         <option value="sticky" data-i18n="topbarOptSticky"></option>
         <option value="static" data-i18n="topbarOptStatic"></option>
@@ -245,6 +254,11 @@
       <div class="avatar-modal-body">
         <!-- Aba 1: Resumo / Card do Avatar -->
         <div id="hubPanelOverview" class="avatar-hub-panel" role="tabpanel" aria-labelledby="hubTabBtnOverview">
+          <div class="palette-picker-bar subcard" id="hubPaletteBar">
+            <span class="palette-picker-label" data-i18n="paletteBarLabel"></span>
+            <div class="palette-swatches" id="paletteSwatches" role="group" aria-label="Paletas de Cores"></div>
+          </div>
+
           <section class="card hero-card" id="heroCard" aria-live="polite">
             <div class="hero-aurora" aria-hidden="true"></div>
             <div class="hero-constellation" aria-hidden="true"></div>
