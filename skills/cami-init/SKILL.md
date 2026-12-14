@@ -7,6 +7,8 @@ description: Inicializa e aplica do zero toda a identidade visual e gamificaçã
 
 Use este comando para aplicar a identidade visual e o motor de gamificação da Camis GameDev **desde o início** em um projeto, salvando as escolhas e o mapa de arquivos em `.agents/cami-brand.json` para que futuras atualizações (`/cami-update`) gastem o mínimo possível de tokens.
 
+> **Atalho dedicado (`/cami-init gamification` ou `/cami-gamification`):** se o usuário quiser configurar ou adicionar especificamente a camada de gamificação (XP, conquistas, efeitos visuais, avatares, temas, SFX, idioma ou loops), siga diretamente [`../cami-gamification/SKILL.md`](../cami-gamification/SKILL.md).
+
 > **Caminho base da skill:** os caminhos relativos abaixo (`../../scripts/...` e `../../references/...`) partem de `skills/cami-init/`. Se estiver usando este comando em outro diretório, resolva `<skill_root>` para a pasta raiz da skill.
 
 ---

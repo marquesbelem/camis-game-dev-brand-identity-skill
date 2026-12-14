@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Helper script for Camis GameDev Brand & Gamification skill (/cami-init & /cami-update).
+"""Helper script for Camis GameDev Brand & Gamification skill (/cami-init, /cami-gamification, /cami-update & /cami-update-topbar).
 
 Pure Python 3 standard library. Performs strictly local Git & filesystem inspection
 to minimize LLM token usage during project initialization and incremental updates.
@@ -31,6 +31,7 @@ MODULE_SPECS: list[tuple[str, str]] = [
     ("references/visual-core.md", "always"),
     ("references/i18n.md", "always"),
     ("references/xp-tiers.md", "xpTiers"),
+    ("references/gamification.md", "xpTiers"),
     ("references/mobile-touch-animations.md", "mobileTouch"),
     ("references/checklist.md", "always"),
     ("references/pix.md", "pixSupport"),
@@ -117,7 +118,11 @@ def is_module_active(rule: str, decisions: dict[str, Any]) -> bool:
     if rule == "always":
         return True
     if rule == "xpTiers":
-        if decisions.get("avatarCardFormat") == "none" and decisions.get("tierVisualScope") in (None, "none"):
+        if decisions.get("avatarCardFormat") == "none" and decisions.get("tierVisualScope") in (
+            None,
+            "none",
+            "avatar-only",
+        ):
             gm = decisions.get("gameplayModules")
             has_gameplay = isinstance(gm, dict) and any(v is True for v in gm.values())
             return has_gameplay
@@ -703,6 +708,294 @@ def cmd_plan_update(args: argparse.Namespace) -> int:
     return 0
 
 
+GAMIFICATION_FOCUS_CHOICES = (
+    "all",
+    "xp",
+    "achievements",
+    "fx",
+    "avatars",
+    "themes",
+    "sfx",
+    "language",
+    "loops",
+)
+
+VALID_THEMES = ("unity-dark-blue", "roblox-crimson", "scratch-orange")
+VALID_COLOR_MODES = ("light-only", "light-and-dark")
+VALID_LANGUAGES = ("bilingual", "pt-BR", "en")
+VALID_TOPBAR_MODES = ("sticky", "static")
+VALID_XP_CURVES = ("standard", "fast-50", "custom")
+VALID_AVATAR_FORMATS = ("simplified", "full-hero", "none")
+VALID_TIER_SCOPES = ("global-progressive-t0", "global-milestones-t2-t4", "avatar-only", "none")
+VALID_SFX_KITS = ("none", "retro", "suave")
+GAMEPLAY_LOOP_REFS: tuple[tuple[str, str], ...] = (
+    ("bossCombo", "references/loop-boss-combo.md"),
+    ("dailyGoalCards", "references/loop-daily-cards.md"),
+    ("mascotCampfire", "references/loop-mascot-campfire.md"),
+    ("ioHorde", "references/loop-io-horde.md"),
+)
+
+
+def deep_merge_dicts(base: dict[str, Any], overrides: dict[str, Any]) -> dict[str, Any]:
+    """Deep-merge overrides into a shallow copy of base without mutating inputs."""
+    merged: dict[str, Any] = dict(base)
+    for k, v in overrides.items():
+        if isinstance(v, dict) and isinstance(merged.get(k), dict):
+            merged[k] = deep_merge_dicts(merged[k], v)
+        else:
+            merged[k] = v
+    return merged
+
+
+def build_effective_gamification_decisions(
+    base_decisions: dict[str, Any],
+    overrides: dict[str, Any],
+) -> tuple[dict[str, Any], list[str]]:
+    """Combine manifest decisions with overrides and fill effective defaults."""
+    combined = deep_merge_dicts(base_decisions, overrides)
+    warnings: list[str] = []
+
+    raw_sfx = combined.get("sfx", "none")
+    if raw_sfx in (None, False, ""):
+        combined["sfx"] = "none"
+
+    defaults: dict[str, Any] = {
+        "theme": "unity-dark-blue",
+        "colorMode": "light-and-dark",
+        "language": "bilingual",
+        "topbarMode": "sticky",
+        "xpCurve": "standard",
+        "avatarCardFormat": "simplified",
+        "tierVisualScope": "global-progressive-t0",
+        "sfx": "none",
+        "cursorFx": True,
+        "mobileTouch": True,
+    }
+    for k, default_val in defaults.items():
+        if combined.get(k) is None:
+            combined[k] = default_val
+
+    base_loops = {
+        "bossCombo": False,
+        "dailyGoalCards": False,
+        "mascotCampfire": False,
+        "ioHorde": False,
+    }
+    existing_loops = combined.get("gameplayModules")
+    if isinstance(existing_loops, dict):
+        for loop_key, loop_val in existing_loops.items():
+            base_loops[loop_key] = bool(loop_val)
+    combined["gameplayModules"] = base_loops
+
+    enum_checks: tuple[tuple[str, tuple[str, ...]], ...] = (
+        ("theme", VALID_THEMES),
+        ("colorMode", VALID_COLOR_MODES),
+        ("language", VALID_LANGUAGES),
+        ("topbarMode", VALID_TOPBAR_MODES),
+        ("xpCurve", VALID_XP_CURVES),
+        ("avatarCardFormat", VALID_AVATAR_FORMATS),
+        ("tierVisualScope", VALID_TIER_SCOPES),
+        ("sfx", VALID_SFX_KITS),
+    )
+    for key, allowed in enum_checks:
+        val = combined.get(key)
+        if val not in allowed:
+            warnings.append(
+                f"Valor '{val}' fora do padrão para '{key}' (esperado: {', '.join(allowed)})."
+            )
+
+    has_gameplay = any(v is True for v in base_loops.values())
+    if (
+        combined.get("avatarCardFormat") == "none"
+        and combined.get("tierVisualScope") in ("avatar-only", "none")
+        and not has_gameplay
+    ):
+        warnings.append(
+            "avatarCardFormat='none' com tierVisualScope='avatar-only' e nenhum gameplayModule ativo desativa toda a gamificação visível."
+        )
+
+    return combined, warnings
+
+
+def select_focused_gamification_refs(
+    focus: str,
+    decisions: dict[str, Any],
+    active_refs: list[str],
+) -> list[str]:
+    """Select minimal reference files for the requested gamification focus."""
+    active_set = set(active_refs)
+    ordered: list[str] = ["references/gamification.md"]
+
+    def add_if(ref: str, condition: bool = True) -> None:
+        if condition and ref not in ordered:
+            ordered.append(ref)
+
+    if focus == "all":
+        for ref in (
+            "references/visual-core.md",
+            "references/i18n.md",
+            "references/xp-tiers.md",
+            "references/mobile-touch-animations.md",
+            "references/sfx.md",
+        ):
+            add_if(ref, ref in active_set)
+        for _, loop_ref in GAMEPLAY_LOOP_REFS:
+            add_if(loop_ref, loop_ref in active_set)
+        add_if("references/checklist.md", "references/checklist.md" in active_set)
+        return ordered
+
+    if focus in ("xp", "achievements"):
+        add_if("references/xp-tiers.md", "references/xp-tiers.md" in active_set)
+        add_if("references/i18n.md")
+    elif focus == "fx":
+        add_if("references/xp-tiers.md", "references/xp-tiers.md" in active_set)
+        add_if(
+            "references/mobile-touch-animations.md",
+            "references/mobile-touch-animations.md" in active_set,
+        )
+    elif focus == "avatars":
+        add_if("references/xp-tiers.md", "references/xp-tiers.md" in active_set)
+        add_if("references/visual-core.md")
+        add_if(
+            "references/mobile-touch-animations.md",
+            "references/mobile-touch-animations.md" in active_set,
+        )
+    elif focus == "themes":
+        add_if("references/visual-core.md")
+        add_if("references/xp-tiers.md", "references/xp-tiers.md" in active_set)
+    elif focus == "sfx":
+        add_if("references/sfx.md", decisions.get("sfx") != "none")
+        add_if("references/i18n.md")
+    elif focus == "language":
+        add_if("references/i18n.md")
+        add_if("references/visual-core.md")
+    elif focus == "loops":
+        add_if("references/xp-tiers.md", "references/xp-tiers.md" in active_set)
+        for _, loop_ref in GAMEPLAY_LOOP_REFS:
+            add_if(loop_ref, loop_ref in active_set)
+
+    return ordered
+
+
+def cmd_gamification(args: argparse.Namespace) -> int:
+    project_root = Path(args.project_root).resolve()
+    manifest = load_manifest(project_root)
+    current_commit = get_current_skill_commit()
+    detected_stack = detect_stack(project_root)
+
+    overrides: dict[str, Any] = {}
+    if args.decisions_json:
+        try:
+            parsed = json.loads(args.decisions_json)
+            if isinstance(parsed, dict):
+                overrides = parsed
+        except json.JSONDecodeError as exc:
+            print(json.dumps({"error": f"Invalid --decisions-json: {exc}"}, ensure_ascii=False))
+            return 1
+
+    base_decisions = manifest.get("decisions", {}) if manifest else {}
+    effective_decisions, warnings = build_effective_gamification_decisions(
+        base_decisions, overrides
+    )
+    gamification_enabled = is_module_active("xpTiers", effective_decisions)
+    active_refs, inactive_refs = evaluate_modules(effective_decisions)
+    focused_refs = select_focused_gamification_refs(
+        args.focus, effective_decisions, active_refs
+    )
+
+    mapped_files = manifest.get("mappedFiles", {}) if manifest else {}
+    relevant_keys = {
+        "tokens",
+        "topbar",
+        "layout",
+        "i18n",
+        "gamificationEngine",
+        "avatarCard",
+        "sfx",
+    }
+    relevant_mapped = {
+        k: v
+        for k, v in mapped_files.items()
+        if k in relevant_keys or "card" in k.lower()
+    }
+    card_audit = (
+        audit_project_cards(project_root, effective_decisions, mapped_files)
+        if manifest is not None
+        else None
+    )
+
+    sfx_kit = effective_decisions.get("sfx", "none")
+    capabilities = {
+        "xp": {
+            "enabled": gamification_enabled,
+            "goal": effective_decisions.get("goal"),
+            "segment": effective_decisions.get("segment"),
+            "xpCurve": effective_decisions.get("xpCurve"),
+            "tiersCount": 6,
+            "prestigeEnabled": True,
+        },
+        "achievements": {
+            "enabled": gamification_enabled,
+            "cosmeticSlots": ["title", "aura", "crest", "celebration"],
+            "individualToggle": True,
+        },
+        "visualEffects": {
+            "tierVisualScope": effective_decisions.get("tierVisualScope"),
+            "cursorFx": effective_decisions.get("cursorFx", True),
+            "mobileTouch": effective_decisions.get("mobileTouch", True),
+            "foilShimmer": effective_decisions.get("tierVisualScope") != "avatar-only",
+            "reducedMotionFallback": True,
+        },
+        "avatars": {
+            "avatarCardFormat": effective_decisions.get("avatarCardFormat"),
+            "topbarMiniAvatar": effective_decisions.get("avatarCardFormat") != "none",
+            "topbarMode": effective_decisions.get("topbarMode"),
+            "hubPopupTabs": ["overview", "tiers", "achievements"],
+            "evolutionStages": 6,
+        },
+        "themes": {
+            "theme": effective_decisions.get("theme"),
+            "colorMode": effective_decisions.get("colorMode"),
+            "lightFirst": True,
+            "roundedCorners": True,
+        },
+        "sfx": {
+            "kit": sfx_kit,
+            "enabled": sfx_kit != "none",
+            "optInDefaultOff": True,
+            "assetsDir": f"assets/SFX/{sfx_kit}" if sfx_kit in ("retro", "suave") else None,
+        },
+        "language": {
+            "mode": effective_decisions.get("language"),
+            "bilingualSupported": effective_decisions.get("language") == "bilingual",
+            "footerSignature": "http://cmbelem.vercel.app/",
+        },
+        "gameplayLoops": effective_decisions.get("gameplayModules", {}),
+    }
+
+    payload = {
+        "subcommand": "gamification",
+        "focus": args.focus,
+        "manifestExists": manifest is not None,
+        "manifestPath": MANIFEST_REL_PATH.as_posix(),
+        "skillPathRelative": compute_relative_skill_path(project_root),
+        "currentSkillCommit": current_commit,
+        "appliedCommit": manifest.get("appliedCommit") if manifest else None,
+        "detectedStack": (manifest.get("stack") if manifest else None) or detected_stack,
+        "gamificationEnabled": gamification_enabled,
+        "decisions": effective_decisions,
+        "capabilities": capabilities,
+        "activeGamificationReferences": focused_refs,
+        "activeReferences": active_refs,
+        "skippedInactiveModules": inactive_refs,
+        "relevantMappedFiles": relevant_mapped,
+        "cardVisualAudit": card_audit,
+        "warnings": warnings,
+    }
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
+    return 0
+
+
 def cmd_plan_topbar(args: argparse.Namespace) -> int:
     project_root = Path(args.project_root).resolve()
     manifest = load_manifest(project_root)
@@ -828,7 +1121,10 @@ def cmd_mark_synced(args: argparse.Namespace) -> int:
     new_commit = get_current_skill_commit()
     dirty_hash = get_working_tree_diff_hash()
     if args.keep_commit and old_commit:
-        manifest["topbarUpdatedAt"] = utc_now_iso()
+        if getattr(args, "scope", None) == "gamification":
+            manifest["gamificationUpdatedAt"] = utc_now_iso()
+        else:
+            manifest["topbarUpdatedAt"] = utc_now_iso()
     else:
         manifest["appliedCommit"] = new_commit
         manifest["appliedAt"] = utc_now_iso()
@@ -878,6 +1174,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_topbar.add_argument("--project-root", required=True)
     p_topbar.set_defaults(func=cmd_plan_topbar)
 
+    p_gam = sub.add_parser(
+        "gamification",
+        aliases=["plan-gamification"],
+        help="Inspect, validate, and plan gamification capabilities without full repo scan.",
+    )
+    p_gam.add_argument("--project-root", default=".")
+    p_gam.add_argument("--focus", choices=GAMIFICATION_FOCUS_CHOICES, default="all")
+    p_gam.add_argument("--decisions-json")
+    p_gam.set_defaults(func=cmd_gamification)
+
     p_save = sub.add_parser("save-manifest", help="Write .agents/cami-brand.json.")
     p_save.add_argument("--project-root", required=True)
     p_save.add_argument("--json")
@@ -890,6 +1196,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_mark.add_argument("--set-decision", action="append")
     p_mark.add_argument("--map-file", action="append")
     p_mark.add_argument("--keep-commit", action="store_true")
+    p_mark.add_argument("--scope", choices=["topbar", "gamification"], default=None)
     p_mark.set_defaults(func=cmd_mark_synced)
 
     return parser

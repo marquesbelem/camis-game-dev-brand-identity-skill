@@ -158,9 +158,10 @@ A skill pode ser utilizada para construir soluções em qualquer linguagem ou te
 📁 cami-brand-identity-skill/
 ├── 📄 README.md              <- Documentação completa e guia de uso
 ├── 📄 SKILL.md               <- Índice universal e roteador modular (Progressive Disclosure)
-├── 📄 plugin.json            <- Manifesto do plugin Antigravity (/cami-init e /cami-update)
+├── 📄 plugin.json            <- Manifesto do plugin Antigravity (/cami-init, /cami-gamification, /cami-update e /cami-update-topbar)
 ├── 📁 skills/                <- Slash commands dedicados
 │   ├── 📁 cami-init/         <- /cami-init: onboarding em 2 etapas + aplicação completa
+│   ├── 📁 cami-gamification/ <- /cami-gamification: subcomando modular de gamificação (XP, conquistas, FX, avatares, SFX, PT/EN)
 │   ├── 📁 cami-update/       <- /cami-update: atualização incremental econômica em tokens
 │   └── 📁 cami-update-topbar/ <- /cami-update-topbar: atualiza barra superior + mini-avatar em popup
 ├── 📁 references/            <- Módulos independentes carregados sob demanda
@@ -171,6 +172,7 @@ A skill pode ser utilizada para construir soluções em qualquer linguagem ou te
 │   ├── 📄 ethical-monetization.md <- Zero anúncios, Guild Support, estantes Amazon, microcopy PT/EN
 │   ├── 📄 sfx.md             <- Kits de áudio retro/suave e opt-in
 │   ├── 📄 xp-tiers.md        <- Motor de XP, 6 Tiers, Foil Shimmer, Avatares e 4 Slots
+│   ├── 📄 gamification.md    <- Guia detalhado do subcomando Gamification (capacidades, coexistência e PT/EN)
 │   ├── 📄 mobile-touch-animations.md <- Animações táteis mobile, isolamento hover & reduced-motion
 │   ├── 📄 loop-boss-combo.md <- Everyday RPG: Boss Fight & Combo
 │   ├── 📄 loop-daily-cards.md<- Everyday RPG: Meta 75%/100%, Crítico, Reroll & 3 Cartas
@@ -215,14 +217,17 @@ mkdir -p .agents/plugins
 git clone https://github.com/marquesbelem/cami-brand-identity-skill.git .agents/plugins/cami-brand-identity
 ```
 
-> 💡 **Custo Zero de Tokens em Conversas Comuns:** Este plugin **não instala regras `always_on`**. Ele consome **0 tokens** nas suas tarefas normais de programação e só entra em contexto quando você invoca explicitamente `/cami-init` ou `/cami-update`.
+> 💡 **Custo Zero de Tokens em Conversas Comuns:** Este plugin **não instala regras `always_on`**. Ele consome **0 tokens** nas suas tarefas normais de programação e só entra em contexto quando você invoca explicitamente `/cami-init`, `/cami-gamification`, `/cami-update` ou `/cami-update-topbar`.
 
-### ⚡ Comandos Slash (`/cami-init` e `/cami-update`) & Economia de Tokens
+### ⚡ Comandos Slash (`/cami-init`, `/cami-gamification`, `/cami-update` e `/cami-update-topbar`) & Economia de Tokens
 
 1. **Aplicando do zero em um projeto novo (`/cami-init`):**
    * Digite `/cami-init` no chat do projeto.
    * O agente detecta sua stack, conduz o onboarding em **2 etapas agrupadas**, carrega **somente** os módulos de `references/` que você ativou e grava o manifesto versionado **`.agents/cami-brand.json`** (contendo o commit aplicado, suas escolhas e o mapa `mappedFiles` dos arquivos da marca/gamificação).
-2. **Atualizando com o que há de novo (`/cami-update`):**
+2. **Configurando ou evoluindo a Gamificação (`/cami-gamification`, `/cami-init gamification` ou `/cami-update gamification`):**
+   * Digite `/cami-gamification` (ou `/cami-update gamification`) para expor e ajustar de forma modular **XP**, **conquistas (4 slots cosméticos)**, **efeitos visuais** (*Foil Shimmer*, *Spotlight/Sheen*, `reduced-motion`), **avatares e mini-avatar HUD em popup**, **temas Light/Dark**, **SFX (`retro`/`suave`)**, **idioma PT/EN** e **loops *Cotidiano RPG***.
+   * Via CLI local: `python scripts/cami_sync.py gamification --project-root . --focus all` (ou `--focus xp|achievements|fx|avatars|themes|sfx|language|loops`) inspeciona decisões sem conflitar com opções existentes (`pixSupport`, `bookShelves`, `topbarMode`) e retorna apenas as referências necessárias.
+3. **Atualizando com o que há de novo (`/cami-update`):**
    * Primeiro atualize sua cópia/submódulo local via Git quando desejar:
      ```bash
      git submodule update --remote .agents/plugins/cami-brand-identity
@@ -232,6 +237,8 @@ git clone https://github.com/marquesbelem/cami-brand-identity-skill.git .agents/
      * Se apenas módulos que o projeto **não usa** mudaram (ex.: mudou `sfx.md` e seu projeto não usa áudio), o manifesto avança automaticamente sem ler diffs nem gastar tokens no código.
      * Se módulos ativos mudaram, a IA recebe **apenas o `git diff` dos módulos ativos** e edita diretamente os arquivos listados em `mappedFiles` sem varrer o repositório.
      * **Projetos antigos (sem `.agents/cami-brand.json`):** o `/cami-update` entra automaticamente no **Modo Bootstrap Inteligente**, detectando o commit anterior do submódulo (quando disponível no Git) e inferindo as escolhas já implementadas para confirmar em 1 resumo curto antes de aplicar só o delta faltante.
+4. **Atualizando apenas a Barra Superior & Mini-Avatar (`/cami-update-topbar` ou `/cami-update topbar`):**
+   * Alterna entre barra `sticky` ou `static`, atualiza o mini-avatar HUD no canto direito e garante o Hub do Jogador em popup modal centralizado sem tocar no restante do projeto.
 
 ### Exemplos de Prompts para o Agente
 > *"Estou criando um app de organização diária em Flutter. Utilize a skill da Camis GameDev para definir o onboarding de gamificação e o visual no Tema 1."*
