@@ -732,6 +732,8 @@
   const getGlobalLevel = (xp) => 1 + Math.floor(xp / 65);
   const getComboMult = (count) => (count >= 4 ? 1.5 : count === 3 ? 1.3 : count === 2 ? 1.15 : 1);
   const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isCoarsePointer = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const isCompactViewport = () => window.innerWidth <= 640;
 
   function getVisibleAvatarOrigin() {
     if (!$('#avatarModal').hidden) return $('#heroCard');
@@ -1975,7 +1977,7 @@
     if (e.key === 'Escape') {
       if (!$('#tierModal').hidden) closeTierModal();
       else if (!$('#cardsModal').hidden && !$('#cardsModalClose').hidden) closeCardsModal();
-      else if (!$('#hordeModal').hidden) closeHordeModal();
+      else if (!$('#hordeModal').hidden) closeHordeMatch();
       else if (!$('#avatarModal').hidden) closeAvatarModal();
     }
   });
@@ -2012,6 +2014,136 @@
       el = el.parentElement;
     }
   }, { passive: true });
+
+  // Resposta Tátil Mobile (Delegação global de toque sem bloquear click nem causar CLS)
+  function initTouchFeedback() {
+    const TOUCH_INTERACTIVE_SELECTOR = [
+      '.btn-primary', '.btn-horde', '.pill-btn', '.seg-btn', '.topbar-avatar-btn',
+      '.sandbox-pill', '.campfire-btn', '.reroll-btn', '.xp-lock-resume-btn',
+      '.avatar-hub-tab', '.avatar-modal-close', '.action-btn', '.boss-step-btn:not(.done)',
+      '.tier-tile.unlocked', '.ach-card.unlocked', '.horde-up-card',
+      '.mystery-card:not(.is-flipped):not(.is-unpicked)', '.avatar-frame'
+    ].join(', ');
+    const NO_RIPPLE_SELECTOR = '.mystery-card, .avatar-frame, .topbar-avatar-btn, select';
+    const MIN_HOLD_MS = 90;
+    const DRAG_CANCEL_PX = 10;
+
+    let activeTouch = null;
+    const pressTimers = new WeakMap();
+    const glowTimers = new WeakMap();
+
+    const clearGlow = (cardEl) => {
+      if (!cardEl) return;
+      clearTimeout(glowTimers.get(cardEl));
+      cardEl.classList.remove('is-touch-glow');
+    };
+
+    const releasePressed = (el, glowEl, immediate = false) => {
+      if (!el) return;
+      clearTimeout(pressTimers.get(el));
+      const elapsed = activeTouch && activeTouch.el === el ? performance.now() - activeTouch.startTime : MIN_HOLD_MS;
+      const delay = immediate ? 0 : Math.max(0, MIN_HOLD_MS - elapsed);
+
+      const finish = () => {
+        el.classList.remove('is-touch-pressed');
+        el.removeAttribute('data-touch-pressed');
+      };
+
+      if (delay === 0) finish();
+      else pressTimers.set(el, setTimeout(finish, delay));
+
+      if (glowEl) {
+        clearTimeout(glowTimers.get(glowEl));
+        if (immediate) glowEl.classList.remove('is-touch-glow');
+        else glowTimers.set(glowEl, setTimeout(() => glowEl.classList.remove('is-touch-glow'), delay + 240));
+      }
+    };
+
+    const spawnTouchRipple = (el, clientX, clientY) => {
+      if (reducedMotion() || el.matches(NO_RIPPLE_SELECTOR)) return;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const existing = document.querySelectorAll('.camis-touch-ripple');
+      if (existing.length >= 4) existing[0].remove();
+
+      const size = Math.round(Math.min(260, Math.max(rect.width, rect.height) * 1.15));
+      const ripple = document.createElement('span');
+      ripple.className = 'camis-touch-ripple';
+      ripple.setAttribute('aria-hidden', 'true');
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${Math.round(clientX - rect.left)}px`;
+      ripple.style.top = `${Math.round(clientY - rect.top)}px`;
+      el.appendChild(ripple);
+
+      const cleanup = () => ripple.remove();
+      ripple.addEventListener('animationend', cleanup, { once: true });
+      setTimeout(cleanup, 320);
+    };
+
+    window.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      const target = e.target.closest?.(TOUCH_INTERACTIVE_SELECTOR);
+      if (!target || target.disabled || target.getAttribute('aria-disabled') === 'true') return;
+
+      if (activeTouch && activeTouch.el !== target) {
+        releasePressed(activeTouch.el, activeTouch.glowEl, true);
+      }
+
+      clearTimeout(pressTimers.get(target));
+      target.classList.add('is-touch-pressed');
+      target.setAttribute('data-touch-pressed', 'true');
+
+      const cardEl = target.closest('.card, .subcard');
+      if (cardEl) {
+        const cr = cardEl.getBoundingClientRect();
+        cardEl.style.setProperty('--mx', `${Math.round(e.clientX - cr.left)}px`);
+        cardEl.style.setProperty('--my', `${Math.round(e.clientY - cr.top)}px`);
+        if (state.cursorFx && !reducedMotion()) {
+          clearTimeout(glowTimers.get(cardEl));
+          cardEl.classList.add('is-touch-glow');
+        }
+      }
+
+      spawnTouchRipple(target, e.clientX, e.clientY);
+      activeTouch = {
+        pointerId: e.pointerId,
+        el: target,
+        glowEl: cardEl,
+        startX: e.clientX,
+        startY: e.clientY,
+        startTime: performance.now()
+      };
+    }, { passive: true });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!activeTouch || e.pointerId !== activeTouch.pointerId) return;
+      if (Math.hypot(e.clientX - activeTouch.startX, e.clientY - activeTouch.startY) > DRAG_CANCEL_PX) {
+        const { el, glowEl } = activeTouch;
+        activeTouch = null;
+        releasePressed(el, glowEl, true);
+        clearGlow(glowEl);
+      }
+    }, { passive: true });
+
+    const handleRelease = (immediate) => (e) => {
+      if (!activeTouch || (e.pointerId !== undefined && e.pointerId !== activeTouch.pointerId)) return;
+      const { el, glowEl } = activeTouch;
+      releasePressed(el, glowEl, immediate);
+      activeTouch = null;
+    };
+
+    window.addEventListener('pointerup', handleRelease(false), { passive: true });
+    window.addEventListener('pointercancel', handleRelease(true), { passive: true });
+    window.addEventListener('blur', () => {
+      if (!activeTouch) return;
+      const { el, glowEl } = activeTouch;
+      activeTouch = null;
+      releasePressed(el, glowEl, true);
+    });
+  }
+  initTouchFeedback();
 
   // ========================================================================
   // Chibis leves para o Cursor (sem <defs>/IDs duplicados no DOM)
@@ -2068,7 +2200,8 @@
 
     const px = ((pointer.x / Math.max(1, w)) - 0.5) * 28;
     const py = ((pointer.y / Math.max(1, h)) - 0.5) * 20;
-    const activeCount = Math.min(bgSprites.length, 18 + tierIdx * 7);
+    const baseCount = Math.min(bgSprites.length, 18 + tierIdx * 7);
+    const activeCount = isCompactViewport() ? Math.min(baseCount, 24) : baseCount;
     const palette = [...tier.colors, tier.spark];
     const glyphsByTier = [['+', '■', '+'], ['[ ]', '◆', '+'], ['★', '●', '[ ]'], ['◆', 'X', '★'], ['✦', '◆', '★'], ['♛', '✦', '★']][tierIdx];
 
@@ -2143,9 +2276,11 @@
   let lastPartyTier = -1;
 
   function initParty() {
-    if (!state.cursorFx || reducedMotion()) {
-      cursorWorld.innerHTML = '';
+    if (!state.cursorFx || reducedMotion() || isCoarsePointer()) {
+      cursorWorld.querySelectorAll('.cursor-pet').forEach((el) => el.remove());
       party = [];
+      lastPartyCount = -1;
+      lastPartyTier = -1;
       return;
     }
     const tierIdx = getActiveTierIndex();
@@ -2206,7 +2341,8 @@
 
   window.addEventListener('pointerdown', (e) => {
     if (!state.cursorFx || reducedMotion()) return;
-    const burstCount = AVATAR_CONFIG.clickBurstBase + getActiveTierIndex();
+    const rawCount = AVATAR_CONFIG.clickBurstBase + getActiveTierIndex();
+    const burstCount = (e.pointerType === 'touch' || isCompactViewport()) ? Math.min(3, rawCount) : rawCount;
     for (let i = 0; i < burstCount; i++) spawnMiniAvatarAt(e.clientX, e.clientY, true);
   }, { passive: true });
 
@@ -2252,11 +2388,12 @@
 
   function spawnFieldGems(originEl, count = 12) {
     if (!state.cursorFx || reducedMotion()) return;
+    const cappedCount = isCompactViewport() ? Math.min(count, 8) : count;
     const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
     const colors = ['#22D3EE', '#10B981', '#FACC15', '#A855F7', '#EC4899'];
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < cappedCount; i++) {
       const angle = Math.random() * Math.PI * 2;
       const spd = 2.5 + Math.random() * 5.5;
       fieldGems.push({
@@ -2275,7 +2412,14 @@
   function updateGemLoop() {
     gemCtx.clearRect(0, 0, gemCanvas.width, gemCanvas.height);
     const tierIdx = getActiveTierIndex();
-    const leader = party[0] || { x: pointer.x, y: pointer.y };
+    const topbarBtn = state.heroMode !== 'none' ? $('#topbarAvatarBtn') : null;
+    let leader = party[0] || { x: pointer.x, y: pointer.y };
+    if (isCoarsePointer() && topbarBtn && !topbarBtn.hidden) {
+      const tr = topbarBtn.getBoundingClientRect();
+      if (tr.width > 0 && tr.height > 0) {
+        leader = { x: tr.left + tr.width / 2, y: tr.top + tr.height / 2 };
+      }
+    }
 
     if (!reducedMotion() && $('#hordeModal').hidden) {
       for (let i = fieldGems.length - 1; i >= 0; i--) {
@@ -2761,12 +2905,14 @@
   $('#hordeQuitBtn').addEventListener('click', closeHordeMatch);
   $('#hordeDoneBtn').addEventListener('click', closeHordeMatch);
 
-  hordeCanvas.addEventListener('pointermove', (e) => {
+  const updateHordePointer = (e) => {
     if (!hordeGame) return;
     const r = hordeCanvas.getBoundingClientRect();
     hordeGame.mouse.x = ((e.clientX - r.left) / r.width) * hordeCanvas.width;
     hordeGame.mouse.y = ((e.clientY - r.top) / r.height) * hordeCanvas.height;
-  });
+  };
+  hordeCanvas.addEventListener('pointerdown', updateHordePointer, { passive: true });
+  hordeCanvas.addEventListener('pointermove', updateHordePointer, { passive: true });
 
   $('#hordeUpgradeGrid').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-weapon]');

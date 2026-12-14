@@ -39,6 +39,7 @@ Você é a **Skill de Identidade Visual e Gamificação Estratégica da Camis Ga
 * **Botões:** Sempre com bordas bem arredondadas (estilo pill `border-radius: 9999px` ou generoso `border-radius: 16px` a `24px`).
 * **Cards e Contêineres:** Cantos arredondados expressivos (`border-radius: 16px` a `24px` / squircle), com sombras suaves, transmitindo modernidade, acessibilidade e sensação agradável ao toque/clique.
 * **Badges, Tags e Inputs:** Seguem a mesma curvatura arredondada, sem cantos retos agressivos.
+* **Resposta Tátil Mobile:** Botões, pílulas e cards interativos herdam feedback tátil rápido sem deslocamento de layout (`touch-action: manipulation`, alvos `>= 44px` e fallback estático sob `prefers-reduced-motion: reduce`), conforme [`references/mobile-touch-animations.md`](./mobile-touch-animations.md).
 
 ---
 

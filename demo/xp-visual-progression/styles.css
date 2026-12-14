@@ -41,6 +41,17 @@
   --radius-inner: 18px;
   --radius-pill: 9999px;
 
+  /* Tokens de Resposta Tátil Mobile (Touch-Responsive) */
+  --touch-press-duration: 95ms;
+  --touch-release-duration: 180ms;
+  --touch-ripple-duration: 280ms;
+  --touch-ease-press: cubic-bezier(0.2, 0, 0, 1);
+  --touch-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --touch-scale-btn: 0.96;
+  --touch-scale-pill: 0.95;
+  --touch-scale-card: 0.984;
+  --touch-target-min: 44px;
+
   /* Tema Base (Unity Blue padrão) */
   --accent: #2563EB;
   --accent-strong: #1D4ED8;
@@ -420,10 +431,12 @@ body[data-hero="none"] .topbar-avatar-btn {
   display: none;
 }
 
-.topbar-avatar-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px var(--tier-glow-strong);
-  border-color: var(--tier-secondary);
+@media (hover: hover) and (pointer: fine) {
+  .topbar-avatar-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px var(--tier-glow-strong);
+    border-color: var(--tier-secondary);
+  }
 }
 
 .topbar-avatar-btn:focus-visible {
@@ -623,11 +636,13 @@ body[data-tier="5"] .topbar-avatar-ring {
   box-shadow: 0 4px 14px var(--accent-soft);
 }
 
-.seg-btn:hover,
-.pill-btn:hover,
-.action-btn:hover,
-.btn-primary:hover {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .seg-btn:hover,
+  .pill-btn:hover,
+  .action-btn:hover,
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .seg-btn:focus-visible,
@@ -683,13 +698,25 @@ body[data-tier="5"] .topbar-avatar-ring {
   transition: opacity 0.35s ease;
 }
 
-.card:hover::before,
-.subcard:hover::before {
+@media (hover: hover) and (pointer: fine) {
+  .card:hover::before,
+  .subcard:hover::before {
+    opacity: 1;
+  }
+
+  body[data-tier="0"] .card:hover::before,
+  body[data-tier="0"] .subcard:hover::before {
+    opacity: 0.45;
+  }
+}
+
+.card.is-touch-glow::before,
+.subcard.is-touch-glow::before {
   opacity: 1;
 }
 
-body[data-tier="0"] .card:hover::before,
-body[data-tier="0"] .subcard:hover::before {
+body[data-tier="0"] .card.is-touch-glow::before,
+body[data-tier="0"] .subcard.is-touch-glow::before {
   opacity: 0.45;
 }
 
@@ -743,10 +770,19 @@ body[data-tier="5"] .subcard::after {
   transition: transform 0.8s ease;
 }
 
-body[data-tier="4"] .card:hover::after,
-body[data-tier="5"] .card:hover::after,
-body[data-tier="4"] .subcard:hover::after,
-body[data-tier="5"] .subcard:hover::after {
+@media (hover: hover) and (pointer: fine) {
+  body[data-tier="4"] .card:hover::after,
+  body[data-tier="5"] .card:hover::after,
+  body[data-tier="4"] .subcard:hover::after,
+  body[data-tier="5"] .subcard:hover::after {
+    transform: translateX(125%);
+  }
+}
+
+body[data-tier="4"] .card.is-touch-glow::after,
+body[data-tier="5"] .card.is-touch-glow::after,
+body[data-tier="4"] .subcard.is-touch-glow::after,
+body[data-tier="5"] .subcard.is-touch-glow::after {
   transform: translateX(125%);
 }
 
@@ -821,7 +857,15 @@ body[data-fx-scope="global-milestone"][data-tier="3"] .card:hover::before,
 body[data-fx-scope="global-milestone"][data-tier="0"] .subcard:hover::before,
 body[data-fx-scope="global-milestone"][data-tier="1"] .subcard:hover::before,
 body[data-fx-scope="global-milestone"][data-tier="2"] .subcard:hover::before,
-body[data-fx-scope="global-milestone"][data-tier="3"] .subcard:hover::before {
+body[data-fx-scope="global-milestone"][data-tier="3"] .subcard:hover::before,
+body[data-fx-scope="global-milestone"][data-tier="0"] .card.is-touch-glow::before,
+body[data-fx-scope="global-milestone"][data-tier="1"] .card.is-touch-glow::before,
+body[data-fx-scope="global-milestone"][data-tier="2"] .card.is-touch-glow::before,
+body[data-fx-scope="global-milestone"][data-tier="3"] .card.is-touch-glow::before,
+body[data-fx-scope="global-milestone"][data-tier="0"] .subcard.is-touch-glow::before,
+body[data-fx-scope="global-milestone"][data-tier="1"] .subcard.is-touch-glow::before,
+body[data-fx-scope="global-milestone"][data-tier="2"] .subcard.is-touch-glow::before,
+body[data-fx-scope="global-milestone"][data-tier="3"] .subcard.is-touch-glow::before {
   opacity: 0;
 }
 
@@ -1575,9 +1619,11 @@ body[data-goal="imminent"] .next-preview {
   --act-glow: rgba(245, 158, 11, 0.36);
 }
 
-.action-btn:hover {
-  border-color: var(--act-c2);
-  box-shadow: 0 8px 24px var(--act-glow);
+@media (hover: hover) and (pointer: fine) {
+  .action-btn:hover {
+    border-color: var(--act-c2);
+    box-shadow: 0 8px 24px var(--act-glow);
+  }
 }
 
 .action-btn strong {
@@ -1637,9 +1683,11 @@ body[data-goal="imminent"] .next-preview {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.sandbox-pill:hover {
-  border-color: var(--tier-secondary);
-  box-shadow: 0 4px 12px var(--tier-glow);
+@media (hover: hover) and (pointer: fine) {
+  .sandbox-pill:hover {
+    border-color: var(--tier-secondary);
+    box-shadow: 0 4px 12px var(--tier-glow);
+  }
 }
 
 .sandbox-pill.danger {
@@ -1681,8 +1729,10 @@ body[data-goal="imminent"] .next-preview {
   box-shadow: 0 6px 20px var(--tile-glow);
 }
 
-.tier-tile.unlocked:hover {
-  transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) {
+  .tier-tile.unlocked:hover {
+    transform: translateY(-3px);
+  }
 }
 
 .tier-tile.current {
@@ -1756,9 +1806,11 @@ body[data-goal="imminent"] .next-preview {
   transition: transform 0.15s ease, background-color 0.2s ease;
 }
 
-.xp-lock-resume-btn:hover {
-  transform: translateY(-1px);
-  background: #047857;
+@media (hover: hover) and (pointer: fine) {
+  .xp-lock-resume-btn:hover {
+    transform: translateY(-1px);
+    background: #047857;
+  }
 }
 
 .xp-bar.is-locked {
@@ -1834,8 +1886,10 @@ body[data-goal="imminent"] .next-preview {
   transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.18s ease;
 }
 
-.ach-card:hover {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .ach-card:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .ach-card.unlocked.is-inactive {
@@ -1890,8 +1944,10 @@ body[data-goal="imminent"] .next-preview {
   transition: transform 0.7s ease;
 }
 
-.ach-card.unlocked:hover::after {
-  transform: translateX(120%);
+@media (hover: hover) and (pointer: fine) {
+  .ach-card.unlocked:hover::after {
+    transform: translateX(120%);
+  }
 }
 
 .ach-icon {
@@ -2617,9 +2673,11 @@ body[data-campfire="true"] .orb-2 {
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
-.campfire-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+@media (hover: hover) and (pointer: fine) {
+  .campfire-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+  }
 }
 .campfire-btn:disabled {
   opacity: 0.5;
@@ -2749,9 +2807,11 @@ body[data-campfire="true"] .orb-2 {
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.2s ease;
 }
-.boss-step-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  border-color: #E11D48;
+@media (hover: hover) and (pointer: fine) {
+  .boss-step-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: #E11D48;
+  }
 }
 .boss-step-btn.done {
   opacity: 0.65;
@@ -2845,9 +2905,11 @@ body[data-campfire="true"] .orb-2 {
   flex-shrink: 0;
   transition: transform 0.15s ease, border-color 0.2s ease;
 }
-.reroll-btn:hover:not(:disabled) {
-  transform: rotate(10deg);
-  border-color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .reroll-btn:hover:not(:disabled) {
+    transform: rotate(10deg);
+    border-color: var(--accent);
+  }
 }
 .reroll-btn:disabled {
   opacity: 0.45;
@@ -3019,9 +3081,11 @@ body[data-campfire="true"] .orb-2 {
   transition: transform 0.15s ease, box-shadow 0.2s ease;
   flex-shrink: 0;
 }
-.btn-horde:hover {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 12px 32px rgba(236, 72, 153, 0.5);
+@media (hover: hover) and (pointer: fine) {
+  .btn-horde:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 32px rgba(236, 72, 153, 0.5);
+  }
 }
 
 .horde-modal-card {
@@ -3156,10 +3220,180 @@ body[data-campfire="true"] .orb-2 {
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.horde-up-card:hover {
-  transform: translateY(-4px);
-  border-color: #FACC15;
-  box-shadow: 0 10px 26px rgba(250, 204, 21, 0.35);
+@media (hover: hover) and (pointer: fine) {
+  .horde-up-card:hover {
+    transform: translateY(-4px);
+    border-color: #FACC15;
+    box-shadow: 0 10px 26px rgba(250, 204, 21, 0.35);
+  }
+}
+
+/* ==========================================================================
+   Animações Táteis Mobile, Higiene de Gestos & Viewports Responsivos
+   ========================================================================== */
+:is(.btn-primary, .btn-horde, .pill-btn, .seg-btn, .pill-select, .topbar-avatar-btn, .sandbox-pill, .campfire-btn, .reroll-btn, .xp-lock-resume-btn, .avatar-hub-tab, .avatar-modal-close, .action-btn, .boss-step-btn, .tier-tile.unlocked, .ach-card.unlocked, .mystery-card, .horde-up-card, .avatar-frame, .boss-creator summary) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Clipping seguro apenas em botões/cards 2D sem elementos externos (nunca em preserve-3d ou avatar) */
+:is(.btn-primary, .btn-horde, .pill-btn, .seg-btn, .sandbox-pill, .campfire-btn, .xp-lock-resume-btn, .avatar-hub-tab, .boss-step-btn, .tier-tile.unlocked, .horde-up-card) {
+  position: relative;
+  overflow: hidden;
+}
+
+:is(.btn-primary, .btn-horde, .pill-btn, .seg-btn, .topbar-avatar-btn, .sandbox-pill, .campfire-btn, .reroll-btn, .xp-lock-resume-btn, .avatar-hub-tab, .avatar-modal-close) {
+  transition:
+    transform var(--touch-release-duration) var(--touch-ease-spring),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+:is(.btn-primary, .btn-horde, .pill-btn, .seg-btn, .topbar-avatar-btn, .sandbox-pill, .campfire-btn, .reroll-btn, .xp-lock-resume-btn, .avatar-hub-tab, .avatar-modal-close):is(:active, .is-touch-pressed):not(:disabled) {
+  transform: scale(var(--touch-scale-btn));
+  transition-duration: var(--touch-press-duration);
+  transition-timing-function: var(--touch-ease-press);
+  box-shadow: 0 2px 10px var(--tier-glow);
+}
+
+:is(.action-btn, .boss-step-btn:not(.done), .tier-tile.unlocked, .ach-card.unlocked, .horde-up-card, .mystery-card:not(.is-flipped):not(.is-unpicked)) {
+  transition:
+    transform var(--touch-release-duration) var(--touch-ease-spring),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+:is(.action-btn, .boss-step-btn:not(.done), .tier-tile.unlocked, .ach-card.unlocked, .horde-up-card, .mystery-card:not(.is-flipped):not(.is-unpicked)):is(:active, .is-touch-pressed):not(:disabled) {
+  transform: scale(var(--touch-scale-card));
+  transition-duration: var(--touch-press-duration);
+  transition-timing-function: var(--touch-ease-press);
+}
+
+.action-btn:is(:active, .is-touch-pressed):not(:disabled) {
+  border-color: var(--act-c2);
+  box-shadow: 0 4px 16px var(--act-glow);
+}
+
+/* Propriedade individual 'scale' compõe com @keyframes bob/spinSlow no avatar */
+.avatar-frame {
+  transition: transform 0.3s ease, scale var(--touch-release-duration) var(--touch-ease-spring);
+}
+
+.avatar-frame:is(:active, .is-touch-pressed) {
+  scale: 0.93;
+  transition-duration: var(--touch-press-duration);
+}
+
+.camis-touch-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--tier-spark) 38%, rgba(255, 255, 255, 0.45)) 0%,
+    color-mix(in srgb, var(--accent) 18%, transparent) 62%,
+    transparent 76%
+  );
+  transform: translate(-50%, -50%) scale(0.15);
+  opacity: 0.55;
+  will-change: transform, opacity;
+  animation: camisTouchRipple var(--touch-ripple-duration) var(--touch-ease-spring) forwards;
+}
+
+@keyframes camisTouchRipple {
+  from {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0.55;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .cursor-pet {
+    display: none !important;
+  }
+
+  :is(.btn-primary, .btn-horde, .topbar-avatar-btn, .action-btn, .boss-step-btn, .avatar-hub-tab, .avatar-modal-close) {
+    min-height: var(--touch-target-min);
+  }
+
+  :is(.pill-btn, .seg-btn, .pill-select, .sandbox-pill, .campfire-btn, .reroll-btn) {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar,
+  .container,
+  .site-footer {
+    width: min(1080px, 94%);
+  }
+
+  body[data-topbar="sticky"] .topbar {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .controls {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .controls::-webkit-scrollbar {
+    display: none;
+  }
+
+  .controls > * {
+    flex-shrink: 0;
+  }
+
+  .card {
+    padding: 18px 16px;
+    margin-bottom: 16px;
+  }
+
+  .modal-backdrop {
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .modal-card {
+    padding: 22px 16px;
+  }
+
+  .pix-support-actions {
+    width: 100%;
+  }
+
+  .site-footer {
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 420px) {
+  .action-grid,
+  .achs-grid,
+  .quests-grid,
+  .boss-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .tiers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .horde-up-icon {
   font-size: 1.8rem;
@@ -3194,8 +3428,26 @@ body[data-campfire="true"] .orb-2 {
     transition: none !important;
   }
 
-  .cursor-world {
+  .cursor-world,
+  .camis-touch-ripple {
     display: none !important;
+  }
+
+  :is(.btn-primary, .btn-horde, .pill-btn, .seg-btn, .topbar-avatar-btn, .sandbox-pill, .campfire-btn, .reroll-btn, .xp-lock-resume-btn, .avatar-hub-tab, .avatar-modal-close, .action-btn, .boss-step-btn:not(.done), .tier-tile.unlocked, .ach-card.unlocked, .horde-up-card, .mystery-card:not(.is-flipped):not(.is-unpicked), .avatar-frame):is(:active, .is-touch-pressed):not(:disabled) {
+    transform: none !important;
+    scale: none !important;
+    outline: 2.5px solid var(--accent);
+    outline-offset: 1px;
+    filter: brightness(0.95);
+  }
+
+  [data-theme="dark"] :is(.btn-primary, .btn-horde, .pill-btn, .seg-btn, .topbar-avatar-btn, .sandbox-pill, .campfire-btn, .reroll-btn, .xp-lock-resume-btn, .avatar-hub-tab, .avatar-modal-close, .action-btn, .boss-step-btn:not(.done), .tier-tile.unlocked, .ach-card.unlocked, .horde-up-card, .mystery-card:not(.is-flipped):not(.is-unpicked), .avatar-frame):is(:active, .is-touch-pressed):not(:disabled) {
+    filter: brightness(1.14);
+  }
+
+  .mystery-card.is-flipped .mystery-card-inner,
+  .card-face.back {
+    transform: rotateY(180deg) !important;
   }
 
   body[data-tier="2"] .tier-heading,

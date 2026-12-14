@@ -1,6 +1,6 @@
 ---
 name: cami-brand-identity
-description: Identidade visual, tokens de design e motor de gamificação estratégica para a marca Camis GameDev. Aplica a identidade da marca (padrão Tema Claro com suporte a Escuro, botões e cards arredondados, barra superior Sticky/Estática com mini-avatar HUD, assinatura no rodapé e seção opcional de apoio via Pix) e orienta a concepção e implementação de gamificação baseada em XP e conquistas (objetivos, segmentos, Hub do Jogador em popup modal com Card do Avatar Simplificado, Completo ou Sem Card, tipografia Foil Shimmer e hover spotlight/sheen por tier em todo o projeto), totalmente agnóstica a linguagem, framework ou plataforma.
+description: Identidade visual, tokens de design e motor de gamificação estratégica para a marca Camis GameDev. Aplica a identidade da marca (padrão Tema Claro com suporte a Escuro, botões e cards arredondados, animações táteis mobile touch-responsive, barra superior Sticky/Estática com mini-avatar HUD, assinatura no rodapé e seção opcional de apoio via Pix) e orienta a concepção e implementação de gamificação baseada em XP e conquistas (objetivos, segmentos, Hub do Jogador em popup modal com Card do Avatar Simplificado, Completo ou Sem Card, tipografia Foil Shimmer e hover spotlight/sheen por tier em todo o projeto), totalmente agnóstica a linguagem, framework ou plataforma.
 ---
 
 # 🎯 Camis GameDev Identity & Gamification Engine
@@ -27,6 +27,7 @@ Ao operar manualmente (ou fora do Antigravity), **leia apenas os módulos aplic�
 | [`references/visual-core.md`](./references/visual-core.md) | Sempre ativo | 3 temas, Light Mode padrão + Dark, cantos arredondados, rodapé oficial, ativos, neutralidade e tom de voz |
 | [`references/i18n.md`](./references/i18n.md) | Sempre ativo | Regras de internacionalização PT / EN, paridade de chaves e formatos locais |
 | [`references/xp-tiers.md`](./references/xp-tiers.md) | Sempre ativo | Tríade, princípios, 6 Tiers, Foil Shimmer, Hover Spotlight/Sheen, Avatares, 4 Slots Cosméticos e Guardrails |
+| [`references/mobile-touch-animations.md`](./references/mobile-touch-animations.md) | Sempre que o projeto possuir interface gráfica/toque (Web responsiva, PWA, Mobile nativo ou UI de jogo) — **ou** ao criar/revisar botões, cards interativos, modais e HUD mobile (dispensável apenas em APIs/CLIs sem UI, `mobileTouch == false`) | Tokens de toque (`95ms`/`180ms`/`280ms`), isolamento de `:hover`, `touch-action: manipulation`, viewports mobile e fallback estático `reduced-motion` |
 | [`references/ethical-monetization.md`](./references/ethical-monetization.md) | Se `pixSupport == true` ou `bookShelves == true` — **ou** ao criar/revisar páginas de produto, telas de level-up/vitória, perfil/conquistas, Sobre/Créditos, rodapé ou qualquer fluxo de apoio/monetização | Zero anúncios, Free-to-Play, gatilhos de *Guild Support*, selos simbólicos, estantes Amazon, microcopy PT/EN e checklist |
 | [`references/pix.md`](./references/pix.md) | Se `pixSupport == true` | Card compacto de apoio via Pix (`camisgamedev@gmail.com`) com cópia universal e zero pay-to-win |
 | [`references/sfx.md`](./references/sfx.md) | Se `sfx != "none"` | Kits `retro` e `suave` em `assets/SFX/`, mapeamento de eventos e opt-in acessível |
@@ -49,6 +50,17 @@ Ao operar manualmente (ou fora do Antigravity), **leia apenas os módulos aplic�
 * ⏱️ Apoio só em **fechamento de ciclo**, dispensável, nunca durante o gameplay.
 
 👉 **Antes de implementar, carregue [`references/ethical-monetization.md`](./references/ethical-monetization.md)** (posicionamento, valor simbólico, microcopy PT/EN e checklist). Demo: [`demo/ethical-monetization/`](./demo/ethical-monetization/index.html).
+
+---
+
+## 📱 Animações Táteis & Mobile Touch (Gatilho Rápido)
+
+**Gatilho:** qualquer projeto com interface Web responsiva, PWA, Mobile ou UI de jogo, ou ao criar/revisar botões, pílulas, cards interativos, modais e HUD mobile.
+* **Tokens & Zero Layout Shift:** use compressão rápida (`95ms` press / `180ms` release / `280ms` ripple) apenas em `transform`, `scale`, `opacity` e `box-shadow`, mantendo alvos `>= 44px`.
+* **Higiene de Gestos:** aplique `touch-action: manipulation`, isole `:hover` em `@media (hover: hover) and (pointer: fine)` e cancele o estado pressionado em arrastes (`> 10px`) ou `pointercancel` sem bloquear `click`.
+* **Acessibilidade:** preserve `:focus-visible` e entregue fallback tátil estático (contorno + contraste) sob `prefers-reduced-motion: reduce`.
+
+👉 **Antes de implementar UI interativa/mobile, carregue [`references/mobile-touch-animations.md`](./references/mobile-touch-animations.md).**
 
 ---
 

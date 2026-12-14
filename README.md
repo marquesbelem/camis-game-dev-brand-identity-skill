@@ -26,6 +26,7 @@ flowchart LR
     B --> B4["Rodapé Obrigatório: cmbelem.vercel.app"]
     B --> B5["Apoio via Pix Opcional (camisgamedev@gmail.com)"]
     B --> B6["Barra Superior: Sticky ou Estática"]
+    B --> B7["Animações Táteis Mobile & Reduced-Motion"]
 
     C --> C1["Diagnóstico de Objetivo, Segmento & Modularidade"]
     C --> C2["Mini-Avatar na Barra + Hub em Popup (Simplificado, Completo ou Sem Card)"]
@@ -66,6 +67,9 @@ Durante o onboarding, a skill pergunta se o projeto deve incluir uma seção de 
 
 ### 🤝 Monetização Ética (Ad-Free · Free-to-Play)
 Módulo sob demanda em [`references/ethical-monetization.md`](./references/ethical-monetization.md): **zero anúncios e zero paywall**, apoio só via **Pix voluntário** e **afiliado de livros Amazon** em estantes temáticas, exibidos em fechamento de ciclo (level-up, vitória, créditos), com selos simbólicos sem XP, microcopy PT/EN e checklist. Demo: [`demo/ethical-monetization/`](./demo/ethical-monetization/index.html).
+
+### 📱 Animações Táteis & Mobile Touch
+Módulo em [`references/mobile-touch-animations.md`](./references/mobile-touch-animations.md): microinterações táteis (`95ms` press / `180ms` release / `280ms` ripple) sem *layout shift*, isolamento de `:hover` em `@media (hover: hover) and (pointer: fine)`, `touch-action: manipulation` com cancelamento em scroll (`> 10px`), alvos ergonômicos `>= 44px` em viewports mobile e fallback tátil estático sob `prefers-reduced-motion: reduce`.
 
 ### 🌍 Suporte a PT e EN
 O conteúdo dos projetos gerados pode ser **PT-BR, EN ou bilíngue (PT + EN com alternador)**. A skill pergunta o idioma no onboarding (que continua em PT), exige i18n com chaves de tradução (sem strings hardcoded), usa PT-BR como padrão/fallback e traduz o rodapé:
@@ -167,6 +171,7 @@ A skill pode ser utilizada para construir soluções em qualquer linguagem ou te
 │   ├── 📄 ethical-monetization.md <- Zero anúncios, Guild Support, estantes Amazon, microcopy PT/EN
 │   ├── 📄 sfx.md             <- Kits de áudio retro/suave e opt-in
 │   ├── 📄 xp-tiers.md        <- Motor de XP, 6 Tiers, Foil Shimmer, Avatares e 4 Slots
+│   ├── 📄 mobile-touch-animations.md <- Animações táteis mobile, isolamento hover & reduced-motion
 │   ├── 📄 loop-boss-combo.md <- Everyday RPG: Boss Fight & Combo
 │   ├── 📄 loop-daily-cards.md<- Everyday RPG: Meta 75%/100%, Crítico, Reroll & 3 Cartas
 │   ├── 📄 loop-mascot-campfire.md <- Everyday RPG: Mascote Vivo & Modo Fogueira
@@ -182,7 +187,8 @@ A skill pode ser utilizada para construir soluções em qualquer linguagem ou te
 │   ├── 📁 SFX/               <- Kits de áudio retro e suave (OGG/WAV)
 │   └── 📁 ...                <- Mockups, padrões e capas
 ├── 📁 demo/
-│   └── 📁 xp-visual-progression/ <- Implementação de referência interativa (HTML/CSS/JS)
+│   ├── 📁 xp-visual-progression/ <- Implementação de referência interativa (HTML/CSS/JS)
+│   └── 📁 ethical-monetization/  <- Demo de Monetização Ética & Estantes Amazon
 └── 📁 gamificação/           <- Acervo teórico e referências visuais
     ├── 📄 definição.pdf      <- Tríade de Werbach & Hunter e aplicações reais
     ├── 📄 apps_exemplo.pdf   <- Estudos de caso (Duolingo, Habitica, Strava, etc.)
