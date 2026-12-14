@@ -31,6 +31,7 @@ MODULE_SPECS: list[tuple[str, str]] = [
     ("references/visual-core.md", "always"),
     ("references/i18n.md", "always"),
     ("references/xp-tiers.md", "xpTiers"),
+    ("references/mobile-touch-animations.md", "mobileTouch"),
     ("references/checklist.md", "always"),
     ("references/pix.md", "pixSupport"),
     ("references/ethical-monetization.md", "monetization"),
@@ -123,6 +124,8 @@ def is_module_active(rule: str, decisions: dict[str, Any]) -> bool:
         return True
     if rule == "pixSupport":
         return decisions.get("pixSupport") is True
+    if rule == "mobileTouch":
+        return decisions.get("mobileTouch", True) is not False
     if rule == "monetization":
         return decisions.get("pixSupport") is True or decisions.get("bookShelves") is True
     if rule == "sfx":

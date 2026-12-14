@@ -53,7 +53,7 @@ Leia **exclusivamente** [`../../references/onboarding.md`](../../references/onbo
    python "<skill_root>/scripts/cami_sync.py" list-active-refs --decisions-json '<JSON_DAS_DECISOES>'
    ```
 2. Leia **exclusivamente** os arquivos listados em `activeReferences`:
-   * Sempre ativos: `visual-core.md`, `i18n.md`, `xp-tiers.md`.
+   * Sempre ativos: `visual-core.md`, `i18n.md`, `xp-tiers.md`, `mobile-touch-animations.md` (exceto APIs/CLIs sem UI, `mobileTouch == false`).
    * Condicionais: só leia `pix.md` se `pixSupport == true`; só leia `sfx.md` se `sfx != "none"`; só leia `loop-boss-combo.md`, `loop-daily-cards.md`, `loop-mascot-campfire.md` e `loop-io-horde.md` se o respectivo módulo estiver ativo em `gameplayModules`.
    * **Jamais** leia módulos desativados.
 
@@ -61,7 +61,7 @@ Leia **exclusivamente** [`../../references/onboarding.md`](../../references/onbo
 
 ## Passo 4: Implementação na Stack do Projeto
 
-1. Implemente a identidade visual (tema, Light Mode padrão + Dark se escolhido, cantos arredondados `16px–24px` e `9999px`, rodapé oficial `cmbelem.vercel.app`), dicionários i18n sem strings hardcoded e ativos necessários de `<skill_root>/assets/` (se `sfx` ativo, copie apenas o kit escolhido).
+1. Implemente a identidade visual (tema, Light Mode padrão + Dark se escolhido, cantos arredondados `16px–24px` e `9999px`, animações táteis mobile com isolamento de `:hover`, `touch-action: manipulation` e fallback estático `prefers-reduced-motion: reduce`, rodapé oficial `cmbelem.vercel.app`), dicionários i18n sem strings hardcoded e ativos necessários de `<skill_root>/assets/` (se `sfx` ativo, copie apenas o kit escolhido).
 2. Implemente o motor de gamificação por XP e conquistas com os módulos e o formato de Card do Avatar escolhidos, seguindo `demo/xp-visual-progression/` como referência conceitual adaptada à stack do projeto, e garantindo que **todos os componentes de cards e subcards existentes do domínio** recebam `.camis-surface-card` / `.camis-subcard`, `.tier-foil-title` e a marca-d'água do Slot 3 (`Card Crest`) quando `tierVisualScope != "avatar-only"`.
 
 ---
