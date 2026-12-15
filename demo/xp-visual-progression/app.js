@@ -427,7 +427,63 @@
       w_nova_d: 'Onda expansiva periódica que derrete enxames.',
       w_magnet_t: 'Super Ímã & Turbo',
       w_magnet_d: 'Puxa todas as gemas da arena + velocidade.',
-      toastHordeBonus: '🕹️ Bônus da Arena: +{xp} XP e -{dmg} HP no Boss!'
+      toastHordeBonus: '🕹️ Bônus da Arena: +{xp} XP e -{dmg} HP no Boss!',
+      portfolioKicker: 'Portfólio Interativo · Camis GameDev Skill v2.3',
+      fpsBudgetBadge: '⚡ 60/120 FPS · GPU Compositor',
+      physicsBadge_unity: '🔹 Física Unity · Snappy (380 / 32)',
+      physicsBadge_roblox: '🔺 Física Roblox · Arcade (340 / 20)',
+      physicsBadge_scratch: '🔸 Física Scratch · Macia (240 / 22)',
+      viewTabPlayground: '🎮 Playground Interativo',
+      viewTabTech: '⚙️ Técnica & Arquitetura',
+      techArchKicker: 'Decisão Arquitetural · Plugin Híbrido Leve',
+      techArchTitle: 'Skill Modular + Subagente Auditor (Por que Híbrido?)',
+      techArchSub: 'Mantemos o núcleo como Skill Modular para conversa direta e economia de tokens, delegando apenas varreduras pesadas de FPS para um subagente read-only.',
+      techArchBadge: 'Progressive Disclosure',
+      techStep1Title: 'Plugin & Router Universal',
+      techStep1Desc: 'SKILL.md e plugin.json expõem comandos dedicados (/cami-init, /cami-gamification, /cami-motion, /cami-update) sem regras always_on.',
+      techStep2Title: 'Economia Cirúrgica de Tokens',
+      techStep2Desc: 'cami_sync.py carrega apenas os módulos ativos de references/ e calcula git diff recortado para o /cami-update.',
+      techStep3Title: 'Subagente Auditor Read-Only',
+      techStep3Desc: 'agents/cami-motion-auditor.md varre dezenas de .tsx/.css em background (Next.js/React) sem poluir o contexto principal.',
+      techCompareTitle: 'Comparativo Objetivo: Agente Único vs. Plugin Híbrido Leve',
+      techCompareAgentLabel: '❌ Agente Único Isolado',
+      techCompareAgentDesc: 'Subagentes não conversam direto no onboarding, re-exploram arquivos do zero e perdem portabilidade entre ferramentas.',
+      techCompareHybridLabel: '✅ Plugin Híbrido Leve (Adotado)',
+      techCompareHybridDesc: 'Onboarding direto em 2 turnos, economia máxima de tokens via cami_sync.py, portável e com auditoria pesada isolada.',
+      techLabKicker: 'Laboratório Ao Vivo · CSS linear() Springs (0 KB JS)',
+      techLabTitle: 'Física Derivada do Tema & Stagger Contido',
+      techLabSub: 'Cada tema da marca calibra automaticamente a mola CSS nativa linear(...) sem bibliotecas JS. Teste e compare abaixo em tempo real.',
+      motionProfSubtle: 'Subtle',
+      motionProfBalanced: 'Balanced',
+      motionProfExpressive: 'Expressive',
+      simReducedBtn: '♿ Simular Reduced Motion',
+      runSpringBtn: '▶ Disparar Comparativo das 3 Molas',
+      runStaggerBtn: '✦ Testar Entrada Stagger',
+      springUnityTitle: '🔹 Tema 1 · Unity (Snappy / Analítica)',
+      springRobloxTitle: '🔺 Tema 2 · Roblox (Arcade Elástica)',
+      springScratchTitle: '🔸 Tema 3 · Scratch (Macia / Pedagógica)',
+      staggerTitle: 'Coreografia de Entrada Escalonada (Teto <= 260ms)',
+      staggerSub: 'Cada item entra com atraso curto sem travar leitura ou cliques consecutivos.',
+      staggerChip1: 'Topbar & HUD',
+      staggerChip2: 'Hero / Foco',
+      staggerChip3: 'Cards de Ação',
+      staggerChip4: 'Badges & Rodapé',
+      techFpsKicker: 'Agnóstico × Next.js / React · Governança de FPS',
+      techFpsTitle: 'Escalonamento em 2 Camadas & Orçamento 60/120 FPS',
+      techFpsSub: '85% das interações rodam em CSS nativo (0 KB JS); receitas GSAP/useGSAP entram apenas sob demanda em cenas complexas de Next.js.',
+      layer1Title: 'Camada 1 · CSS-First Agnóstica (0 KB JS)',
+      layer1Desc: 'Tokens --motion-*, molas linear(), View Transitions API e @starting-style. Mapeamento direto para Flutter, React Native, Unity e Godot.',
+      layer2Title: 'Camada 2 · Opt-in Next.js / React',
+      layer2Desc: 'useGSAP({ scope }) + gsap.matchMedia() para scroll narrativo/SVG (ou LazyMotion único se já existir no projeto, sem misturar engines).',
+      cmdInitDesc: 'Onboarding 2 turnos + manifesto',
+      cmdGamDesc: 'XP, conquistas, paletas & loops',
+      cmdMotionDesc: 'Molas, FPS & /cami-motion audit',
+      cmdUpdateDesc: 'Diff cirúrgico por commit',
+      cmdTopbarDesc: 'Barra sticky/static + mini-avatar',
+      guardrailGpu: '✓ GPU-Only (transform/opacity)',
+      guardrailVisibility: '✓ Pausa em aba oculta (visibilitychange)',
+      guardrailViewport: '✓ Pausa fora da tela (IntersectionObserver)',
+      guardrailReduced: '✓ Fallback prefers-reduced-motion'
     },
     en: {
       brandKicker: 'Identity & Gamification',
@@ -691,7 +747,63 @@
       w_nova_d: 'Periodic shockwave melting nearby swarms.',
       w_magnet_t: 'Super Magnet & Haste',
       w_magnet_d: 'Pulls all arena gems + movement speed.',
-      toastHordeBonus: '🕹️ Arena Bonus: +{xp} XP & -{dmg} Boss HP!'
+      toastHordeBonus: '🕹️ Arena Bonus: +{xp} XP & -{dmg} Boss HP!',
+      portfolioKicker: 'Interactive Portfolio · Camis GameDev Skill v2.3',
+      fpsBudgetBadge: '⚡ 60/120 FPS · GPU Compositor',
+      physicsBadge_unity: '🔹 Unity Physics · Snappy (380 / 32)',
+      physicsBadge_roblox: '🔺 Roblox Physics · Arcade (340 / 20)',
+      physicsBadge_scratch: '🔸 Scratch Physics · Gentle (240 / 22)',
+      viewTabPlayground: '🎮 Interactive Playground',
+      viewTabTech: '⚙️ Technical & Architecture',
+      techArchKicker: 'Architecture Decision · Lightweight Hybrid Plugin',
+      techArchTitle: 'Modular Skill + Auditor Subagent (Why Hybrid?)',
+      techArchSub: 'The core stays a Modular Skill for direct onboarding and token savings, delegating heavy FPS scans to a read-only subagent.',
+      techArchBadge: 'Progressive Disclosure',
+      techStep1Title: 'Plugin & Universal Router',
+      techStep1Desc: 'SKILL.md and plugin.json expose dedicated commands (/cami-init, /cami-gamification, /cami-motion, /cami-update) with zero always_on cost.',
+      techStep2Title: 'Surgical Token Economy',
+      techStep2Desc: 'cami_sync.py loads only active references/ modules and computes scoped git diffs during /cami-update.',
+      techStep3Title: 'Read-Only Auditor Subagent',
+      techStep3Desc: 'agents/cami-motion-auditor.md scans dozens of .tsx/.css files in background (Next.js/React) without polluting main context.',
+      techCompareTitle: 'Objective Comparison: Single Agent vs. Lightweight Hybrid Plugin',
+      techCompareAgentLabel: '❌ Isolated Single Agent',
+      techCompareAgentDesc: 'Subagents cannot interview users directly during onboarding, re-scan files from scratch, and lose cross-tool portability.',
+      techCompareHybridLabel: '✅ Lightweight Hybrid Plugin (Adopted)',
+      techCompareHybridDesc: 'Direct 2-turn onboarding, maximum token savings via cami_sync.py, portable, with heavy audits offloaded cleanly.',
+      techLabKicker: 'Live Lab · CSS linear() Springs (0 KB JS)',
+      techLabTitle: 'Theme-Derived Physics & Bounded Stagger',
+      techLabSub: 'Each brand theme automatically calibrates native CSS linear(...) springs with zero JS libraries. Test and compare live below.',
+      motionProfSubtle: 'Subtle',
+      motionProfBalanced: 'Balanced',
+      motionProfExpressive: 'Expressive',
+      simReducedBtn: '♿ Simulate Reduced Motion',
+      runSpringBtn: '▶ Run 3-Spring Comparison',
+      runStaggerBtn: '✦ Test Stagger Entrance',
+      springUnityTitle: '🔹 Theme 1 · Unity (Snappy / Analytical)',
+      springRobloxTitle: '🔺 Theme 2 · Roblox (Bouncy Arcade)',
+      springScratchTitle: '🔸 Theme 3 · Scratch (Gentle / Pedagogic)',
+      staggerTitle: 'Staggered Entrance Choreography (Cap <= 260ms)',
+      staggerSub: 'Each item enters with a short offset without delaying reading or rapid clicks.',
+      staggerChip1: 'Topbar & HUD',
+      staggerChip2: 'Hero / Focus',
+      staggerChip3: 'Action Cards',
+      staggerChip4: 'Badges & Footer',
+      techFpsKicker: 'Agnostic × Next.js / React · FPS Governance',
+      techFpsTitle: '2-Layer Escalation & 60/120 FPS Budget',
+      techFpsSub: '85% of interactions run on native CSS (0 KB JS); GSAP/useGSAP recipes are opt-in only for complex Next.js scenes.',
+      layer1Title: 'Layer 1 · Agnostic CSS-First (0 KB JS)',
+      layer1Desc: '--motion-* tokens, linear() springs, View Transitions API, and @starting-style. Direct mapping for Flutter, React Native, Unity & Godot.',
+      layer2Title: 'Layer 2 · Opt-in Next.js / React',
+      layer2Desc: 'useGSAP({ scope }) + gsap.matchMedia() for scroll narratives/SVG (or single LazyMotion if already installed, never mixing engines).',
+      cmdInitDesc: '2-step onboarding + manifest',
+      cmdGamDesc: 'XP, achievements, palettes & loops',
+      cmdMotionDesc: 'Springs, FPS & /cami-motion audit',
+      cmdUpdateDesc: 'Commit-scoped surgical diff',
+      cmdTopbarDesc: 'Sticky/static bar + mini-avatar',
+      guardrailGpu: '✓ GPU-Only (transform/opacity)',
+      guardrailVisibility: '✓ Hidden-tab pause (visibilitychange)',
+      guardrailViewport: '✓ Offscreen pause (IntersectionObserver)',
+      guardrailReduced: '✓ prefers-reduced-motion fallback'
     }
   };
 
@@ -745,7 +857,10 @@
     hordeDailyClaimed: false,
     pinnedTierIndex: null,
     equippedSlotOverrides: {},
-    disabledCelebrations: []
+    disabledCelebrations: [],
+    activeMainView: 'playground',
+    motionProfile: 'balanced',
+    simReducedMotion: false
   });
 
   const VALID_ACH_IDS = new Set(ACHIEVEMENTS.map((a) => a.id));
@@ -778,6 +893,8 @@
 
       const validTopbar = parsed.topbarMode === 'static' ? 'static' : 'sticky';
       const validHero = ['compact', 'full', 'none'].includes(parsed.heroMode) ? parsed.heroMode : 'compact';
+      const validMainView = parsed.activeMainView === 'tech' ? 'tech' : 'playground';
+      const validMotionProfile = ['subtle', 'balanced', 'expressive'].includes(parsed.motionProfile) ? parsed.motionProfile : 'balanced';
       const migratedBrandPalette = BRAND_TO_PALETTE[parsed.brand] || 'neon-blue';
       const validPalette = GAMIFICATION_PALETTES[parsed.palette] ? parsed.palette : migratedBrandPalette;
 
@@ -787,6 +904,9 @@
         xp: loadedXp,
         topbarMode: validTopbar,
         heroMode: validHero,
+        activeMainView: validMainView,
+        motionProfile: validMotionProfile,
+        simReducedMotion: Boolean(parsed.simReducedMotion),
         palette: validPalette,
         brand: GAMIFICATION_PALETTES[validPalette].brand,
         boss: parsed.boss?.steps ? parsed.boss : base.boss,
@@ -859,7 +979,7 @@
   const getPrestigeStars = (xp) => (xp >= 3000 ? Math.floor((xp - 3000) / PRESTIGE_STEP) : 0);
   const getGlobalLevel = (xp) => 1 + Math.floor(xp / 65);
   const getComboMult = (count) => (count >= 4 ? 1.5 : count === 3 ? 1.3 : count === 2 ? 1.15 : 1);
-  const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = () => Boolean(state.simReducedMotion) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isCoarsePointer = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   const isCompactViewport = () => window.innerWidth <= 640;
 
@@ -1366,6 +1486,8 @@
     document.body.dataset.fxScope = state.fxScope || 'global-t0';
     document.body.dataset.campfire = String(Boolean(state.campfireActive));
     document.body.dataset.cursorFx = String(Boolean(state.cursorFx));
+    document.body.dataset.motionProfile = state.motionProfile || 'balanced';
+    document.body.dataset.reducedMotion = String(Boolean(state.simReducedMotion));
     $('#heroCard').classList.toggle('is-expanded', Boolean(state.heroExpanded));
 
     const rootStyle = document.documentElement.style;
@@ -1400,6 +1522,26 @@
     document.querySelectorAll('[data-brand-opt]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(BRAND_TO_PALETTE[btn.dataset.brandOpt] === state.palette));
     });
+    const physicsBadge = $('#activePhysicsBadge');
+    if (physicsBadge) physicsBadge.textContent = t(`physicsBadge_${state.brand}`);
+
+    document.querySelectorAll('[data-motion-profile-opt]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.motionProfileOpt === (state.motionProfile || 'balanced')));
+    });
+    const simReducedBtn = $('#simReducedMotionBtn');
+    if (simReducedBtn) simReducedBtn.setAttribute('aria-pressed', String(Boolean(state.simReducedMotion)));
+
+    const isTechView = state.activeMainView === 'tech';
+    const tabPg = $('#viewTabPlayground');
+    const tabTech = $('#viewTabTech');
+    const panelPg = $('#viewPanelPlayground');
+    const panelTech = $('#viewPanelTech');
+    if (tabPg && tabTech && panelPg && panelTech) {
+      tabPg.setAttribute('aria-selected', String(!isTechView));
+      tabTech.setAttribute('aria-selected', String(isTechView));
+      panelPg.hidden = isTechView;
+      panelTech.hidden = !isTechView;
+    }
     const paletteSelect = $('#paletteSelect');
     if (paletteSelect) paletteSelect.value = state.palette;
     const paletteSwatches = $('#paletteSwatches');
@@ -1451,6 +1593,14 @@
     } else {
       crestEl.classList.remove('active');
     }
+    document.querySelectorAll('.tech-card-crest').forEach((el) => {
+      if (bestBySlot.crest) {
+        el.src = assetUrl(`SÍMBOLOS/${bestBySlot.crest.crest}`);
+        el.classList.add('active');
+      } else {
+        el.classList.remove('active');
+      }
+    });
 
     const prestigePill = $('#prestigePill');
     if (stars > 0) {
@@ -2381,6 +2531,10 @@
   }));
 
     function drawStageLoop() {
+    if (document.hidden) {
+      stageRaf = 0;
+      return;
+    }
     const tierIdx = getActiveTierIndex();
     const tier = getPaletteTier(tierIdx);
     const w = bgCanvas.width;
@@ -2455,9 +2609,9 @@
         c.life -= 0.022;
       }
     }
-    requestAnimationFrame(drawStageLoop);
+    stageRaf = requestAnimationFrame(drawStageLoop);
   }
-  requestAnimationFrame(drawStageLoop);
+  let stageRaf = requestAnimationFrame(drawStageLoop);
 
   const cursorWorld = $('#cursorWorld');
   let party = [];
@@ -2539,6 +2693,10 @@
   }, { passive: true });
 
   function updatePartyLoop() {
+    if (document.hidden) {
+      partyRaf = 0;
+      return;
+    }
     if (state.cursorFx && !reducedMotion()) {
       initParty();
       const petGap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cursor-pet-gap')) || 26;
@@ -2559,9 +2717,104 @@
         targetY = pet.y + 4;
       });
     }
-    requestAnimationFrame(updatePartyLoop);
+    partyRaf = requestAnimationFrame(updatePartyLoop);
   }
-  requestAnimationFrame(updatePartyLoop);
+  let partyRaf = requestAnimationFrame(updatePartyLoop);
+
+  // Orçamento 60/120 FPS: Pausa automática em aba oculta e cards fora da viewport
+  document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('is-page-hidden', document.hidden);
+    if (!document.hidden) {
+      if (!stageRaf) stageRaf = requestAnimationFrame(drawStageLoop);
+      if (!partyRaf) partyRaf = requestAnimationFrame(updatePartyLoop);
+    }
+  });
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    const cardObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-offscreen-paused', !entry.isIntersecting);
+        });
+      },
+      { rootMargin: '80px 0px' }
+    );
+    document.querySelectorAll('.card').forEach((cardEl) => cardObserver.observe(cardEl));
+  }
+
+  // Portfólio Switcher (View Transitions API + fallback) & Laboratório de Física
+  let springAtEnd = false;
+  function switchMainView(viewName) {
+    const nextView = viewName === 'tech' ? 'tech' : 'playground';
+    if (state.activeMainView === nextView) return;
+    const apply = () => {
+      state.activeMainView = nextView;
+      saveState();
+      render();
+      const activePanel = nextView === 'tech' ? $('#viewPanelTech') : $('#viewPanelPlayground');
+      if (activePanel && !reducedMotion()) {
+        activePanel.classList.remove('is-entering');
+        void activePanel.offsetWidth;
+        activePanel.classList.add('is-entering');
+      }
+    };
+    if (typeof document.startViewTransition === 'function' && !reducedMotion()) {
+      document.startViewTransition(apply);
+    } else {
+      apply();
+    }
+    playSfx('xp');
+  }
+
+  document.querySelectorAll('[data-main-view]').forEach((btn) => {
+    btn.addEventListener('click', () => switchMainView(btn.dataset.mainView));
+  });
+
+  document.querySelectorAll('[data-motion-profile-opt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.motionProfile = btn.dataset.motionProfileOpt;
+      saveState();
+      render();
+      playSfx('xp');
+    });
+  });
+
+  const simReducedBtn = $('#simReducedMotionBtn');
+  if (simReducedBtn) {
+    simReducedBtn.addEventListener('click', () => {
+      state.simReducedMotion = !state.simReducedMotion;
+      saveState();
+      render();
+      playSfx('xp');
+    });
+  }
+
+  const runSpringBtn = $('#runSpringCompareBtn');
+  if (runSpringBtn) {
+    runSpringBtn.addEventListener('click', () => {
+      springAtEnd = !springAtEnd;
+      document.querySelectorAll('.spring-lane').forEach((lane) => {
+        const puck = lane.querySelector('.spring-puck');
+        if (!puck) return;
+        const travel = Math.max(80, lane.clientWidth - 42);
+        puck.style.setProperty('--lane-travel', `${travel}px`);
+        puck.classList.toggle('is-at-end', springAtEnd);
+      });
+      playSfx('xp');
+    });
+  }
+
+  const runStaggerBtn = $('#runStaggerDemoBtn');
+  if (runStaggerBtn) {
+    runStaggerBtn.addEventListener('click', () => {
+      document.querySelectorAll('.stagger-demo-chip').forEach((chip) => {
+        chip.classList.remove('is-animating');
+        void chip.offsetWidth;
+        chip.classList.add('is-animating');
+      });
+      playSfx('missao');
+    });
+  }
 
   // ========================================================================
   // Sistema 1: Gemas Magnéticas + Crescimento .io + Orbitais na Tela Viva

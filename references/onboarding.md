@@ -63,6 +63,8 @@ Apresente objetivamente as opções e pergunte qual direção visual o projeto d
    * 📌 **Fixa / Sticky no topo (`sticky` — Recomendado):** permanece visível no topo ao rolar com *blur* suave, mantendo a marca, os controles e o mini-avatar sempre acessíveis.
    * 📄 **Estática no topo (`static`):** posicionada no topo da página e rola normalmente junto com o conteúdo.
 
+> *Nota automática de Motion (`references/motion-and-fx.md`):* a física de molas CSS `linear()` e os tempos de transição derivam automaticamente do `theme` escolhido (`unity-dark-blue` preciso, `roblox-crimson` elástico, `scratch-orange` macio) com perfil padrão `balanced` — sem pergunta extra obrigatória aqui (ajustável a qualquer momento via `/cami-motion`).
+
 ---
 
 ## Etapa 2 · 🅱️ Diagnóstico de Gamificação (O Diferencial do Produto)

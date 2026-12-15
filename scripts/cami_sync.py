@@ -34,6 +34,7 @@ MODULE_SPECS: list[tuple[str, str]] = [
     ("references/color-palettes.md", "xpTiers"),
     ("references/gamification.md", "xpTiers"),
     ("references/mobile-touch-animations.md", "mobileTouch"),
+    ("references/motion-and-fx.md", "motionFx"),
     ("references/checklist.md", "always"),
     ("references/pix.md", "pixSupport"),
     ("references/ethical-monetization.md", "monetization"),
@@ -132,6 +133,11 @@ def is_module_active(rule: str, decisions: dict[str, Any]) -> bool:
         return decisions.get("pixSupport") is True
     if rule == "mobileTouch":
         return decisions.get("mobileTouch", True) is not False
+    if rule == "motionFx":
+        return (
+            decisions.get("mobileTouch", True) is not False
+            and decisions.get("motionProfile") not in ("none", False)
+        )
     if rule == "monetization":
         return decisions.get("pixSupport") is True or decisions.get("bookShelves") is True
     if rule == "sfx":
@@ -743,6 +749,33 @@ THEME_TO_DEFAULT_PALETTE: dict[str, str] = {
     "scratch-orange": "solar-orange",
 }
 VALID_SFX_KITS = ("none", "retro", "suave")
+VALID_MOTION_PROFILES = ("subtle", "balanced", "expressive", "none")
+THEME_PHYSICS_MAP: dict[str, dict[str, Any]] = {
+    "unity-dark-blue": {
+        "curve": "snappy",
+        "stiffness": 380,
+        "damping": 32,
+        "mass": 1,
+        "durationMs": 380,
+        "overshootPct": 1.2,
+    },
+    "roblox-crimson": {
+        "curve": "bouncy",
+        "stiffness": 340,
+        "damping": 20,
+        "mass": 1,
+        "durationMs": 480,
+        "overshootPct": 7.6,
+    },
+    "scratch-orange": {
+        "curve": "gentle",
+        "stiffness": 240,
+        "damping": 22,
+        "mass": 1,
+        "durationMs": 460,
+        "overshootPct": 3.1,
+    },
+}
 GAMEPLAY_LOOP_REFS: tuple[tuple[str, str], ...] = (
     ("bossCombo", "references/loop-boss-combo.md"),
     ("dailyGoalCards", "references/loop-daily-cards.md"),
@@ -786,6 +819,7 @@ def build_effective_gamification_decisions(
         "sfx": "none",
         "cursorFx": True,
         "mobileTouch": True,
+        "motionProfile": "balanced",
     }
     for k, default_val in defaults.items():
         if combined.get(k) is None:
@@ -817,6 +851,7 @@ def build_effective_gamification_decisions(
         ("tierVisualScope", VALID_TIER_SCOPES),
         ("gamificationPalette", VALID_GAMIFICATION_PALETTES),
         ("sfx", VALID_SFX_KITS),
+        ("motionProfile", VALID_MOTION_PROFILES),
     )
     for key, allowed in enum_checks:
         val = combined.get(key)
@@ -858,6 +893,7 @@ def select_focused_gamification_refs(
             "references/xp-tiers.md",
             "references/color-palettes.md",
             "references/mobile-touch-animations.md",
+            "references/motion-and-fx.md",
             "references/sfx.md",
         ):
             add_if(ref, ref in active_set)
@@ -875,12 +911,20 @@ def select_focused_gamification_refs(
             "references/mobile-touch-animations.md",
             "references/mobile-touch-animations.md" in active_set,
         )
+        add_if(
+            "references/motion-and-fx.md",
+            "references/motion-and-fx.md" in active_set,
+        )
     elif focus == "avatars":
         add_if("references/xp-tiers.md", "references/xp-tiers.md" in active_set)
         add_if("references/visual-core.md")
         add_if(
             "references/mobile-touch-animations.md",
             "references/mobile-touch-animations.md" in active_set,
+        )
+        add_if(
+            "references/motion-and-fx.md",
+            "references/motion-and-fx.md" in active_set,
         )
     elif focus in ("themes", "palettes"):
         add_if("references/color-palettes.md", "references/color-palettes.md" in active_set)
@@ -966,6 +1010,11 @@ def cmd_gamification(args: argparse.Namespace) -> int:
             "tierVisualScope": effective_decisions.get("tierVisualScope"),
             "cursorFx": effective_decisions.get("cursorFx", True),
             "mobileTouch": effective_decisions.get("mobileTouch", True),
+            "motionProfile": effective_decisions.get("motionProfile", "balanced"),
+            "themePhysics": THEME_PHYSICS_MAP.get(
+                str(effective_decisions.get("theme")),
+                THEME_PHYSICS_MAP["unity-dark-blue"],
+            ),
             "foilShimmer": effective_decisions.get("tierVisualScope") != "avatar-only",
             "reducedMotionFallback": True,
         },
@@ -1016,6 +1065,182 @@ def cmd_gamification(args: argparse.Namespace) -> int:
         "skippedInactiveModules": inactive_refs,
         "relevantMappedFiles": relevant_mapped,
         "cardVisualAudit": card_audit,
+        "warnings": warnings,
+    }
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
+    return 0
+
+
+MOTION_SCAN_EXTENSIONS = {".css", ".scss", ".tsx", ".jsx", ".vue", ".svelte", ".html"}
+LAYOUT_THRASH_RE = re.compile(
+    r"\btransition\s*:\s*(?!none\b)[^;{}\n]*\b(?:width|height|top|left|right|bottom|margin|padding|font-size)\b",
+    re.IGNORECASE,
+)
+PERMANENT_WILL_CHANGE_RE = re.compile(r"\bwill-change\s*:\s*[^;{}\n]+", re.IGNORECASE)
+ANIM_OR_TRANSITION_RE = re.compile(r"@keyframes\b|\btransition\s*:\s*(?!none\b)", re.IGNORECASE)
+GSAP_CALL_RE = re.compile(r"\bgsap\.(?:to|from|fromTo|timeline)\s*\(")
+GSAP_SAFE_RE = re.compile(r"\b(?:useGSAP|gsap\.context)\b")
+
+
+def audit_project_motion(project_root: Path) -> dict[str, Any]:
+    """Perform a fast, deterministic static audit of motion & 60/120 FPS health."""
+    animation_libs: list[str] = []
+    pkg_file = project_root / "package.json"
+    if pkg_file.exists():
+        try:
+            pkg = json.loads(pkg_file.read_text(encoding="utf-8", errors="replace"))
+        except json.JSONDecodeError:
+            pkg = {}
+        deps = {**pkg.get("dependencies", {}), **pkg.get("devDependencies", {})}
+        for lib in ("gsap", "@gsap/react", "framer-motion", "motion"):
+            if lib in deps:
+                animation_libs.append(lib)
+
+    has_gsap = "gsap" in animation_libs
+    has_framer = "framer-motion" in animation_libs or "motion" in animation_libs
+    conflicting_engines = has_gsap and has_framer
+
+    scan_roots = [
+        p
+        for p in (
+            project_root / "src",
+            project_root / "app",
+            project_root / "components",
+            project_root / "pages",
+            project_root / "styles",
+        )
+        if p.exists() and p.is_dir()
+    ]
+    if not scan_roots:
+        scan_roots = [project_root]
+
+    layout_thrash: list[str] = []
+    permanent_will_change: list[str] = []
+    missing_reduced_motion: list[str] = []
+    unscoped_gsap: list[str] = []
+
+    seen: set[Path] = set()
+    for root in scan_roots:
+        for dirpath, dirnames, filenames in os.walk(root):
+            dirnames[:] = [d for d in dirnames if d not in UI_IGNORE_DIRS and d != "tests"]
+            for fname in filenames:
+                fpath = Path(dirpath) / fname
+                ext = fpath.suffix.lower()
+                if fpath in seen or ext not in MOTION_SCAN_EXTENSIONS:
+                    continue
+                seen.add(fpath)
+                rel = fpath.relative_to(project_root).as_posix()
+                text = fpath.read_text(encoding="utf-8", errors="replace")
+
+                if LAYOUT_THRASH_RE.search(text):
+                    layout_thrash.append(rel)
+
+                if ext in (".css", ".scss"):
+                    if PERMANENT_WILL_CHANGE_RE.search(text):
+                        # Flag if will-change is used outside hover/active/interactive state selectors
+                        lines = text.splitlines()
+                        for idx, line in enumerate(lines):
+                            if PERMANENT_WILL_CHANGE_RE.search(line):
+                                ctx = "\n".join(lines[max(0, idx - 3) : idx + 1])
+                                if not any(tok in ctx for tok in (":hover", ":active", ".is-")):
+                                    permanent_will_change.append(rel)
+                                    break
+                    if ANIM_OR_TRANSITION_RE.search(text) and "prefers-reduced-motion" not in text:
+                        missing_reduced_motion.append(rel)
+
+                if ext in (".tsx", ".jsx") and GSAP_CALL_RE.search(text) and not GSAP_SAFE_RE.search(text):
+                    unscoped_gsap.append(rel)
+
+    for lst in (layout_thrash, permanent_will_change, missing_reduced_motion, unscoped_gsap):
+        lst.sort()
+
+    needs_attention = bool(
+        conflicting_engines
+        or layout_thrash
+        or permanent_will_change
+        or missing_reduced_motion
+        or unscoped_gsap
+    )
+    return {
+        "scannedFilesCount": len(seen),
+        "animationLibraries": animation_libs,
+        "conflictingAnimationEngines": conflicting_engines,
+        "layoutThrashingAnimations": layout_thrash,
+        "permanentWillChange": permanent_will_change,
+        "missingReducedMotionCss": missing_reduced_motion,
+        "unscopedGsapInReact": unscoped_gsap,
+        "needsMotionAttention": needs_attention,
+    }
+
+
+def cmd_motion(args: argparse.Namespace) -> int:
+    project_root = Path(args.project_root).resolve()
+    manifest = load_manifest(project_root)
+    current_commit = get_current_skill_commit()
+    detected_stack = detect_stack(project_root)
+
+    overrides: dict[str, Any] = {}
+    if args.decisions_json:
+        try:
+            parsed = json.loads(args.decisions_json)
+            if isinstance(parsed, dict):
+                overrides = parsed
+        except json.JSONDecodeError as exc:
+            print(json.dumps({"error": f"Invalid --decisions-json: {exc}"}, ensure_ascii=False))
+            return 1
+    if getattr(args, "profile", None):
+        overrides["motionProfile"] = args.profile
+
+    base_decisions = manifest.get("decisions", {}) if manifest else {}
+    effective_decisions, warnings = build_effective_gamification_decisions(base_decisions, overrides)
+    theme = str(effective_decisions.get("theme", "unity-dark-blue"))
+    motion_profile = str(effective_decisions.get("motionProfile", "balanced"))
+    theme_physics = THEME_PHYSICS_MAP.get(theme, THEME_PHYSICS_MAP["unity-dark-blue"])
+    active_refs, inactive_refs = evaluate_modules(effective_decisions)
+
+    motion_refs = [
+        ref
+        for ref in ("references/motion-and-fx.md", "references/mobile-touch-animations.md")
+        if ref in active_refs
+    ]
+    mapped_files = manifest.get("mappedFiles", {}) if manifest else {}
+    relevant_keys = {"tokens", "topbar", "layout", "avatarCard", "gamificationEngine"}
+    relevant_mapped = {
+        k: v for k, v in mapped_files.items() if k in relevant_keys or "card" in k.lower()
+    }
+
+    motion_audit = audit_project_motion(project_root)
+    libs = motion_audit["animationLibraries"]
+    is_react_or_next = "next" in detected_stack or "react" in detected_stack
+    if "framer-motion" in libs or "motion" in libs:
+        layer2_opt_in = "existing-framer-motion-lazy"
+    elif is_react_or_next:
+        layer2_opt_in = "gsap-useGSAP-opt-in"
+    else:
+        layer2_opt_in = "native-platform-springs"
+
+    payload = {
+        "subcommand": "motion",
+        "auditRequested": bool(getattr(args, "audit", False)),
+        "manifestExists": manifest is not None,
+        "manifestPath": MANIFEST_REL_PATH.as_posix(),
+        "skillPathRelative": compute_relative_skill_path(project_root),
+        "currentSkillCommit": current_commit,
+        "appliedCommit": manifest.get("appliedCommit") if manifest else None,
+        "detectedStack": (manifest.get("stack") if manifest else None) or detected_stack,
+        "theme": theme,
+        "motionProfile": motion_profile,
+        "themePhysics": theme_physics,
+        "recommendedArchitecture": {
+            "layer1": "css-first-linear-springs",
+            "layer2OptIn": layer2_opt_in,
+            "auditorSubagent": "agents/cami-motion-auditor.md",
+        },
+        "activeMotionReferences": motion_refs,
+        "activeReferences": active_refs,
+        "skippedInactiveModules": inactive_refs,
+        "relevantMappedFiles": relevant_mapped,
+        "motionAudit": motion_audit,
         "warnings": warnings,
     }
     print(json.dumps(payload, indent=2, ensure_ascii=False))
@@ -1147,8 +1372,11 @@ def cmd_mark_synced(args: argparse.Namespace) -> int:
     new_commit = get_current_skill_commit()
     dirty_hash = get_working_tree_diff_hash()
     if args.keep_commit and old_commit:
-        if getattr(args, "scope", None) == "gamification":
+        scope = getattr(args, "scope", None)
+        if scope == "gamification":
             manifest["gamificationUpdatedAt"] = utc_now_iso()
+        elif scope == "motion":
+            manifest["motionUpdatedAt"] = utc_now_iso()
         else:
             manifest["topbarUpdatedAt"] = utc_now_iso()
     else:
@@ -1210,6 +1438,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_gam.add_argument("--decisions-json")
     p_gam.set_defaults(func=cmd_gamification)
 
+    p_motion = sub.add_parser(
+        "motion",
+        aliases=["plan-motion"],
+        help="Inspect motion profile, theme physics, and 60/120 FPS static audit.",
+    )
+    p_motion.add_argument("--project-root", default=".")
+    p_motion.add_argument("--profile", choices=VALID_MOTION_PROFILES, default=None)
+    p_motion.add_argument("--audit", action="store_true")
+    p_motion.add_argument("--decisions-json")
+    p_motion.set_defaults(func=cmd_motion)
+
     p_save = sub.add_parser("save-manifest", help="Write .agents/cami-brand.json.")
     p_save.add_argument("--project-root", required=True)
     p_save.add_argument("--json")
@@ -1222,7 +1461,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_mark.add_argument("--set-decision", action="append")
     p_mark.add_argument("--map-file", action="append")
     p_mark.add_argument("--keep-commit", action="store_true")
-    p_mark.add_argument("--scope", choices=["topbar", "gamification"], default=None)
+    p_mark.add_argument("--scope", choices=["topbar", "gamification", "motion"], default=None)
     p_mark.set_defaults(func=cmd_mark_synced)
 
     return parser
