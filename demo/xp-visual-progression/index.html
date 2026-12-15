@@ -93,6 +93,24 @@
 
   <main class="container">
 
+    <!-- Navegação de Portfólio: Playground Interativo × Aba Técnica -->
+    <section class="card portfolio-switcher-card" id="portfolioSwitcherCard" aria-label="Modo de visualização do portfólio">
+      <div class="portfolio-switcher-head">
+        <div>
+          <span class="portfolio-kicker" data-i18n="portfolioKicker"></span>
+          <div class="portfolio-status-row">
+            <span class="fps-live-pill" id="fpsBudgetBadge" data-i18n="fpsBudgetBadge"></span>
+            <span class="physics-live-pill" id="activePhysicsBadge"></span>
+          </div>
+        </div>
+        <div class="portfolio-tabs" role="tablist" aria-label="Abas do portfólio">
+          <button type="button" role="tab" class="portfolio-tab-btn" id="viewTabPlayground" data-main-view="playground" aria-selected="true" aria-controls="viewPanelPlayground" data-i18n="viewTabPlayground"></button>
+          <button type="button" role="tab" class="portfolio-tab-btn" id="viewTabTech" data-main-view="tech" aria-selected="false" aria-controls="viewPanelTech" data-i18n="viewTabTech"></button>
+        </div>
+      </div>
+    </section>
+
+    <div id="viewPanelPlayground" class="portfolio-view-panel" role="tabpanel" aria-labelledby="viewTabPlayground">
     <!-- Banner do Modo Horda (.io x Vampire Survivors) -->
     <section class="card horde-launcher-card" id="hordeLauncher">
       <div class="horde-launcher-main">
@@ -208,6 +226,187 @@
         <div class="sandbox-pills" id="sandboxPills"></div>
       </div>
     </section>
+    </div>
+
+    <!-- Aba Técnica & Arquitetura (Portfólio Didático) -->
+    <div id="viewPanelTech" class="portfolio-view-panel" role="tabpanel" aria-labelledby="viewTabTech" hidden>
+      <!-- Bloco 1: Arquitetura Híbrida & Economia de Tokens -->
+      <section class="card tech-card" id="techArchCard">
+        <img class="card-crest tech-card-crest" alt="" aria-hidden="true">
+        <div class="section-head">
+          <div>
+            <span class="tech-kicker" data-i18n="techArchKicker"></span>
+            <h2 class="tier-foil-title" data-i18n="techArchTitle"></h2>
+            <p class="muted" data-i18n="techArchSub"></p>
+          </div>
+          <span class="slot-indicator" data-i18n="techArchBadge"></span>
+        </div>
+
+        <div class="tech-arch-grid">
+          <article class="subcard tech-step-card">
+            <span class="tech-step-num">01</span>
+            <h3 data-i18n="techStep1Title"></h3>
+            <p class="muted" data-i18n="techStep1Desc"></p>
+            <code class="tech-code-tag">SKILL.md + plugin.json</code>
+          </article>
+          <article class="subcard tech-step-card">
+            <span class="tech-step-num">02</span>
+            <h3 data-i18n="techStep2Title"></h3>
+            <p class="muted" data-i18n="techStep2Desc"></p>
+            <code class="tech-code-tag">scripts/cami_sync.py</code>
+          </article>
+          <article class="subcard tech-step-card">
+            <span class="tech-step-num">03</span>
+            <h3 data-i18n="techStep3Title"></h3>
+            <p class="muted" data-i18n="techStep3Desc"></p>
+            <code class="tech-code-tag">agents/cami-motion-auditor.md</code>
+          </article>
+        </div>
+
+        <div class="subcard tech-compare-box">
+          <strong data-i18n="techCompareTitle"></strong>
+          <div class="tech-compare-grid">
+            <div class="tech-compare-item">
+              <span class="tech-compare-label" data-i18n="techCompareAgentLabel"></span>
+              <p class="muted" data-i18n="techCompareAgentDesc"></p>
+            </div>
+            <div class="tech-compare-item is-winner">
+              <span class="tech-compare-label" data-i18n="techCompareHybridLabel"></span>
+              <p class="muted" data-i18n="techCompareHybridDesc"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bloco 2: Laboratório Ao Vivo de Física & Motion -->
+      <section class="card tech-card" id="techMotionLabCard">
+        <img class="card-crest tech-card-crest" alt="" aria-hidden="true">
+        <div class="section-head">
+          <div>
+            <span class="tech-kicker" data-i18n="techLabKicker"></span>
+            <h2 class="tier-foil-title" data-i18n="techLabTitle"></h2>
+            <p class="muted" data-i18n="techLabSub"></p>
+          </div>
+          <div class="tech-lab-controls">
+            <div class="segmented" role="group" aria-label="Perfil de Motion">
+              <button type="button" class="seg-btn" data-motion-profile-opt="subtle" data-i18n="motionProfSubtle"></button>
+              <button type="button" class="seg-btn" data-motion-profile-opt="balanced" data-i18n="motionProfBalanced"></button>
+              <button type="button" class="seg-btn" data-motion-profile-opt="expressive" data-i18n="motionProfExpressive"></button>
+            </div>
+            <button type="button" id="simReducedMotionBtn" class="pill-btn" aria-pressed="false" data-i18n="simReducedBtn"></button>
+          </div>
+        </div>
+
+        <div class="tech-lab-actions">
+          <button type="button" id="runSpringCompareBtn" class="btn-primary" data-i18n="runSpringBtn"></button>
+          <button type="button" id="runStaggerDemoBtn" class="pill-btn" data-i18n="runStaggerBtn"></button>
+        </div>
+
+        <div class="spring-lab-tracks" id="springLabTracks">
+          <div class="subcard spring-track-row" data-spring-theme="unity">
+            <div class="spring-track-meta">
+              <div class="spring-track-title">
+                <strong data-i18n="springUnityTitle"></strong>
+                <span class="spring-spec">stiffness 380 · damping 32 · ~1.2% overshoot</span>
+              </div>
+              <svg class="spring-curve-svg" viewBox="0 0 120 34" aria-hidden="true">
+                <line x1="0" y1="8" x2="120" y2="8" class="curve-target-line" />
+                <path d="M 2 30 C 16 14, 30 8, 52 7.5 C 72 7.2, 95 8, 118 8" class="curve-path" />
+              </svg>
+            </div>
+            <div class="spring-lane">
+              <span class="spring-puck is-unity" data-spring-puck="unity">🔹</span>
+            </div>
+          </div>
+
+          <div class="subcard spring-track-row" data-spring-theme="roblox">
+            <div class="spring-track-meta">
+              <div class="spring-track-title">
+                <strong data-i18n="springRobloxTitle"></strong>
+                <span class="spring-spec">stiffness 340 · damping 20 · ~7.6% overshoot</span>
+              </div>
+              <svg class="spring-curve-svg" viewBox="0 0 120 34" aria-hidden="true">
+                <line x1="0" y1="8" x2="120" y2="8" class="curve-target-line" />
+                <path d="M 2 30 C 14 10, 26 2, 42 4.5 C 58 10, 74 9.5, 118 8" class="curve-path" />
+              </svg>
+            </div>
+            <div class="spring-lane">
+              <span class="spring-puck is-roblox" data-spring-puck="roblox">🔺</span>
+            </div>
+          </div>
+
+          <div class="subcard spring-track-row" data-spring-theme="scratch">
+            <div class="spring-track-meta">
+              <div class="spring-track-title">
+                <strong data-i18n="springScratchTitle"></strong>
+                <span class="spring-spec">stiffness 240 · damping 22 · ~3.1% overshoot</span>
+              </div>
+              <svg class="spring-curve-svg" viewBox="0 0 120 34" aria-hidden="true">
+                <line x1="0" y1="8" x2="120" y2="8" class="curve-target-line" />
+                <path d="M 2 30 C 20 18, 36 8, 58 6.5 C 78 6.8, 98 8, 118 8" class="curve-path" />
+              </svg>
+            </div>
+            <div class="spring-lane">
+              <span class="spring-puck is-scratch" data-spring-puck="scratch">🔸</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stagger-preview-wrap">
+          <div class="stagger-preview-head">
+            <strong data-i18n="staggerTitle"></strong>
+            <span class="muted" data-i18n="staggerSub"></span>
+          </div>
+          <div class="stagger-preview-grid" id="staggerPreviewGrid">
+            <div class="subcard stagger-demo-chip" style="--stagger-idx: 0"><span>0ms</span><strong data-i18n="staggerChip1"></strong></div>
+            <div class="subcard stagger-demo-chip" style="--stagger-idx: 1"><span>42ms</span><strong data-i18n="staggerChip2"></strong></div>
+            <div class="subcard stagger-demo-chip" style="--stagger-idx: 2"><span>84ms</span><strong data-i18n="staggerChip3"></strong></div>
+            <div class="subcard stagger-demo-chip" style="--stagger-idx: 3"><span>126ms</span><strong data-i18n="staggerChip4"></strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bloco 3: Agnóstico × Next.js/React & Orçamento de 60/120 FPS -->
+      <section class="card tech-card" id="techStackFpsCard">
+        <img class="card-crest tech-card-crest" alt="" aria-hidden="true">
+        <div class="section-head">
+          <div>
+            <span class="tech-kicker" data-i18n="techFpsKicker"></span>
+            <h2 class="tier-foil-title" data-i18n="techFpsTitle"></h2>
+            <p class="muted" data-i18n="techFpsSub"></p>
+          </div>
+          <span class="slot-indicator">0 KB JS Core</span>
+        </div>
+
+        <div class="stack-layers-grid">
+          <article class="subcard stack-layer-box">
+            <span class="layer-pill">85% · Default</span>
+            <h3 data-i18n="layer1Title"></h3>
+            <p class="muted" data-i18n="layer1Desc"></p>
+          </article>
+          <article class="subcard stack-layer-box">
+            <span class="layer-pill">15% · Opt-in Next.js</span>
+            <h3 data-i18n="layer2Title"></h3>
+            <p class="muted" data-i18n="layer2Desc"></p>
+          </article>
+        </div>
+
+        <div class="cmd-pills-grid">
+          <div class="subcard cmd-pill-item"><code>/cami-init</code><small data-i18n="cmdInitDesc"></small></div>
+          <div class="subcard cmd-pill-item"><code>/cami-gamification</code><small data-i18n="cmdGamDesc"></small></div>
+          <div class="subcard cmd-pill-item"><code>/cami-motion</code><small data-i18n="cmdMotionDesc"></small></div>
+          <div class="subcard cmd-pill-item"><code>/cami-update</code><small data-i18n="cmdUpdateDesc"></small></div>
+          <div class="subcard cmd-pill-item"><code>/cami-update-topbar</code><small data-i18n="cmdTopbarDesc"></small></div>
+        </div>
+
+        <div class="fps-guardrails-strip">
+          <span class="guardrail-chip" data-i18n="guardrailGpu"></span>
+          <span class="guardrail-chip" data-i18n="guardrailVisibility"></span>
+          <span class="guardrail-chip" data-i18n="guardrailViewport"></span>
+          <span class="guardrail-chip" data-i18n="guardrailReduced"></span>
+        </div>
+      </section>
+    </div>
 
     <!-- Card Compacto de Apoiar com Pix (Opcional do Onboarding — Ativo na Demo Autoral) -->
     <section class="card pix-support-card" id="pixSupportCard" aria-labelledby="pixTitle">

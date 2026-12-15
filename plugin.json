@@ -1,8 +1,8 @@
 {
   "name": "cami-brand-identity",
   "displayName": "Camis GameDev · Brand & Gamification",
-  "description": "Identidade visual, design tokens e motor de gamificação estratégica da Camis GameDev, com /cami-init (setup completo), /cami-gamification (subcomando dedicado de XP, conquistas, efeitos visuais, avatares, temas, SFX e PT/EN), /cami-update (atualização incremental econômica em tokens) e /cami-update-topbar (barra superior Sticky/Estática + mini-avatar em popup).",
-  "version": "2.2.0",
+  "description": "Identidade visual, design tokens, motion design 60/120 FPS e motor de gamificação estratégica da Camis GameDev, com /cami-init (setup completo), /cami-gamification (XP, conquistas, FX, avatares, temas, SFX e PT/EN), /cami-motion (física de molas linear(), coreografia, Next.js/React opt-in e subagente auditor cami-motion-auditor), /cami-update e /cami-update-topbar.",
+  "version": "2.3.0",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Camis GameDev",

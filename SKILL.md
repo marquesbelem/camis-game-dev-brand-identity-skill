@@ -13,6 +13,7 @@ Skill oficial de **Identidade Visual e Gamificação Estratégica da Camis GameD
 
 * **Aplicar do zero em um projeto (`/cami-init`):** Siga [`skills/cami-init/SKILL.md`](./skills/cami-init/SKILL.md). Conduz o onboarding em 2 etapas agrupadas, carrega apenas os módulos escolhidos e registra `.agents/cami-brand.json`.
 * **Configurar ou evoluir a Gamificação (`/cami-gamification`, `/cami-update gamification` ou `/cami-init gamification`):** Siga [`skills/cami-gamification/SKILL.md`](./skills/cami-gamification/SKILL.md). Expõe e valida de forma modular XP, conquistas (4 slots cosméticos), efeitos visuais por tier, avatares e mini-avatar HUD em popup, temas Light/Dark, SFX, idioma PT/EN e loops *Cotidiano RPG* preservando a identidade da marca e sem conflitar com opções já existentes.
+* **Calibrar Motion, Física & Performance 60/120 FPS (`/cami-motion`, `/cami-motion audit` ou `/cami-update motion`):** Siga [`skills/cami-motion/SKILL.md`](./skills/cami-motion/SKILL.md). Aplica tokens `--motion-*`, curvas de mola CSS `linear(...)` derivadas do tema, `View Transitions`, receita opt-in `GSAP + useGSAP` para Next.js/React e delega auditorias profundas ao subagente read-only [`agents/cami-motion-auditor.md`](./agents/cami-motion-auditor.md).
 * **Atualizar projeto existente (`/cami-update`):** Siga [`skills/cami-update/SKILL.md`](./skills/cami-update/SKILL.md). Compara localmente o commit salvo em `.agents/cami-brand.json` contra o `HEAD` atual desta skill via [`scripts/cami_sync.py`](./scripts/cami_sync.py), ignora módulos inativos, lê apenas o `git diff` relevante e edita diretamente os arquivos mapeados (com **Modo Bootstrap Inteligente** caso o projeto antigo ainda não tenha `.agents/cami-brand.json`).
 * **Atualizar apenas a Barra Superior & Mini-Avatar (`/cami-update-topbar` ou `/cami-update topbar`):** Siga [`skills/cami-update-topbar/SKILL.md`](./skills/cami-update-topbar/SKILL.md). Pergunta entre barra superior `sticky` ou `static`, adiciona/atualiza o mini-avatar HUD na barra superior (quando ativo) e garante o Card do Avatar / Hub do Jogador em popup modal centralizado sem tocar no restante do projeto.
 
@@ -31,6 +32,7 @@ Ao operar manualmente (ou fora do Antigravity), **leia apenas os módulos aplic�
 | [`references/color-palettes.md`](./references/color-palettes.md) | Sempre que gamificação visual estiver ativa ou ao escolher/trocar paleta de cores | 6 paletas progressivas WCAG AA (`neon-blue` → `classic-spectrum`), troca em runtime (`paletteSwitcher`) sem perda de XP/conquistas e propagação em UI/FX |
 | [`references/gamification.md`](./references/gamification.md) | Ao usar `/cami-gamification` ou integrar/ajustar capacidades de gamificação | Matriz de capacidades, regras de coexistência sem conflitos, tokens da marca, microcopy PT/EN e checklist de gamificação |
 | [`references/mobile-touch-animations.md`](./references/mobile-touch-animations.md) | Sempre que o projeto possuir interface gráfica/toque (Web responsiva, PWA, Mobile nativo ou UI de jogo) — **ou** ao criar/revisar botões, cards interativos, modais e HUD mobile (dispensável apenas em APIs/CLIs sem UI, `mobileTouch == false`) | Tokens de toque (`95ms`/`180ms`/`280ms`), isolamento de `:hover`, `touch-action: manipulation`, viewports mobile e fallback estático `reduced-motion` |
+| [`references/motion-and-fx.md`](./references/motion-and-fx.md) | Sempre que o projeto possuir interface gráfica (`mobileTouch != false` e `motionProfile != "none"`), ou ao usar `/cami-motion` | Tokens `--motion-*`, molas CSS `linear()` por tema, coreografia/`View Transitions`, escalonamento Next.js/React (`useGSAP` opt-in) e orçamento 60/120 FPS |
 | [`references/ethical-monetization.md`](./references/ethical-monetization.md) | Se `pixSupport == true` ou `bookShelves == true` — **ou** ao criar/revisar páginas de produto, telas de level-up/vitória, perfil/conquistas, Sobre/Créditos, rodapé ou qualquer fluxo de apoio/monetização | Zero anúncios, Free-to-Play, gatilhos de *Guild Support*, selos simbólicos, estantes Amazon, microcopy PT/EN e checklist |
 | [`references/pix.md`](./references/pix.md) | Se `pixSupport == true` | Card compacto de apoio via Pix (`camisgamedev@gmail.com`) com cópia universal e zero pay-to-win |
 | [`references/sfx.md`](./references/sfx.md) | Se `sfx != "none"` | Kits `retro` e `suave` em `assets/SFX/`, mapeamento de eventos e opt-in acessível |
@@ -67,6 +69,16 @@ Ao operar manualmente (ou fora do Antigravity), **leia apenas os módulos aplic�
 
 ---
 
+## 🎬 Motion Design, Física de Molas & Orçamento 60/120 FPS (Gatilho Rápido)
+
+**Gatilho:** ao criar transições de tela/abas, modais, entradas escalonadas (*stagger*), cenas com scroll em Next.js/React ou auditar quedas de FPS.
+* **Arquitetura em 2 Camadas:** **Camada 1 CSS-First (0 KB JS)** com tokens `--motion-*`, molas `linear(...)` derivadas do tema e `View Transitions API`; **Camada 2 Opt-in Next.js/React** (`useGSAP({ scope })` + `gsap.matchMedia()`, ou `LazyMotion` sem misturar duas engines).
+* **Orçamento 60/120 FPS:** somente propriedades de compositor GPU, pausa automática fora da tela (`IntersectionObserver`) e aba oculta (`visibilitychange`), zero `will-change` permanente e fallback completo em `prefers-reduced-motion: reduce`.
+
+👉 **Antes de estruturar ou auditar motion, carregue [`references/motion-and-fx.md`](./references/motion-and-fx.md)** (ou acione `/cami-motion` / subagente [`agents/cami-motion-auditor.md`](./agents/cami-motion-auditor.md)).
+
+---
+
 ## 🎨 Paletas de Cores Progressivas (Gatilho Rápido)
 
 **Gatilho:** ao configurar a gamificação ou permitir que o usuário escolha/troque a paleta de cores do tema visual em runtime (`gamificationPalette`, `paletteSwitcher`).
@@ -79,4 +91,4 @@ Ao operar manualmente (ou fora do Antigravity), **leia apenas os módulos aplic�
 
 ## 🛠️ Script Auxiliar
 
-* [`scripts/cami_sync.py`](./scripts/cami_sync.py): utilitário em Python 3 stdlib pura (`inspect`, `list-active-refs`, `plan-update`, `plan-topbar`, `gamification`, `save-manifest`, `mark-synced`) sem chamadas remotas de rede.
+* [`scripts/cami_sync.py`](./scripts/cami_sync.py): utilitário em Python 3 stdlib pura (`inspect`, `list-active-refs`, `plan-update`, `plan-topbar`, `gamification`, `motion`, `save-manifest`, `mark-synced`) sem chamadas remotas de rede.

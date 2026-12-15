@@ -126,6 +126,7 @@ Independentemente do tier de XP, conquistas ativam automaticamente **4 slots vis
   * **Monotonicidade:** XP nunca diminui e tiers nunca são perdidos.
   * **Contraste WCAG AA:** Efeitos são estritamente decorativos; texto e controles mantêm contraste >= 4.5:1 em Light Mode (padrão) e Dark Mode.
   * **`prefers-reduced-motion: reduce`:** Substitui animações contínuas, *shimmer* em movimento, rotação de moldura e confete por **equivalentes estáticos de alto padrão** (gradientes metálicos fixos, bordas duplas e brilhos estáticos preservados).
+  * **Orçamento 60/120 FPS:** Loops contínuos (*Game-Stage Background* em `<canvas>`, *Foil Shimmer*, *Conic-Gradient* e *Cursor Companions*) devem respeitar [`references/motion-and-fx.md`](./motion-and-fx.md), pausando automaticamente quando a aba estiver oculta (`visibilitychange`) ou fora da viewport (`IntersectionObserver`), sem `will-change` permanente em listas de cards.
   * **Identidade preservada:** Cantos arredondados (`16px–24px` e `9999px`) e rodapé oficial da Camis GameDev intactos em todos os tiers.
 
 ---

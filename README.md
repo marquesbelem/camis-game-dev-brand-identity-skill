@@ -18,7 +18,8 @@ A skill é **100% agnóstica a linguagem de programação, framework ou platafor
 flowchart LR
     A["Skill Camis GameDev"] --> B["🎨 Identidade Visual da Marca"]
     A --> C["🕹️ Motor de Gamificação Estratégica"]
-    A --> D["🌐 Neutralidade Tecnológica"]
+    A --> E["🎬 Motion, Timing & 60/120 FPS"]
+    A --> D["🌐 Neutralidade Tecnológica + Híbrido"]
 
     B --> B1["Padrão Tema Claro (Light Mode)"]
     B --> B2["Suporte a Tema Escuro (Dark Mode)"]
@@ -33,7 +34,11 @@ flowchart LR
     C --> C3["Foil Shimmer & Hover Spotlight/Sheen Global"]
     C --> C4["Mecânicas Práticas (XP, Streaks, Badges, Horda)"]
 
-    D --> D1["Web, Mobile, Desktop e Game Engines"]
+    E --> E1["Molas CSS linear() Derivadas do Tema (0 KB JS)"]
+    E --> E2["Camada 2 Opt-in Next.js (useGSAP / LazyMotion)"]
+    E --> E3["Orçamento 60/120 FPS + Subagente Auditor"]
+
+    D --> D1["Web (Next.js/React), Mobile, Desktop & Engines"]
 ```
 
 ---
@@ -70,6 +75,12 @@ Módulo sob demanda em [`references/ethical-monetization.md`](./references/ethic
 
 ### 📱 Animações Táteis & Mobile Touch
 Módulo em [`references/mobile-touch-animations.md`](./references/mobile-touch-animations.md): microinterações táteis (`95ms` press / `180ms` release / `280ms` ripple) sem *layout shift*, isolamento de `:hover` em `@media (hover: hover) and (pointer: fine)`, `touch-action: manipulation` com cancelamento em scroll (`> 10px`), alvos ergonômicos `>= 44px` em viewports mobile e fallback tátil estático sob `prefers-reduced-motion: reduce`.
+
+### 🎬 Motion Design, Física de Molas & Orçamento 60/120 FPS
+Módulo em [`references/motion-and-fx.md`](./references/motion-and-fx.md) + subcomando `/cami-motion`:
+* **Física Real em 0 KB de JS:** tokens semânticos (`--motion-*`) e curvas CSS nativas `linear(...)` derivadas automaticamente do tema (`Unity` precisa/analítica `380/32`, `Roblox` elástica arcade `340/20`, `Scratch` macia `240/22`), com parâmetros equivalentes `(stiffness, damping, mass)` para Flutter, React Native, Unity e Godot.
+* **Escalonamento em 2 Camadas (Agnóstico × Next.js/React):** **Camada 1 CSS-First** por padrão (`linear()`, `View Transitions API`, `@starting-style`, *stagger* `<= 260ms`); **Camada 2 Opt-in** apenas para cenas complexas em Next.js/React (`useGSAP({ scope })` + `gsap.matchMedia()`, ou `LazyMotion` caso `motion`/`framer-motion` já esteja instalado — nunca misturando duas engines JS).
+* **Orçamento 60/120 FPS:** animações exclusivamente em compositor GPU (`transform`, `scale`, `opacity`, `clip-path`), pausa automática de loops fora da tela (`IntersectionObserver`) e em aba oculta (`visibilitychange`), zero `will-change` permanente e cobertura integral em `prefers-reduced-motion: reduce`.
 
 ### 🌍 Suporte a PT e EN
 O conteúdo dos projetos gerados pode ser **PT-BR, EN ou bilíngue (PT + EN com alternador)**. A skill pergunta o idioma no onboarding (que continua em PT), exige i18n com chaves de tradução (sem strings hardcoded), usa PT-BR como padrão/fallback e traduz o rodapé:
@@ -127,7 +138,7 @@ A gamificação é guiada **somente por XP e conquistas** — a interface funcio
 * **Seleção de Visual na Trilha dos 6 Tiers + Trava de XP:** Clicar em qualquer tier anterior já desbloqueado volta todo o visual da aplicação para aquele tier e **bloqueia automaticamente a evolução de XP** até que o último tier desbloqueado seja selecionado novamente.
 * **Toggle Unificado de Efeitos no Mouse (`cursorFx`):** Ao desativar os mini-avatares do cursor, o círculo luminoso (*Cursor Spotlight* / *Sheen*) nos cards e o rastro de gemas na posição do mouse também são desativados.
 * **Acessibilidade & Integridade:** Tema Claro padrão (com Dark Mode opcional), contraste WCAG AA, XP monotônico (nunca diminui) e equivalentes estáticos elegantes para `prefers-reduced-motion`.
-* **Demo de referência:** [`demo/xp-visual-progression/index.html`](demo/xp-visual-progression/index.html) (com os 3 temas, **seletor ao vivo de 6 paletas de cores progressivas** conforme [`references/color-palettes.md`](./references/color-palettes.md) sem perda de XP/conquistas, PT/EN, alternador de Card Simplificado/Completo, seletor de alcance visual Global/Marcos/Avatar, ativos reais e SFX opcional).
+* **Demo de referência (Portfólio):** [`demo/xp-visual-progression/index.html`](demo/xp-visual-progression/index.html) — conta com duas abas principais: **`🎮 Playground Interativo`** (os 3 temas, **seletor ao vivo de 6 paletas progressivas** conforme [`references/color-palettes.md`](./references/color-palettes.md) sem perda de XP/conquistas, PT/EN, alternador de Card Simplificado/Completo, seletor de alcance visual Global/Marcos/Avatar, ativos reais e SFX opcional) e **`⚙️ Técnica & Arquitetura`** (diagrama da arquitetura híbrida, laboratório ao vivo comparando as molas `linear()` dos 3 temas + simulação de *Reduced Motion*, matriz Agnóstico × Next.js/React e guardrails de 60/120 FPS).
 
 ### ⚔️ Loops Ativos "Cotidiano RPG" (Diversão & Retenção Diária)
 
@@ -137,6 +148,33 @@ Para transformar tarefas reais do dia a dia em um jogo envolvente **sem depender
 * **Meta Diária (`75%` / `100%`), Crítico, Reroll & 3 Cartas Douradas:** `75%` garante o Streak; `100%` (ou derrotar um Boss) abre o minigame de escolher **1 de 3 Cartas Douradas** com Power-Ups (`Overdrive 2x XP`, `Mega Golpe`, `Kit Fogueira + Dados`, `Jackpot`). Ações têm chance de **Crítico (`2x!`)** e missões possuem **`🎲 Reroll`**.
 * **Mascote Vivo & Modo Fogueira Anti-Burnout:** Balão de fala contextual reage às ações e cliques no avatar; o **Modo Fogueira** usa Cargas de Descanso para proteger o Streak sem culpa em dias cansativos.
 * **🧲 Física `.io` & Modo Horda *Survivors* (35s):** Tarefas reais explodem gemas físicas na tela aspiradas pelo mouse com som ascendente, crescimento `.io` e orbitais; o **Modo Horda (35s)** é livre para bater recordes e fica mais forte conforme você conclui tarefas reais no dia (dando XP + Dano no Boss na 1ª partida do dia).
+
+---
+
+## 🧠 Arquitetura Híbrida: Por que Skill Modular + Subagente Auditor (e não um Agente único)?
+
+Este plugin adota um **modelo híbrido leve**: o núcleo permanece uma **Skill Modular** com *Progressive Disclosure*, complementada por **1 Subagente opcional *read-only*** ([`agents/cami-motion-auditor.md`](./agents/cami-motion-auditor.md)).
+
+### 🎯 Objetivo
+Entregar identidade visual, gamificação e motion design de alta performance (especialmente em projetos **Web Next.js / React**, mantendo o núcleo **100% agnóstico a tecnologia**) com **máxima economia de tokens**, **conversa direta** no setup e **auditorias profundas sem poluir o contexto principal**.
+
+### ⚖️ Motivo Técnico da Decisão
+| Critério | Agente Único Isolado | Skill Modular Pura | **Plugin Híbrido Leve (Adotado)** |
+| :--- | :--- | :--- | :--- |
+| **Onboarding (`/cami-init`)** | Lento: subagentes não conversam direto com o usuário (precisam de ponte) | ✅ Conversa direta em 2 turnos | ✅ Conversa direta em 2 turnos |
+| **Economia de Tokens** | Baixa: abre nova janela de contexto e re-explora arquivos | ✅ *Progressive Disclosure* via `cami_sync.py` | ✅ *Progressive Disclosure* via `cami_sync.py` |
+| **Portabilidade** | Preso ao formato de agentes do host | ✅ Antigravity, Claude Code, Codex, Cursor | ✅ Núcleo portável + Subagente no Plugin |
+| **Auditoria em Projetos Grandes** | — | Polui o contexto principal ao ler dezenas de `.tsx`/`.css` | ✅ Delega varredura pesada ao `cami-motion-auditor` |
+
+### 🚀 Vantagens Práticas
+1. **Custo zero quando ocioso:** sem regras `always_on`; só consome contexto quando você chama `/cami-init`, `/cami-gamification`, `/cami-motion`, `/cami-update` ou `/cami-update-topbar`.
+2. **Updates cirúrgicos:** o `cami_sync.py` lê apenas os módulos ativos e gera `git diff` recortado, ignorando módulos desativados.
+3. **Contexto limpo em auditorias Next.js/React:** ao rodar `/cami-motion audit`, o subagente `cami-motion-auditor` lê dezenas de arquivos `.tsx`/`.css` em background (somente leitura) e devolve apenas o diagnóstico priorizado (gargalos de *reflow*, `will-change` indevido, `gsap` sem `useGSAP`, falta de `reduced-motion` e oportunidades de motion).
+
+### 🛠️ Como Usar na Prática
+* **Setup inicial:** use `/cami-init` (aplica identidade, gamificação e já herda as molas `linear()` do tema no perfil `balanced` sem perguntas extras).
+* **Calibrar Motion & Performance:** use `/cami-motion` para ajustar o perfil (`subtle` | `balanced` | `expressive`) ou ativar a Camada 2 opt-in (`useGSAP` / `LazyMotion`) em cenas complexas de Next.js/React.
+* **Auditar um projeto existente:** use `/cami-motion audit` (ou rode `python scripts/cami_sync.py motion --project-root . --audit`) para acionar a triagem automática e o subagente auditor.
 
 ---
 
@@ -158,10 +196,13 @@ A skill pode ser utilizada para construir soluções em qualquer linguagem ou te
 📁 cami-brand-identity-skill/
 ├── 📄 README.md              <- Documentação completa e guia de uso
 ├── 📄 SKILL.md               <- Índice universal e roteador modular (Progressive Disclosure)
-├── 📄 plugin.json            <- Manifesto do plugin Antigravity (/cami-init, /cami-gamification, /cami-update e /cami-update-topbar)
+├── 📄 plugin.json            <- Manifesto do plugin Antigravity (/cami-init, /cami-gamification, /cami-motion, /cami-update e /cami-update-topbar)
+├── 📁 agents/                <- Subagentes especializados (somente leitura)
+│   └── 📄 cami-motion-auditor.md <- Auditor de FPS 60/120, ciclo de vida React/Next.js e cobertura visual
 ├── 📁 skills/                <- Slash commands dedicados
 │   ├── 📁 cami-init/         <- /cami-init: onboarding em 2 etapas + aplicação completa
 │   ├── 📁 cami-gamification/ <- /cami-gamification: subcomando modular de gamificação (XP, conquistas, FX, avatares, SFX, PT/EN)
+│   ├── 📁 cami-motion/       <- /cami-motion: física de molas linear(), View Transitions, opt-in Next.js e /cami-motion audit
 │   ├── 📁 cami-update/       <- /cami-update: atualização incremental econômica em tokens
 │   └── 📁 cami-update-topbar/ <- /cami-update-topbar: atualiza barra superior + mini-avatar em popup
 ├── 📁 references/            <- Módulos independentes carregados sob demanda
@@ -175,11 +216,13 @@ A skill pode ser utilizada para construir soluções em qualquer linguagem ou te
 │   ├── 📄 color-palettes.md  <- 6 paletas progressivas WCAG AA + troca em runtime sem perda de XP
 │   ├── 📄 gamification.md    <- Guia detalhado do subcomando Gamification (capacidades, coexistência e PT/EN)
 │   ├── 📄 mobile-touch-animations.md <- Animações táteis mobile, isolamento hover & reduced-motion
+│   ├── 📄 motion-and-fx.md   <- Molas CSS linear(), coreografia, escalonamento Next.js/React e orçamento 60/120 FPS
 │   ├── 📄 loop-boss-combo.md <- Everyday RPG: Boss Fight & Combo
 │   ├── 📄 loop-daily-cards.md<- Everyday RPG: Meta 75%/100%, Crítico, Reroll & 3 Cartas
 │   ├── 📄 loop-mascot-campfire.md <- Everyday RPG: Mascote Vivo & Modo Fogueira
 │   ├── 📄 loop-io-horde.md   <- Everyday RPG: Ímã de Gemas .io & Modo Horda Survivors
 │   └── 📄 checklist.md       <- Validação final da entrega e do manifesto
+├── 📁 tests/                 <- Suíte de testes automatizados (paletas, mobile touch, gamification, motion/FPS)
 ├── 📁 scripts/
 │   └── 📄 cami_sync.py       <- Helper local (Python stdlib) para diff seletivo e manifesto
 ├── 📁 assets/                <- Identidade visual oficial da Camis GameDev
@@ -218,9 +261,9 @@ mkdir -p .agents/plugins
 git clone https://github.com/marquesbelem/cami-brand-identity-skill.git .agents/plugins/cami-brand-identity
 ```
 
-> 💡 **Custo Zero de Tokens em Conversas Comuns:** Este plugin **não instala regras `always_on`**. Ele consome **0 tokens** nas suas tarefas normais de programação e só entra em contexto quando você invoca explicitamente `/cami-init`, `/cami-gamification`, `/cami-update` ou `/cami-update-topbar`.
+> 💡 **Custo Zero de Tokens em Conversas Comuns:** Este plugin **não instala regras `always_on`**. Ele consome **0 tokens** nas suas tarefas normais de programação e só entra em contexto quando você invoca explicitamente `/cami-init`, `/cami-gamification`, `/cami-motion`, `/cami-update` ou `/cami-update-topbar`.
 
-### ⚡ Comandos Slash (`/cami-init`, `/cami-gamification`, `/cami-update` e `/cami-update-topbar`) & Economia de Tokens
+### ⚡ Comandos Slash (`/cami-init`, `/cami-gamification`, `/cami-motion`, `/cami-update` e `/cami-update-topbar`) & Economia de Tokens
 
 1. **Aplicando do zero em um projeto novo (`/cami-init`):**
    * Digite `/cami-init` no chat do projeto.
@@ -238,7 +281,10 @@ git clone https://github.com/marquesbelem/cami-brand-identity-skill.git .agents/
      * Se apenas módulos que o projeto **não usa** mudaram (ex.: mudou `sfx.md` e seu projeto não usa áudio), o manifesto avança automaticamente sem ler diffs nem gastar tokens no código.
      * Se módulos ativos mudaram, a IA recebe **apenas o `git diff` dos módulos ativos** e edita diretamente os arquivos listados em `mappedFiles` sem varrer o repositório.
      * **Projetos antigos (sem `.agents/cami-brand.json`):** o `/cami-update` entra automaticamente no **Modo Bootstrap Inteligente**, detectando o commit anterior do submódulo (quando disponível no Git) e inferindo as escolhas já implementadas para confirmar em 1 resumo curto antes de aplicar só o delta faltante.
-4. **Atualizando apenas a Barra Superior & Mini-Avatar (`/cami-update-topbar` ou `/cami-update topbar`):**
+4. **Calibrando Motion, Molas & Auditando FPS (`/cami-motion` ou `/cami-motion audit`):**
+   * Ajusta `motionProfile` (`subtle` | `balanced` | `expressive`), aplica curvas `linear()` por tema e `View Transitions`, ou aciona o subagente read-only `cami-motion-auditor` para auditar performance 60/120 FPS e ciclo de vida Next.js/React.
+   * Via CLI local: `python scripts/cami_sync.py motion --project-root . --audit`.
+5. **Atualizando apenas a Barra Superior & Mini-Avatar (`/cami-update-topbar` ou `/cami-update topbar`):**
    * Alterna entre barra `sticky` ou `static`, atualiza o mini-avatar HUD no canto direito e garante o Hub do Jogador em popup modal centralizado sem tocar no restante do projeto.
 
 ### Exemplos de Prompts para o Agente

@@ -52,6 +52,22 @@
   --touch-scale-card: 0.984;
   --touch-target-min: 44px;
 
+  /* Tokens Semânticos de Motion Design & Física de Mola Real (0 KB JS) */
+  --motion-instant: 90ms;
+  --motion-fast: 160ms;
+  --motion-base: 240ms;
+  --motion-slow: 380ms;
+  --motion-ceremony: 560ms;
+  --motion-stagger-step: 42ms;
+  --motion-stagger-cap: 260ms;
+  --motion-distance: 12px;
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-spring-snappy: linear(0, 0.367 8%, 0.684 17%, 0.888 26%, 0.985 35%, 1.012 45%, 1.008 58%, 1.002 75%, 1);
+  --motion-spring-bouncy: linear(0, 0.418 8%, 0.805 17%, 1.028 26%, 1.076 34%, 1.038 45%, 0.994 58%, 0.996 72%, 1.001 86%, 1);
+  --motion-spring-gentle: linear(0, 0.285 8%, 0.596 18%, 0.842 28%, 0.982 38%, 1.031 49%, 1.021 62%, 1.005 78%, 1);
+  --motion-spring-brand: var(--motion-spring-snappy);
+  --motion-spring-duration: 380ms;
+
   /* Tema Base (Unity Blue padrão) */
   --accent: #1D4ED8;
   --accent-strong: #1E40AF;
@@ -124,6 +140,8 @@
   --accent-strong: #1D4ED8;
   --accent-soft: rgba(37, 99, 235, 0.14);
   --accent-fg: #FFFFFF;
+  --motion-spring-brand: var(--motion-spring-snappy);
+  --motion-spring-duration: 380ms;
 }
 
 [data-brand="roblox"] {
@@ -131,6 +149,8 @@
   --accent-strong: #BE123C;
   --accent-soft: rgba(225, 29, 72, 0.14);
   --accent-fg: #FFFFFF;
+  --motion-spring-brand: var(--motion-spring-bouncy);
+  --motion-spring-duration: 480ms;
 }
 
 [data-brand="scratch"] {
@@ -138,6 +158,26 @@
   --accent-strong: #C2410C;
   --accent-soft: rgba(234, 88, 12, 0.15);
   --accent-fg: #FFFFFF;
+  --motion-spring-brand: var(--motion-spring-gentle);
+  --motion-spring-duration: 460ms;
+}
+
+body[data-motion-profile="subtle"] {
+  --motion-distance: 6px;
+  --motion-stagger-step: 26ms;
+  --motion-spring-brand: var(--motion-spring-snappy);
+  --motion-spring-duration: 300ms;
+}
+
+body[data-motion-profile="balanced"] {
+  --motion-distance: 12px;
+  --motion-stagger-step: 42ms;
+}
+
+body[data-motion-profile="expressive"] {
+  --motion-distance: 18px;
+  --motion-stagger-step: 50ms;
+  --motion-spring-duration: 480ms;
 }
 
 * {
@@ -3463,6 +3503,531 @@ body[data-campfire="true"] .orb-2 {
 }
 
 /* ==========================================================================
+   Portfólio Switcher, Aba Técnica, Laboratório de Física & Orçamento 60/120 FPS
+   ========================================================================== */
+.portfolio-switcher-card {
+  padding: 18px 22px;
+  margin-bottom: 18px;
+}
+
+.portfolio-switcher-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.portfolio-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--palette-ink);
+  margin-bottom: 6px;
+}
+
+.portfolio-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fps-live-pill,
+.physics-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--fg);
+}
+
+.fps-live-pill {
+  border-color: color-mix(in srgb, var(--tier-primary) 45%, var(--line));
+  color: var(--palette-ink);
+}
+
+.portfolio-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
+
+.portfolio-tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 10px 18px;
+  min-height: var(--touch-target-min);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--touch-release-duration) var(--motion-spring-brand),
+    background-color var(--motion-fast) var(--motion-ease-out),
+    color var(--motion-fast) var(--motion-ease-out);
+}
+
+.portfolio-tab-btn[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 0 6px 18px var(--accent-soft);
+}
+
+.portfolio-view-panel[hidden] {
+  display: none !important;
+}
+
+.portfolio-view-panel.is-entering {
+  animation: camisSpringEnter var(--motion-spring-duration) var(--motion-spring-brand) both;
+}
+
+@keyframes camisSpringEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--motion-distance), 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modal-backdrop:not([hidden]) .modal-card {
+  animation: camisModalSpring var(--motion-spring-duration) var(--motion-spring-brand) both;
+}
+
+@keyframes camisModalSpring {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.tech-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--palette-ink);
+  margin-bottom: 4px;
+}
+
+.tech-card-crest {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-base) var(--motion-ease-out);
+}
+
+.tech-card-crest.active {
+  opacity: 0.24;
+}
+
+.tech-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.tech-step-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tech-step-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.tech-step-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  flex: 1;
+}
+
+.tech-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--palette-ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.tech-code-tag {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--fg);
+}
+
+.tech-compare-box {
+  margin-top: 14px;
+  padding: 16px;
+}
+
+.tech-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.tech-compare-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.tech-compare-item.is-winner {
+  border-color: color-mix(in srgb, var(--tier-primary) 55%, var(--line));
+  box-shadow: 0 6px 20px var(--tier-glow);
+}
+
+.tech-compare-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.tech-compare-item p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+.tech-lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tech-lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.spring-lab-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spring-track-row {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spring-track-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.spring-track-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spring-spec {
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.spring-curve-svg {
+  width: 120px;
+  height: 34px;
+  overflow: visible;
+}
+
+.spring-curve-svg .curve-target-line {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.spring-curve-svg .curve-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.spring-lane {
+  position: relative;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.spring-puck {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  transform: translate3d(0, 0, 0);
+  transition-property: transform;
+}
+
+.spring-puck.is-unity {
+  transition-duration: 380ms;
+  transition-timing-function: var(--motion-spring-snappy);
+}
+
+.spring-puck.is-roblox {
+  transition-duration: 480ms;
+  transition-timing-function: var(--motion-spring-bouncy);
+}
+
+.spring-puck.is-scratch {
+  transition-duration: 460ms;
+  transition-timing-function: var(--motion-spring-gentle);
+}
+
+.spring-puck.is-at-end {
+  transform: translate3d(var(--lane-travel, 260px), 0, 0);
+}
+
+.stagger-preview-wrap {
+  margin-top: 16px;
+}
+
+.stagger-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.stagger-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stagger-demo-chip {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.stagger-demo-chip span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--palette-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.stagger-demo-chip.is-animating {
+  animation: camisStaggerChip var(--motion-spring-duration) var(--motion-spring-brand) both;
+  animation-delay: min(calc(var(--stagger-idx, 0) * var(--motion-stagger-step)), var(--motion-stagger-cap));
+}
+
+@keyframes camisStaggerChip {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--motion-distance), 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.stack-layers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.stack-layer-box {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stack-layer-box h3,
+.stack-layer-box p {
+  margin: 0;
+}
+
+.stack-layer-box p {
+  font-size: 0.86rem;
+  line-height: 1.48;
+}
+
+.layer-pill {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--accent-soft);
+  color: var(--palette-ink);
+}
+
+.cmd-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cmd-pill-item {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cmd-pill-item code {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--palette-ink);
+}
+
+.cmd-pill-item small {
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.38;
+}
+
+.fps-guardrails-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.guardrail-chip {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
+
+/* Orçamento 60/120 FPS: Pausa automática em aba oculta e cards fora da viewport */
+body.is-page-hidden *,
+body.is-page-hidden *::before,
+body.is-page-hidden *::after,
+.is-offscreen-paused,
+.is-offscreen-paused *,
+.is-offscreen-paused::before,
+.is-offscreen-paused::after {
+  animation-play-state: paused !important;
+}
+
+/* Simulador interativo de Reduced Motion na Aba Técnica */
+body[data-reduced-motion="true"] *,
+body[data-reduced-motion="true"] *::before,
+body[data-reduced-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+body[data-reduced-motion="true"] .cursor-world,
+body[data-reduced-motion="true"] .camis-touch-ripple {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .tech-arch-grid,
+  .cmd-pills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stagger-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .tech-arch-grid,
+  .tech-compare-grid,
+  .stack-layers-grid,
+  .cmd-pills-grid,
+  .stagger-preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .portfolio-tab-btn {
+    flex: 1;
+    padding: 10px 12px;
+  }
+}
+
+/* ==========================================================================
    Acessibilidade: Equivalentes Estáticos de Alto Padrão (Reduced Motion)
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -3477,6 +4042,13 @@ body[data-campfire="true"] .orb-2 {
   .cursor-world,
   .camis-touch-ripple {
     display: none !important;
+  }
+
+  .spring-puck,
+  .stagger-demo-chip,
+  .portfolio-view-panel {
+    transition: none !important;
+    animation: none !important;
   }
 
   :is(.btn-primary, .btn-horde, .pill-btn, .seg-btn, .palette-swatch-btn, .topbar-avatar-btn, .sandbox-pill, .campfire-btn, .reroll-btn, .xp-lock-resume-btn, .avatar-hub-tab, .avatar-modal-close, .action-btn, .boss-step-btn:not(.done), .tier-tile.unlocked, .ach-card.unlocked, .horde-up-card, .mystery-card:not(.is-flipped):not(.is-unpicked), .avatar-frame):is(:active, .is-touch-pressed):not(:disabled) {
