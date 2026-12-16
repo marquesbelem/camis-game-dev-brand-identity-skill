@@ -731,7 +731,7 @@ body[data-tier="5"] .topbar-avatar-ring {
   overflow: hidden;
 }
 
-/* Cursor Spotlight radial (ilumina com a cor do tier sob o mouse em cards e subcards) */
+/* Cursor Spotlight difuso (iluminação ambiente sutil com a cor do tier sob o mouse) */
 .card::before,
 .subcard::before {
   content: "";
@@ -740,11 +740,11 @@ body[data-tier="5"] .topbar-avatar-ring {
   pointer-events: none;
   opacity: 0;
   z-index: 0;
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in srgb, var(--tier-secondary) 16%, transparent),
-      color-mix(in srgb, var(--tier-tertiary) 8%, transparent) 45%,
-      transparent 75%);
-  transition: opacity 0.35s ease;
+  background: radial-gradient(520px 300px ellipse at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--tier-secondary) 7%, transparent),
+      color-mix(in srgb, var(--tier-tertiary) 2.5%, transparent) 42%,
+      transparent 72%);
+  transition: opacity 0.45s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
